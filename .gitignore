@@ -34,6 +34,9 @@ frontend/.vite/
 models/convnext_tiny_khoi.pth
 models/convnext_tiny_khoi.onnx
 
+# Thư mục học tập Machine Learning cá nhân
+hoc_tap_ml/
+
 # Mac & IDE
 .DS_Store
 .vscode/
