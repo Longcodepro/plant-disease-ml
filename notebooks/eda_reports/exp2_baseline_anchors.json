@@ -1,0 +1,114 @@
+{
+  "run_02_lab": {
+    "dataset_v2": {
+      "before_yolo": {
+        "n": 2806,
+        "top1_acc": 99.07,
+        "top3_acc": 100.0,
+        "macro_f1": 98.95,
+        "covered28_top1": 98.94,
+        "missing10_top1": 99.46
+      },
+      "after_yolo": {
+        "n": 2806,
+        "top1_acc": 99.14,
+        "top3_acc": 100.0,
+        "macro_f1": 99.02,
+        "covered28_top1": 98.99,
+        "missing10_top1": 99.59
+      }
+    },
+    "plantdoc": {
+      "before_yolo": {
+        "n": 236,
+        "top1_acc": 27.97,
+        "top3_acc": 46.61,
+        "macro_f1": 20.75,
+        "covered28_top1": 27.97,
+        "missing10_top1": 0.0
+      },
+      "after_yolo": {
+        "n": 236,
+        "top1_acc": 35.17,
+        "top3_acc": 56.36,
+        "macro_f1": 28.79,
+        "covered28_top1": 35.17,
+        "missing10_top1": 0.0
+      }
+    },
+    "internet": {
+      "before_yolo": {
+        "n": 1352,
+        "top1_acc": 17.46,
+        "top3_acc": 32.4,
+        "macro_f1": 14.9,
+        "covered28_top1": 16.86,
+        "missing10_top1": 19.23
+      },
+      "after_yolo": {
+        "n": 1352,
+        "top1_acc": 23.45,
+        "top3_acc": 42.31,
+        "macro_f1": 21.51,
+        "covered28_top1": 21.7,
+        "missing10_top1": 28.7
+      }
+    }
+  },
+  "old_m2_finetuned": {
+    "dataset_v2": {
+      "before_yolo": {
+        "n": 2806,
+        "top1_acc": 97.18,
+        "top3_acc": 99.75,
+        "macro_f1": 97.12,
+        "covered28_top1": 96.91,
+        "missing10_top1": 97.96
+      },
+      "after_yolo": {
+        "n": 2806,
+        "top1_acc": 97.47,
+        "top3_acc": 99.82,
+        "macro_f1": 97.48,
+        "covered28_top1": 97.0,
+        "missing10_top1": 98.78
+      }
+    },
+    "plantdoc": {
+      "before_yolo": {
+        "n": 236,
+        "top1_acc": 54.24,
+        "top3_acc": 80.08,
+        "macro_f1": 49.85,
+        "covered28_top1": 54.24,
+        "missing10_top1": 0.0
+      },
+      "after_yolo": {
+        "n": 236,
+        "top1_acc": 65.68,
+        "top3_acc": 91.53,
+        "macro_f1": 63.73,
+        "covered28_top1": 65.68,
+        "missing10_top1": 0.0
+      }
+    },
+    "internet": {
+      "before_yolo": {
+        "n": 1352,
+        "top1_acc": 26.33,
+        "top3_acc": 43.64,
+        "macro_f1": 21.67,
+        "covered28_top1": 32.64,
+        "missing10_top1": 7.4
+      },
+      "after_yolo": {
+        "n": 1352,
+        "top1_acc": 41.94,
+        "top3_acc": 59.69,
+        "macro_f1": 36.08,
+        "covered28_top1": 53.35,
+        "missing10_top1": 7.69
+      }
+    }
+  }
+}

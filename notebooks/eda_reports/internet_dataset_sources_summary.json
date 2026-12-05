@@ -1,0 +1,179 @@
+{
+  "original_total": 1655,
+  "removed_breakdown": {
+    "noisy_domain": 196,
+    "yolo_no_leaf": 89,
+    "offtopic_or_figure_title": 18
+  },
+  "clean_total": 1352,
+  "total_classes": 38,
+  "min_per_class": 18,
+  "max_per_class": 43,
+  "source_engines": {
+    "bing": 1260,
+    "wikimedia_commons": 92
+  },
+  "unique_domains": 460,
+  "top_30_domains": [
+    {
+      "domain": "thumb.wikimedia.org",
+      "count": 86
+    },
+    {
+      "domain": "bugwoodcloud.org",
+      "count": 66
+    },
+    {
+      "domain": "gd.eppo.int",
+      "count": 51
+    },
+    {
+      "domain": "gardenerspath.com",
+      "count": 43
+    },
+    {
+      "domain": "apps.lucidcentral.org",
+      "count": 42
+    },
+    {
+      "domain": "epicgardening.com",
+      "count": 32
+    },
+    {
+      "domain": "d2seqvvyy3b8p2.cloudfront.net",
+      "count": 22
+    },
+    {
+      "domain": "content.ces.ncsu.edu",
+      "count": 20
+    },
+    {
+      "domain": "cdn.pixabay.com",
+      "count": 19
+    },
+    {
+      "domain": "upload.wikimedia.org",
+      "count": 18
+    },
+    {
+      "domain": "apps.extension.umn.edu",
+      "count": 13
+    },
+    {
+      "domain": "agrolink.com.br",
+      "count": 13
+    },
+    {
+      "domain": "cdn.mos.cms.futurecdn.net",
+      "count": 13
+    },
+    {
+      "domain": "4.bp.blogspot.com",
+      "count": 10
+    },
+    {
+      "domain": "extension.usu.edu",
+      "count": 10
+    },
+    {
+      "domain": "u.osu.edu",
+      "count": 10
+    },
+    {
+      "domain": "2.bp.blogspot.com",
+      "count": 9
+    },
+    {
+      "domain": "1.bp.blogspot.com",
+      "count": 9
+    },
+    {
+      "domain": "plant-pest-advisory.rutgers.edu",
+      "count": 8
+    },
+    {
+      "domain": "3.bp.blogspot.com",
+      "count": 8
+    },
+    {
+      "domain": "plantarium.ru",
+      "count": 8
+    },
+    {
+      "domain": "content.peat-cloud.com",
+      "count": 8
+    },
+    {
+      "domain": "pestoscope.com",
+      "count": 8
+    },
+    {
+      "domain": "idtools.org",
+      "count": 8
+    },
+    {
+      "domain": "ag.purdue.edu",
+      "count": 8
+    },
+    {
+      "domain": "plantcaretoday.com",
+      "count": 8
+    },
+    {
+      "domain": "images.squarespace-cdn.com",
+      "count": 7
+    },
+    {
+      "domain": "assets.revistacultivar.com.br",
+      "count": 7
+    },
+    {
+      "domain": "uaex.uada.edu",
+      "count": 7
+    },
+    {
+      "domain": "alchetron.com",
+      "count": 7
+    }
+  ],
+  "per_class_counts": {
+    "Apple___Apple_scab": 36,
+    "Apple___Black_rot": 34,
+    "Apple___Cedar_apple_rust": 41,
+    "Apple___healthy": 37,
+    "Blueberry___healthy": 35,
+    "Cherry_(including_sour)___Powdery_mildew": 33,
+    "Cherry_(including_sour)___healthy": 37,
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 27,
+    "Corn_(maize)___Common_rust_": 41,
+    "Corn_(maize)___Northern_Leaf_Blight": 41,
+    "Corn_(maize)___healthy": 32,
+    "Grape___Black_rot": 38,
+    "Grape___Esca_(Black_Measles)": 18,
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 33,
+    "Grape___healthy": 29,
+    "Orange___Haunglongbing_(Citrus_greening)": 39,
+    "Peach___Bacterial_spot": 37,
+    "Peach___healthy": 38,
+    "Pepper,_bell___Bacterial_spot": 37,
+    "Pepper,_bell___healthy": 38,
+    "Potato___Early_blight": 33,
+    "Potato___Late_blight": 31,
+    "Potato___healthy": 40,
+    "Raspberry___healthy": 40,
+    "Soybean___healthy": 36,
+    "Squash___Powdery_mildew": 43,
+    "Strawberry___Leaf_scorch": 38,
+    "Strawberry___healthy": 19,
+    "Tomato___Bacterial_spot": 42,
+    "Tomato___Early_blight": 37,
+    "Tomato___Late_blight": 36,
+    "Tomato___Leaf_Mold": 37,
+    "Tomato___Septoria_leaf_spot": 39,
+    "Tomato___Spider_mites Two-spotted_spider_mite": 42,
+    "Tomato___Target_Spot": 34,
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 38,
+    "Tomato___Tomato_mosaic_virus": 40,
+    "Tomato___healthy": 26
+  }
+}

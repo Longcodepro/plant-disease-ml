@@ -1,0 +1,15 @@
+crop,n_classes,n_images,m2_mono_top1_pct,m2_two_stage_top1_pct,m1_two_stage_top1_pct
+Apple,4,180,21.7,33.3,8.3
+Blueberry,1,45,13.3,73.3,22.2
+Cherry_(including_sour),2,90,10.0,28.9,15.6
+Corn_(maize),4,180,41.7,47.2,38.9
+Grape,4,166,25.9,22.3,16.3
+Orange,1,45,2.2,13.3,53.3
+Peach,2,90,11.1,33.3,10.0
+"Pepper,_bell",2,90,18.9,61.1,46.7
+Potato,3,135,18.5,31.9,12.6
+Raspberry,1,45,62.2,95.6,53.3
+Soybean,1,38,2.6,34.2,2.6
+Squash,1,45,93.3,95.6,60.0
+Strawberry,2,66,16.7,36.4,51.5
+Tomato,10,440,20.0,32.3,13.9

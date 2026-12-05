@@ -1,0 +1,134 @@
+{
+  "total_images": 1655,
+  "total_classes": 38,
+  "yolo_detected_count": 1566,
+  "yolo_detected_pct": 94.62,
+  "total_yolo_crops": 8980,
+  "leaderboard": [
+    {
+      "model": "Model 2: ResNet-18 v2 Finetuned (ONNX INT8 - Production)",
+      "ms_per_img": 20.06,
+      "n_images": 1655,
+      "mono_top1_acc": 23.87,
+      "mono_top3_acc": 40.0,
+      "mono_macro_f1": 19.76,
+      "two_stage_mean_top1_acc": 38.67,
+      "two_stage_mean_top3_acc": 56.68,
+      "two_stage_mean_macro_f1": 33.97,
+      "anyhit_diseased_top1": 45.72,
+      "anyhit_diseased_top3": 63.27,
+      "healthy_false_alarm_rate": 66.32,
+      "yolo_subset_mono_top1": 24.78,
+      "yolo_subset_two_stage_top1": 40.49
+    },
+    {
+      "model": "Model 2: ResNet-18 v2 Finetuned (PyTorch FP32 Best)",
+      "ms_per_img": 11.2,
+      "n_images": 1655,
+      "mono_top1_acc": 23.5,
+      "mono_top3_acc": 39.64,
+      "mono_macro_f1": 19.49,
+      "two_stage_mean_top1_acc": 38.49,
+      "two_stage_mean_top3_acc": 56.13,
+      "two_stage_mean_macro_f1": 33.61,
+      "anyhit_diseased_top1": 45.98,
+      "anyhit_diseased_top3": 63.27,
+      "healthy_false_alarm_rate": 65.71,
+      "yolo_subset_mono_top1": 24.33,
+      "yolo_subset_two_stage_top1": 40.23
+    },
+    {
+      "model": "Model 1: ResNet-18 v2 Lab Baseline (PyTorch FP32)",
+      "ms_per_img": 10.99,
+      "n_images": 1655,
+      "mono_top1_acc": 16.37,
+      "mono_top3_acc": 31.18,
+      "mono_macro_f1": 13.98,
+      "two_stage_mean_top1_acc": 22.66,
+      "two_stage_mean_top3_acc": 40.79,
+      "two_stage_mean_macro_f1": 20.15,
+      "anyhit_diseased_top1": 36.04,
+      "anyhit_diseased_top3": 57.96,
+      "healthy_false_alarm_rate": 85.63,
+      "yolo_subset_mono_top1": 17.11,
+      "yolo_subset_two_stage_top1": 23.56
+    }
+  ],
+  "top_confusions_two_stage_m2": [
+    {
+      "gt": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "pred": "Corn_(maize)___Northern_Leaf_Blight",
+      "count": 24
+    },
+    {
+      "gt": "Corn_(maize)___healthy",
+      "pred": "Corn_(maize)___Northern_Leaf_Blight",
+      "count": 20
+    },
+    {
+      "gt": "Strawberry___Leaf_scorch",
+      "pred": "Strawberry___healthy",
+      "count": 18
+    },
+    {
+      "gt": "Tomato___Tomato_mosaic_virus",
+      "pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "count": 18
+    },
+    {
+      "gt": "Potato___healthy",
+      "pred": "Potato___Early_blight",
+      "count": 16
+    },
+    {
+      "gt": "Tomato___Bacterial_spot",
+      "pred": "Tomato___Septoria_leaf_spot",
+      "count": 16
+    },
+    {
+      "gt": "Apple___Black_rot",
+      "pred": "Apple___Cedar_apple_rust",
+      "count": 14
+    },
+    {
+      "gt": "Cherry_(including_sour)___Powdery_mildew",
+      "pred": "Squash___Powdery_mildew",
+      "count": 13
+    },
+    {
+      "gt": "Orange___Haunglongbing_(Citrus_greening)",
+      "pred": "Pepper,_bell___healthy",
+      "count": 13
+    },
+    {
+      "gt": "Orange___Haunglongbing_(Citrus_greening)",
+      "pred": "Pepper,_bell___Bacterial_spot",
+      "count": 13
+    },
+    {
+      "gt": "Potato___healthy",
+      "pred": "Potato___Late_blight",
+      "count": 13
+    },
+    {
+      "gt": "Grape___Esca_(Black_Measles)",
+      "pred": "Tomato___Bacterial_spot",
+      "count": 12
+    },
+    {
+      "gt": "Potato___Late_blight",
+      "pred": "Potato___Early_blight",
+      "count": 12
+    },
+    {
+      "gt": "Tomato___Target_Spot",
+      "pred": "Tomato___Septoria_leaf_spot",
+      "count": 11
+    },
+    {
+      "gt": "Corn_(maize)___healthy",
+      "pred": "Blueberry___healthy",
+      "count": 10
+    }
+  ]
+}

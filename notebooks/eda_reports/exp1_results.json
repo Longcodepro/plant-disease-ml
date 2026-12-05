@@ -1,0 +1,215 @@
+{
+  "method_1_heatmaps": {
+    "dataset_v2": {
+      "n_images": 2806,
+      "yolo_detected_pct": 99.61,
+      "total_crops": 2896,
+      "n_evaluated": 60,
+      "before_yolo_leaf_energy_pct": 94.55,
+      "before_yolo_peak_in_leaf_pct": 100.0,
+      "after_yolo_core_energy_pct": 67.21
+    },
+    "plantdoc": {
+      "n_images": 236,
+      "yolo_detected_pct": 100.0,
+      "total_crops": 648,
+      "n_evaluated": 60,
+      "before_yolo_leaf_energy_pct": 83.09,
+      "before_yolo_peak_in_leaf_pct": 93.33,
+      "after_yolo_core_energy_pct": 64.28
+    },
+    "internet": {
+      "n_images": 1352,
+      "yolo_detected_pct": 100.0,
+      "total_crops": 7553,
+      "n_evaluated": 60,
+      "before_yolo_leaf_energy_pct": 74.27,
+      "before_yolo_peak_in_leaf_pct": 85.0,
+      "after_yolo_core_energy_pct": 64.19
+    }
+  },
+  "method_2_clustering": {
+    "random": {
+      "label": "17 tầng Ngẫu nhiên (weights=None)",
+      "dataset_v2": {
+        "before_yolo": {
+          "intra_class_cosine": 0.9946,
+          "inter_class_cosine": 0.9923,
+          "separation_gap": 0.0022,
+          "silhouette_cosine": -0.1606
+        },
+        "after_yolo": {
+          "intra_class_cosine": 0.9946,
+          "inter_class_cosine": 0.9923,
+          "separation_gap": 0.0023,
+          "silhouette_cosine": -0.1647
+        }
+      },
+      "plantdoc": {
+        "before_yolo": {
+          "intra_class_cosine": 0.9909,
+          "inter_class_cosine": 0.9885,
+          "separation_gap": 0.0023,
+          "silhouette_cosine": -0.3789
+        },
+        "after_yolo": {
+          "intra_class_cosine": 0.9919,
+          "inter_class_cosine": 0.9908,
+          "separation_gap": 0.0011,
+          "silhouette_cosine": -0.3849
+        }
+      },
+      "internet": {
+        "before_yolo": {
+          "intra_class_cosine": 0.9907,
+          "inter_class_cosine": 0.9902,
+          "separation_gap": 0.0005,
+          "silhouette_cosine": -0.2366
+        },
+        "after_yolo": {
+          "intra_class_cosine": 0.9921,
+          "inter_class_cosine": 0.9916,
+          "separation_gap": 0.0005,
+          "silhouette_cosine": -0.2589
+        }
+      }
+    },
+    "imagenet": {
+      "label": "17 tầng Gốc ImageNet (IMAGENET1K_V1)",
+      "dataset_v2": {
+        "before_yolo": {
+          "intra_class_cosine": 0.8226,
+          "inter_class_cosine": 0.7195,
+          "separation_gap": 0.1031,
+          "silhouette_cosine": 0.0714
+        },
+        "after_yolo": {
+          "intra_class_cosine": 0.8202,
+          "inter_class_cosine": 0.7186,
+          "separation_gap": 0.1016,
+          "silhouette_cosine": 0.0648
+        }
+      },
+      "plantdoc": {
+        "before_yolo": {
+          "intra_class_cosine": 0.7138,
+          "inter_class_cosine": 0.645,
+          "separation_gap": 0.0688,
+          "silhouette_cosine": -0.037
+        },
+        "after_yolo": {
+          "intra_class_cosine": 0.759,
+          "inter_class_cosine": 0.6956,
+          "separation_gap": 0.0635,
+          "silhouette_cosine": -0.0824
+        }
+      },
+      "internet": {
+        "before_yolo": {
+          "intra_class_cosine": 0.6639,
+          "inter_class_cosine": 0.6164,
+          "separation_gap": 0.0475,
+          "silhouette_cosine": -0.0517
+        },
+        "after_yolo": {
+          "intra_class_cosine": 0.7525,
+          "inter_class_cosine": 0.7102,
+          "separation_gap": 0.0423,
+          "silhouette_cosine": -0.1034
+        }
+      }
+    }
+  },
+  "method_3_probes": {
+    "random": {
+      "label": "17 tầng Ngẫu nhiên",
+      "dataset_v2": {
+        "before_yolo": {
+          "knn_acc": 48.15,
+          "knn_f1": 44.97,
+          "linear_acc": 31.33,
+          "linear_f1": 23.92
+        },
+        "after_yolo": {
+          "knn_acc": 44.9,
+          "knn_f1": 42.35,
+          "linear_acc": 29.97,
+          "linear_f1": 23.31
+        }
+      },
+      "plantdoc": {
+        "before_yolo": {
+          "knn_acc": 7.63,
+          "knn_f1": 5.08,
+          "linear_acc": 4.24,
+          "linear_f1": 1.92
+        },
+        "after_yolo": {
+          "knn_acc": 4.66,
+          "knn_f1": 2.83,
+          "linear_acc": 5.51,
+          "linear_f1": 2.7
+        }
+      },
+      "internet": {
+        "before_yolo": {
+          "knn_acc": 5.1,
+          "knn_f1": 4.48,
+          "linear_acc": 3.92,
+          "linear_f1": 2.23
+        },
+        "after_yolo": {
+          "knn_acc": 4.88,
+          "knn_f1": 4.02,
+          "linear_acc": 4.22,
+          "linear_f1": 2.12
+        }
+      }
+    },
+    "imagenet": {
+      "label": "17 tầng Gốc ImageNet",
+      "dataset_v2": {
+        "before_yolo": {
+          "knn_acc": 84.85,
+          "knn_f1": 83.71,
+          "linear_acc": 89.74,
+          "linear_f1": 89.49
+        },
+        "after_yolo": {
+          "knn_acc": 83.71,
+          "knn_f1": 82.45,
+          "linear_acc": 89.52,
+          "linear_f1": 89.06
+        }
+      },
+      "plantdoc": {
+        "before_yolo": {
+          "knn_acc": 17.37,
+          "knn_f1": 11.27,
+          "linear_acc": 19.92,
+          "linear_f1": 14.2
+        },
+        "after_yolo": {
+          "knn_acc": 21.61,
+          "knn_f1": 14.07,
+          "linear_acc": 24.15,
+          "linear_f1": 18.71
+        }
+      },
+      "internet": {
+        "before_yolo": {
+          "knn_acc": 12.2,
+          "knn_f1": 10.44,
+          "linear_acc": 14.79,
+          "linear_f1": 12.82
+        },
+        "after_yolo": {
+          "knn_acc": 14.28,
+          "knn_f1": 12.57,
+          "linear_acc": 16.64,
+          "linear_f1": 15.55
+        }
+      }
+    }
+  }
+}
