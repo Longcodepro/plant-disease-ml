@@ -1,25 +1,42 @@
-# Thống Kê Nhánh `feat/yolo-backbone-long`
+# Thống Kê Nhánh `feat/fair-team-benchmark-long`
 
-## 1. Mục tiêu nhánh
-Đánh giá trực tiếp 10 tầng backbone trích xuất đặc trưng của mô hình dò lá `yolov8n_leaf.pt` (`YoloLeafClassifier`, 1,282,422 tham số, vector 256 chiều) khi đóng băng và khi fine-tune trên cùng tập dữ liệu đa miền (`PlantDoc + PlantWild + BgSwap Lab`), đối chiếu công bằng với `ResNet-18` và `ConvNeXt-Tiny`.
+## 1. Mục tiêu
+So sánh công bằng 4 kiến trúc (`ResNet-18`, `EfficientNet-B0`, `ConvNeXt-Tiny`, `YOLOv8n-Cls`; không gồm `ResNet-50`) trên 5 kịch bản kiểm thử không rò rỉ dữ liệu: `dataset_v2` (2,806 ảnh), `dataset_v2_mobile_stress` (2,806 ảnh, giảm sáng + nhiễu Gaussian), `plantdoc` (236), `plantwild_test` (799), `internet` (1,352). Số liệu bên dưới lấy từ 4 file JSON `notebooks/eda_reports/fair_stage*.json`. Mọi kết quả là một lần chạy với `SEED=42`.
 
-## 2. Kết quả đóng băng Backbone YOLOv8n (Frozen Probes)
+## 2. Giai đoạn 1: kiểm toán 7 mô hình gốc (Top-1 sau YOLO, %)
 
-| Bộ dữ liệu | Trước YOLO (k-NN / Linear) | Sau YOLO Crop (k-NN / Linear) |
-| :--- | :---: | :---: |
-| **`dataset_v2` (Lab)** | 40.84% / 48.61% | 38.24% / 47.36% |
-| **`plantdoc` (Field)** | 5.08% / 7.20% | 11.02% / 11.44% |
-| **`internet` (38 lớp)** | 5.62% / 4.96% | 5.92% / 7.32% |
+| Mô hình | Lab | Mobile Stress | PlantDoc | PlantWild | Internet |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| ResNet-18 Lab (run_02) | 99.14 | 48.72 | 37.71 | 27.16 | 25.37 |
+| ResNet-18 Champion | 97.93 | 55.70 | 64.41 | 43.68 | 44.60 |
+| EfficientNet-B0 Lab (Trí) | 99.50 | 30.72 | 29.66 | 24.03 | 21.82 |
+| EfficientNet-B0 MobileRobust (Trí) | 99.22 | 96.58 | 35.59 | 25.41 | 23.52 |
+| ConvNeXt-Tiny Lab INT8 (Khôi) | 99.89 | 78.15 | 36.02 | 27.03 | 28.03 |
+| ConvNeXt-Tiny Field v2 INT8 (Khôi) | 99.82 | 66.61 | 68.22 | 48.94 | 46.75 |
+| YOLOv8n-Cls PlantWild | 74.06 | 18.89 | 47.03 | 37.80 | 36.32 |
 
-## 3. So sánh sau Fine-tuning trên 3 bộ kiểm thử chuẩn hóa
+Lưu ý: ảnh Mobile Stress làm tỉ lệ YOLOv8n phát hiện lá giảm từ 99.6% xuống 0.5%, nên bước cắt lá hầu như không có tác dụng ở kịch bản này.
 
-| Kiến trúc | Tham số | Chế độ | `dataset_v2` | `plantdoc` | `internet` (38 lớp) | Internet 10L thiếu |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **`YOLOv8n-Cls`** | 1.28M | Before / After YOLO Area+TTA | 75.55% / 76.09% | 49.58% / 45.34% | 36.09% / 36.32% | 34.32% / 40.53% |
-| **`ResNet-18` (PlantWild)** | 11.20M | Before / After YOLO Area+TTA | 98.15% / 98.11% | 58.05% / 56.78% | 47.71% / 49.78% | 40.24% / 43.49% |
-| **`ConvNeXt-Tiny` (PlantWild)** | 27.85M | Before / After YOLO Area+TTA | 95.65% / 95.97% | **67.37%** / 63.98% | **58.80%** / 56.73% | **49.11%** / 48.82% |
+## 3. Giai đoạn 2: huấn luyện đồng chuẩn (cùng dữ liệu, cùng lịch học)
 
-## 4. Tệp & Thư mục chính
-- `notebooks/exp06_yolo_backbone/01_yolo_backbone_benchmark.ipynb` (Notebook thực nghiệm & biểu đồ so sánh)
-- `scripts/run_yolo_backbone_exp.py` & `scripts/train_plantwild_models.py`
-- `notebooks/eda_reports/exp6_yolo_backbone_results.json` & `notebooks/eda_reports/exp5_plantwild_convnext_results.json`
+| Mô hình | Val Macro-F1 | TB 5 kịch bản (Before) | TB 5 kịch bản (After YOLO + TTA) | Tham số | CPU ms/ảnh |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| ResNet-18 | 62.77 | 67.48 | 68.81 | 11.2M | 20.28 |
+| EfficientNet-B0 | 64.72 | 67.38 | 68.54 | 4.06M | 22.56 |
+| ConvNeXt-Tiny | 72.54 | 75.62 | 73.90 | 27.8M | 62.08 |
+| YOLOv8n-Cls | 36.46 | 39.45 | 42.37 | 1.28M | 9.65 |
+
+## 4. Giai đoạn 3: ML cổ điển (TB 5 kịch bản sau YOLO, %)
+- Chỉ 36 đặc trưng thủ công (HSV, ExG, kết cấu): 12.30 đến 17.66, kém xa mạng sâu.
+- Đặc trưng sâu + `LogReg`: ResNet-18 66.77, EfficientNet-B0 67.28, ConvNeXt-Tiny 73.35, YOLOv8n 44.26.
+- Ghép thêm 36 đặc trưng thủ công làm kết quả giảm hoặc không đổi đáng kể; `k-NN` giảm mạnh khi ghép (ví dụ ResNet-18: 63.74 xuống 30.99).
+- Ghép cả 4 mạng + 36 đặc trưng: `LinearSVC` 72.43, `LogReg` 71.53, thấp hơn `ConvNeXt-Tiny` đặc trưng sâu đơn lẻ.
+
+## 5. Giai đoạn 4: ensemble (TB 5 kịch bản, chế độ tốt nhất mỗi phương pháp)
+- Tốt nhất: Hybrid 4 mạng + LogReg đa-backbone, chế độ 50/50 Raw và YOLO: **77.96%**.
+- `ConvNeXt-Tiny` đơn lẻ, cùng chế độ 50/50: 77.38%. Chênh khoảng 0.6 điểm, trọng số validation dồn gần như toàn bộ cho `ConvNeXt-Tiny`.
+- LogReg stacking: 68.57% (chế độ Adaptive), kém hơn mô hình đơn.
+
+## 6. Tệp chính
+- `scripts/fair_eval_engine.py`, `scripts/run_fair_stage{1_original,2_same_data,3_classical_ml,4_ensemble}.py`, `scripts/mobile_preprocessing_tri.py`
+- `notebooks/fair_bench/` (4 notebook), `notebooks/eda_reports/fair_stage*.json`

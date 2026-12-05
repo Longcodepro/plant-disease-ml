@@ -1,0 +1,3610 @@
+{
+  "stage": "stage3_classical_ml_and_hybrid_fusion",
+  "elapsed_s": 600.8,
+  "train_bank_size": 4560,
+  "handcrafted_feature_count": 36,
+  "handcrafted_only": [
+    {
+      "classifier": "knn_cosine_k15",
+      "fit_time_s": 0.0,
+      "macro_avg_top1_before_yolo": 13.51,
+      "macro_avg_top1_after_yolo": 13.43,
+      "scenarios": {
+        "dataset_v2": {
+          "before_yolo": {
+            "top1_acc": 31.9,
+            "top3_acc": 49.18,
+            "macro_f1": 28.93,
+            "weighted_f1": 30.3,
+            "mean_conf": 32.09,
+            "missing10_top1": 55.98,
+            "missing3_labonly_top1": 62.92
+          },
+          "after_yolo_area": {
+            "top1_acc": 33.04,
+            "top3_acc": 51.82,
+            "macro_f1": 30.13,
+            "weighted_f1": 31.01,
+            "mean_conf": 31.73,
+            "missing10_top1": 59.24,
+            "missing3_labonly_top1": 67.92
+          }
+        },
+        "dataset_v2_mobile_stress": {
+          "before_yolo": {
+            "top1_acc": 4.31,
+            "top3_acc": 13.51,
+            "macro_f1": 1.83,
+            "weighted_f1": 1.84,
+            "mean_conf": 17.02,
+            "missing10_top1": 2.85,
+            "missing3_labonly_top1": 6.25
+          },
+          "after_yolo_area": {
+            "top1_acc": 4.24,
+            "top3_acc": 13.51,
+            "macro_f1": 1.8,
+            "weighted_f1": 1.82,
+            "mean_conf": 17.04,
+            "missing10_top1": 2.85,
+            "missing3_labonly_top1": 6.25
+          }
+        },
+        "plantdoc": {
+          "before_yolo": {
+            "top1_acc": 9.75,
+            "top3_acc": 21.61,
+            "macro_f1": 9.74,
+            "weighted_f1": 9.28,
+            "mean_conf": 26.75
+          },
+          "after_yolo_area": {
+            "top1_acc": 10.59,
+            "top3_acc": 22.03,
+            "macro_f1": 10.07,
+            "weighted_f1": 9.19,
+            "mean_conf": 24.08
+          }
+        },
+        "plantwild_test": {
+          "before_yolo": {
+            "top1_acc": 12.77,
+            "top3_acc": 26.16,
+            "macro_f1": 12.95,
+            "weighted_f1": 13.26,
+            "mean_conf": 27.91,
+            "missing10_top1": 16.81
+          },
+          "after_yolo_area": {
+            "top1_acc": 10.39,
+            "top3_acc": 22.65,
+            "macro_f1": 10.52,
+            "weighted_f1": 11.03,
+            "mean_conf": 21.21,
+            "missing10_top1": 13.45
+          }
+        },
+        "internet": {
+          "before_yolo": {
+            "top1_acc": 8.8,
+            "top3_acc": 16.79,
+            "macro_f1": 8.22,
+            "weighted_f1": 8.57,
+            "mean_conf": 26.12,
+            "missing10_top1": 10.65,
+            "missing3_labonly_top1": 3.37
+          },
+          "after_yolo_area": {
+            "top1_acc": 8.88,
+            "top3_acc": 18.27,
+            "macro_f1": 8.18,
+            "weighted_f1": 8.3,
+            "mean_conf": 19.81,
+            "missing10_top1": 7.69,
+            "missing3_labonly_top1": 2.25
+          }
+        }
+      }
+    },
+    {
+      "classifier": "logreg",
+      "fit_time_s": 1.34,
+      "macro_avg_top1_before_yolo": 13.51,
+      "macro_avg_top1_after_yolo": 13.74,
+      "scenarios": {
+        "dataset_v2": {
+          "before_yolo": {
+            "top1_acc": 26.94,
+            "top3_acc": 43.76,
+            "macro_f1": 21.24,
+            "weighted_f1": 22.38,
+            "mean_conf": 22.85,
+            "missing10_top1": 54.48,
+            "missing3_labonly_top1": 55.83
+          },
+          "after_yolo_area": {
+            "top1_acc": 28.05,
+            "top3_acc": 44.65,
+            "macro_f1": 22.22,
+            "weighted_f1": 23.25,
+            "mean_conf": 21.92,
+            "missing10_top1": 55.98,
+            "missing3_labonly_top1": 58.75
+          }
+        },
+        "dataset_v2_mobile_stress": {
+          "before_yolo": {
+            "top1_acc": 6.13,
+            "top3_acc": 11.3,
+            "macro_f1": 1.76,
+            "weighted_f1": 1.91,
+            "mean_conf": 19.13,
+            "missing10_top1": 17.26,
+            "missing3_labonly_top1": 29.17
+          },
+          "after_yolo_area": {
+            "top1_acc": 6.13,
+            "top3_acc": 11.48,
+            "macro_f1": 1.76,
+            "weighted_f1": 1.91,
+            "mean_conf": 19.17,
+            "missing10_top1": 17.26,
+            "missing3_labonly_top1": 29.17
+          }
+        },
+        "plantdoc": {
+          "before_yolo": {
+            "top1_acc": 11.86,
+            "top3_acc": 27.54,
+            "macro_f1": 11.68,
+            "weighted_f1": 11.32,
+            "mean_conf": 17.01
+          },
+          "after_yolo_area": {
+            "top1_acc": 13.98,
+            "top3_acc": 27.54,
+            "macro_f1": 13.67,
+            "weighted_f1": 13.32,
+            "mean_conf": 16.63
+          }
+        },
+        "plantwild_test": {
+          "before_yolo": {
+            "top1_acc": 13.39,
+            "top3_acc": 31.04,
+            "macro_f1": 12.76,
+            "weighted_f1": 13.22,
+            "mean_conf": 17.46,
+            "missing10_top1": 22.69
+          },
+          "after_yolo_area": {
+            "top1_acc": 10.76,
+            "top3_acc": 26.53,
+            "macro_f1": 10.3,
+            "weighted_f1": 10.57,
+            "mean_conf": 15.88,
+            "missing10_top1": 5.88
+          }
+        },
+        "internet": {
+          "before_yolo": {
+            "top1_acc": 9.25,
+            "top3_acc": 20.56,
+            "macro_f1": 7.51,
+            "weighted_f1": 7.74,
+            "mean_conf": 17.87,
+            "missing10_top1": 13.91,
+            "missing3_labonly_top1": 3.37
+          },
+          "after_yolo_area": {
+            "top1_acc": 9.76,
+            "top3_acc": 22.63,
+            "macro_f1": 8.12,
+            "weighted_f1": 8.47,
+            "mean_conf": 15.62,
+            "missing10_top1": 7.69,
+            "missing3_labonly_top1": 6.74
+          }
+        }
+      }
+    },
+    {
+      "classifier": "linear_svc_cal",
+      "fit_time_s": 1.86,
+      "macro_avg_top1_before_yolo": 12.03,
+      "macro_avg_top1_after_yolo": 12.3,
+      "scenarios": {
+        "dataset_v2": {
+          "before_yolo": {
+            "top1_acc": 23.13,
+            "top3_acc": 39.52,
+            "macro_f1": 16.4,
+            "weighted_f1": 17.29,
+            "mean_conf": 14.83,
+            "missing10_top1": 51.63,
+            "missing3_labonly_top1": 60.83
+          },
+          "after_yolo_area": {
+            "top1_acc": 23.63,
+            "top3_acc": 41.09,
+            "macro_f1": 16.56,
+            "weighted_f1": 17.47,
+            "mean_conf": 14.22,
+            "missing10_top1": 53.26,
+            "missing3_labonly_top1": 65.0
+          }
+        },
+        "dataset_v2_mobile_stress": {
+          "before_yolo": {
+            "top1_acc": 5.99,
+            "top3_acc": 11.76,
+            "macro_f1": 1.7,
+            "weighted_f1": 1.85,
+            "mean_conf": 13.79,
+            "missing10_top1": 19.16,
+            "missing3_labonly_top1": 32.92
+          },
+          "after_yolo_area": {
+            "top1_acc": 5.99,
+            "top3_acc": 11.83,
+            "macro_f1": 1.7,
+            "weighted_f1": 1.85,
+            "mean_conf": 13.82,
+            "missing10_top1": 19.16,
+            "missing3_labonly_top1": 32.92
+          }
+        },
+        "plantdoc": {
+          "before_yolo": {
+            "top1_acc": 11.02,
+            "top3_acc": 26.69,
+            "macro_f1": 11.03,
+            "weighted_f1": 10.54,
+            "mean_conf": 11.33
+          },
+          "after_yolo_area": {
+            "top1_acc": 13.14,
+            "top3_acc": 24.58,
+            "macro_f1": 13.41,
+            "weighted_f1": 12.55,
+            "mean_conf": 10.83
+          }
+        },
+        "plantwild_test": {
+          "before_yolo": {
+            "top1_acc": 11.51,
+            "top3_acc": 28.79,
+            "macro_f1": 10.98,
+            "weighted_f1": 11.14,
+            "mean_conf": 11.16,
+            "missing10_top1": 23.53
+          },
+          "after_yolo_area": {
+            "top1_acc": 10.01,
+            "top3_acc": 24.28,
+            "macro_f1": 9.35,
+            "weighted_f1": 9.54,
+            "mean_conf": 10.47,
+            "missing10_top1": 10.08
+          }
+        },
+        "internet": {
+          "before_yolo": {
+            "top1_acc": 8.51,
+            "top3_acc": 19.3,
+            "macro_f1": 6.33,
+            "weighted_f1": 6.52,
+            "mean_conf": 11.0,
+            "missing10_top1": 14.5,
+            "missing3_labonly_top1": 5.62
+          },
+          "after_yolo_area": {
+            "top1_acc": 8.73,
+            "top3_acc": 20.27,
+            "macro_f1": 6.56,
+            "weighted_f1": 6.79,
+            "mean_conf": 10.08,
+            "missing10_top1": 9.17,
+            "missing3_labonly_top1": 8.99
+          }
+        }
+      }
+    },
+    {
+      "classifier": "random_forest",
+      "fit_time_s": 0.81,
+      "macro_avg_top1_before_yolo": 18.5,
+      "macro_avg_top1_after_yolo": 17.66,
+      "scenarios": {
+        "dataset_v2": {
+          "before_yolo": {
+            "top1_acc": 42.91,
+            "top3_acc": 64.08,
+            "macro_f1": 38.61,
+            "weighted_f1": 40.0,
+            "mean_conf": 18.29,
+            "missing10_top1": 74.05,
+            "missing3_labonly_top1": 84.17
+          },
+          "after_yolo_area": {
+            "top1_acc": 42.59,
+            "top3_acc": 63.33,
+            "macro_f1": 38.38,
+            "weighted_f1": 39.34,
+            "mean_conf": 18.05,
+            "missing10_top1": 74.86,
+            "missing3_labonly_top1": 86.67
+          }
+        },
+        "dataset_v2_mobile_stress": {
+          "before_yolo": {
+            "top1_acc": 6.91,
+            "top3_acc": 14.58,
+            "macro_f1": 3.16,
+            "weighted_f1": 3.42,
+            "mean_conf": 7.34,
+            "missing10_top1": 6.25,
+            "missing3_labonly_top1": 2.92
+          },
+          "after_yolo_area": {
+            "top1_acc": 6.95,
+            "top3_acc": 14.61,
+            "macro_f1": 3.31,
+            "weighted_f1": 3.52,
+            "mean_conf": 7.35,
+            "missing10_top1": 6.11,
+            "missing3_labonly_top1": 2.5
+          }
+        },
+        "plantdoc": {
+          "before_yolo": {
+            "top1_acc": 13.56,
+            "top3_acc": 27.97,
+            "macro_f1": 14.6,
+            "weighted_f1": 13.64,
+            "mean_conf": 13.42
+          },
+          "after_yolo_area": {
+            "top1_acc": 13.56,
+            "top3_acc": 32.63,
+            "macro_f1": 12.42,
+            "weighted_f1": 11.85,
+            "mean_conf": 11.84
+          }
+        },
+        "plantwild_test": {
+          "before_yolo": {
+            "top1_acc": 17.27,
+            "top3_acc": 32.42,
+            "macro_f1": 17.31,
+            "weighted_f1": 16.94,
+            "mean_conf": 14.3,
+            "missing10_top1": 31.09
+          },
+          "after_yolo_area": {
+            "top1_acc": 14.02,
+            "top3_acc": 30.91,
+            "macro_f1": 13.98,
+            "weighted_f1": 13.49,
+            "mean_conf": 11.67,
+            "missing10_top1": 21.01
+          }
+        },
+        "internet": {
+          "before_yolo": {
+            "top1_acc": 11.83,
+            "top3_acc": 22.56,
+            "macro_f1": 10.33,
+            "weighted_f1": 10.73,
+            "mean_conf": 12.67,
+            "missing10_top1": 16.27,
+            "missing3_labonly_top1": 5.62
+          },
+          "after_yolo_area": {
+            "top1_acc": 11.17,
+            "top3_acc": 23.67,
+            "macro_f1": 9.85,
+            "weighted_f1": 9.98,
+            "mean_conf": 10.34,
+            "missing10_top1": 8.58,
+            "missing3_labonly_top1": 4.49
+          }
+        }
+      }
+    }
+  ],
+  "per_backbone": {
+    "resnet18": {
+      "feature_dim": 512,
+      "deep_only": [
+        {
+          "classifier": "knn_cosine_k15",
+          "fit_time_s": 0.0,
+          "macro_avg_top1_before_yolo": 63.11,
+          "macro_avg_top1_after_yolo": 63.74,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 83.32,
+                "top3_acc": 98.29,
+                "macro_f1": 82.75,
+                "weighted_f1": 82.7,
+                "mean_conf": 77.84,
+                "missing10_top1": 99.05,
+                "missing3_labonly_top1": 98.75
+              },
+              "after_yolo_area": {
+                "top1_acc": 83.43,
+                "top3_acc": 97.83,
+                "macro_f1": 82.85,
+                "weighted_f1": 82.73,
+                "mean_conf": 77.97,
+                "missing10_top1": 99.05,
+                "missing3_labonly_top1": 98.75
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 71.2,
+                "top3_acc": 91.87,
+                "macro_f1": 69.71,
+                "weighted_f1": 70.49,
+                "mean_conf": 68.91,
+                "missing10_top1": 94.97,
+                "missing3_labonly_top1": 95.42
+              },
+              "after_yolo_area": {
+                "top1_acc": 71.1,
+                "top3_acc": 91.73,
+                "macro_f1": 69.63,
+                "weighted_f1": 70.4,
+                "mean_conf": 68.88,
+                "missing10_top1": 94.97,
+                "missing3_labonly_top1": 95.42
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 57.63,
+                "top3_acc": 84.75,
+                "macro_f1": 59.33,
+                "weighted_f1": 59.03,
+                "mean_conf": 56.96
+              },
+              "after_yolo_area": {
+                "top1_acc": 59.75,
+                "top3_acc": 87.71,
+                "macro_f1": 60.37,
+                "weighted_f1": 60.33,
+                "mean_conf": 53.48
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 58.82,
+                "top3_acc": 79.97,
+                "macro_f1": 58.06,
+                "weighted_f1": 58.37,
+                "mean_conf": 58.05,
+                "missing10_top1": 74.79
+              },
+              "after_yolo_area": {
+                "top1_acc": 53.69,
+                "top3_acc": 78.1,
+                "macro_f1": 54.32,
+                "weighted_f1": 53.24,
+                "mean_conf": 48.78,
+                "missing10_top1": 53.78
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 44.6,
+                "top3_acc": 64.79,
+                "macro_f1": 42.2,
+                "weighted_f1": 42.49,
+                "mean_conf": 54.82,
+                "missing10_top1": 38.46,
+                "missing3_labonly_top1": 10.11
+              },
+              "after_yolo_area": {
+                "top1_acc": 50.74,
+                "top3_acc": 69.97,
+                "macro_f1": 47.79,
+                "weighted_f1": 48.22,
+                "mean_conf": 46.17,
+                "missing10_top1": 37.57,
+                "missing3_labonly_top1": 16.85
+              }
+            }
+          }
+        },
+        {
+          "classifier": "logreg",
+          "fit_time_s": 1.08,
+          "macro_avg_top1_before_yolo": 66.59,
+          "macro_avg_top1_after_yolo": 66.77,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 86.14,
+                "top3_acc": 98.11,
+                "macro_f1": 86.1,
+                "weighted_f1": 85.91,
+                "mean_conf": 61.36,
+                "missing10_top1": 97.96,
+                "missing3_labonly_top1": 97.5
+              },
+              "after_yolo_area": {
+                "top1_acc": 86.99,
+                "top3_acc": 98.47,
+                "macro_f1": 87.21,
+                "weighted_f1": 86.75,
+                "mean_conf": 61.6,
+                "missing10_top1": 98.64,
+                "missing3_labonly_top1": 98.33
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 72.13,
+                "top3_acc": 93.41,
+                "macro_f1": 71.07,
+                "weighted_f1": 71.66,
+                "mean_conf": 47.58,
+                "missing10_top1": 94.02,
+                "missing3_labonly_top1": 92.08
+              },
+              "after_yolo_area": {
+                "top1_acc": 71.99,
+                "top3_acc": 93.26,
+                "macro_f1": 70.93,
+                "weighted_f1": 71.51,
+                "mean_conf": 47.54,
+                "missing10_top1": 94.02,
+                "missing3_labonly_top1": 92.08
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 65.25,
+                "top3_acc": 88.14,
+                "macro_f1": 65.67,
+                "weighted_f1": 66.06,
+                "mean_conf": 47.31
+              },
+              "after_yolo_area": {
+                "top1_acc": 67.37,
+                "top3_acc": 92.37,
+                "macro_f1": 66.5,
+                "weighted_f1": 67.18,
+                "mean_conf": 44.81
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 61.2,
+                "top3_acc": 83.85,
+                "macro_f1": 60.5,
+                "weighted_f1": 60.58,
+                "mean_conf": 44.19,
+                "missing10_top1": 68.91
+              },
+              "after_yolo_area": {
+                "top1_acc": 56.82,
+                "top3_acc": 81.48,
+                "macro_f1": 57.36,
+                "weighted_f1": 55.92,
+                "mean_conf": 38.92,
+                "missing10_top1": 51.26
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 48.22,
+                "top3_acc": 69.53,
+                "macro_f1": 45.22,
+                "weighted_f1": 45.82,
+                "mean_conf": 40.09,
+                "missing10_top1": 41.42,
+                "missing3_labonly_top1": 8.99
+              },
+              "after_yolo_area": {
+                "top1_acc": 50.67,
+                "top3_acc": 70.49,
+                "macro_f1": 47.38,
+                "weighted_f1": 47.82,
+                "mean_conf": 35.71,
+                "missing10_top1": 34.32,
+                "missing3_labonly_top1": 11.24
+              }
+            }
+          }
+        },
+        {
+          "classifier": "linear_svc_cal",
+          "fit_time_s": 7.43,
+          "macro_avg_top1_before_yolo": 65.76,
+          "macro_avg_top1_after_yolo": 66.14,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 86.49,
+                "top3_acc": 98.08,
+                "macro_f1": 86.09,
+                "weighted_f1": 86.06,
+                "mean_conf": 69.72,
+                "missing10_top1": 98.37,
+                "missing3_labonly_top1": 97.92
+              },
+              "after_yolo_area": {
+                "top1_acc": 87.13,
+                "top3_acc": 98.4,
+                "macro_f1": 87.03,
+                "weighted_f1": 86.74,
+                "mean_conf": 69.63,
+                "missing10_top1": 98.64,
+                "missing3_labonly_top1": 97.92
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 73.24,
+                "top3_acc": 92.87,
+                "macro_f1": 72.04,
+                "weighted_f1": 72.54,
+                "mean_conf": 60.54,
+                "missing10_top1": 93.34,
+                "missing3_labonly_top1": 89.58
+              },
+              "after_yolo_area": {
+                "top1_acc": 73.13,
+                "top3_acc": 92.73,
+                "macro_f1": 71.93,
+                "weighted_f1": 72.42,
+                "mean_conf": 60.51,
+                "missing10_top1": 93.34,
+                "missing3_labonly_top1": 89.58
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 63.14,
+                "top3_acc": 86.44,
+                "macro_f1": 63.99,
+                "weighted_f1": 64.29,
+                "mean_conf": 56.27
+              },
+              "after_yolo_area": {
+                "top1_acc": 65.68,
+                "top3_acc": 88.98,
+                "macro_f1": 64.89,
+                "weighted_f1": 65.47,
+                "mean_conf": 52.04
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 59.7,
+                "top3_acc": 83.23,
+                "macro_f1": 58.79,
+                "weighted_f1": 59.03,
+                "mean_conf": 54.8,
+                "missing10_top1": 69.75
+              },
+              "after_yolo_area": {
+                "top1_acc": 55.07,
+                "top3_acc": 78.6,
+                "macro_f1": 55.12,
+                "weighted_f1": 53.95,
+                "mean_conf": 46.95,
+                "missing10_top1": 47.06
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 46.23,
+                "top3_acc": 67.38,
+                "macro_f1": 43.42,
+                "weighted_f1": 43.94,
+                "mean_conf": 51.34,
+                "missing10_top1": 38.17,
+                "missing3_labonly_top1": 8.99
+              },
+              "after_yolo_area": {
+                "top1_acc": 49.7,
+                "top3_acc": 69.6,
+                "macro_f1": 46.4,
+                "weighted_f1": 46.9,
+                "mean_conf": 44.28,
+                "missing10_top1": 34.32,
+                "missing3_labonly_top1": 12.36
+              }
+            }
+          }
+        },
+        {
+          "classifier": "random_forest",
+          "fit_time_s": 2.67,
+          "macro_avg_top1_before_yolo": 64.56,
+          "macro_avg_top1_after_yolo": 65.84,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 84.32,
+                "top3_acc": 97.93,
+                "macro_f1": 84.41,
+                "weighted_f1": 84.04,
+                "mean_conf": 40.51,
+                "missing10_top1": 99.18,
+                "missing3_labonly_top1": 99.17
+              },
+              "after_yolo_area": {
+                "top1_acc": 84.68,
+                "top3_acc": 97.97,
+                "macro_f1": 84.74,
+                "weighted_f1": 84.28,
+                "mean_conf": 40.69,
+                "missing10_top1": 99.05,
+                "missing3_labonly_top1": 98.33
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 70.14,
+                "top3_acc": 91.13,
+                "macro_f1": 69.49,
+                "weighted_f1": 70.03,
+                "mean_conf": 29.36,
+                "missing10_top1": 94.16,
+                "missing3_labonly_top1": 94.58
+              },
+              "after_yolo_area": {
+                "top1_acc": 70.03,
+                "top3_acc": 90.98,
+                "macro_f1": 69.38,
+                "weighted_f1": 69.95,
+                "mean_conf": 29.34,
+                "missing10_top1": 94.16,
+                "missing3_labonly_top1": 94.58
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 63.56,
+                "top3_acc": 86.02,
+                "macro_f1": 63.53,
+                "weighted_f1": 63.67,
+                "mean_conf": 29.57
+              },
+              "after_yolo_area": {
+                "top1_acc": 66.53,
+                "top3_acc": 90.68,
+                "macro_f1": 65.76,
+                "weighted_f1": 66.15,
+                "mean_conf": 27.84
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 58.32,
+                "top3_acc": 83.48,
+                "macro_f1": 57.76,
+                "weighted_f1": 57.91,
+                "mean_conf": 27.02,
+                "missing10_top1": 70.59
+              },
+              "after_yolo_area": {
+                "top1_acc": 56.7,
+                "top3_acc": 80.85,
+                "macro_f1": 56.53,
+                "weighted_f1": 55.74,
+                "mean_conf": 23.48,
+                "missing10_top1": 50.42
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 46.45,
+                "top3_acc": 67.68,
+                "macro_f1": 43.34,
+                "weighted_f1": 43.94,
+                "mean_conf": 24.45,
+                "missing10_top1": 38.17,
+                "missing3_labonly_top1": 12.36
+              },
+              "after_yolo_area": {
+                "top1_acc": 51.26,
+                "top3_acc": 70.78,
+                "macro_f1": 47.54,
+                "weighted_f1": 48.17,
+                "mean_conf": 21.4,
+                "missing10_top1": 36.69,
+                "missing3_labonly_top1": 15.73
+              }
+            }
+          }
+        }
+      ],
+      "hybrid_deep_plus_handcrafted": [
+        {
+          "classifier": "knn_cosine_k15",
+          "fit_time_s": 0.0,
+          "macro_avg_top1_before_yolo": 30.29,
+          "macro_avg_top1_after_yolo": 30.99,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 51.35,
+                "top3_acc": 71.74,
+                "macro_f1": 48.49,
+                "weighted_f1": 49.96,
+                "mean_conf": 39.88,
+                "missing10_top1": 80.57,
+                "missing3_labonly_top1": 87.92
+              },
+              "after_yolo_area": {
+                "top1_acc": 54.03,
+                "top3_acc": 74.77,
+                "macro_f1": 51.83,
+                "weighted_f1": 52.71,
+                "mean_conf": 40.66,
+                "missing10_top1": 83.29,
+                "missing3_labonly_top1": 89.58
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 13.44,
+                "top3_acc": 30.19,
+                "macro_f1": 10.14,
+                "weighted_f1": 10.7,
+                "mean_conf": 18.11,
+                "missing10_top1": 23.23,
+                "missing3_labonly_top1": 49.17
+              },
+              "after_yolo_area": {
+                "top1_acc": 13.36,
+                "top3_acc": 30.11,
+                "macro_f1": 10.06,
+                "weighted_f1": 10.61,
+                "mean_conf": 18.12,
+                "missing10_top1": 23.23,
+                "missing3_labonly_top1": 49.17
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 30.51,
+                "top3_acc": 48.31,
+                "macro_f1": 31.4,
+                "weighted_f1": 30.95,
+                "mean_conf": 32.51
+              },
+              "after_yolo_area": {
+                "top1_acc": 32.2,
+                "top3_acc": 55.51,
+                "macro_f1": 32.81,
+                "weighted_f1": 31.73,
+                "mean_conf": 29.67
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 32.17,
+                "top3_acc": 51.94,
+                "macro_f1": 32.43,
+                "weighted_f1": 32.43,
+                "mean_conf": 32.64,
+                "missing10_top1": 42.86
+              },
+              "after_yolo_area": {
+                "top1_acc": 30.04,
+                "top3_acc": 50.31,
+                "macro_f1": 30.19,
+                "weighted_f1": 30.54,
+                "mean_conf": 26.0,
+                "missing10_top1": 31.93
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 23.96,
+                "top3_acc": 38.46,
+                "macro_f1": 22.03,
+                "weighted_f1": 22.76,
+                "mean_conf": 30.15,
+                "missing10_top1": 23.67,
+                "missing3_labonly_top1": 5.62
+              },
+              "after_yolo_area": {
+                "top1_acc": 25.3,
+                "top3_acc": 41.57,
+                "macro_f1": 23.85,
+                "weighted_f1": 24.34,
+                "mean_conf": 23.92,
+                "missing10_top1": 18.93,
+                "missing3_labonly_top1": 3.37
+              }
+            }
+          }
+        },
+        {
+          "classifier": "logreg",
+          "fit_time_s": 1.68,
+          "macro_avg_top1_before_yolo": 63.37,
+          "macro_avg_top1_after_yolo": 63.64,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 85.89,
+                "top3_acc": 98.36,
+                "macro_f1": 85.89,
+                "weighted_f1": 85.7,
+                "mean_conf": 64.84,
+                "missing10_top1": 97.96,
+                "missing3_labonly_top1": 97.5
+              },
+              "after_yolo_area": {
+                "top1_acc": 87.03,
+                "top3_acc": 98.57,
+                "macro_f1": 87.07,
+                "weighted_f1": 86.72,
+                "mean_conf": 65.02,
+                "missing10_top1": 98.23,
+                "missing3_labonly_top1": 98.33
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 63.51,
+                "top3_acc": 87.63,
+                "macro_f1": 60.9,
+                "weighted_f1": 62.7,
+                "mean_conf": 45.55,
+                "missing10_top1": 90.22,
+                "missing3_labonly_top1": 92.5
+              },
+              "after_yolo_area": {
+                "top1_acc": 63.36,
+                "top3_acc": 87.49,
+                "macro_f1": 60.78,
+                "weighted_f1": 62.57,
+                "mean_conf": 45.54,
+                "missing10_top1": 90.22,
+                "missing3_labonly_top1": 92.5
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 61.86,
+                "top3_acc": 86.44,
+                "macro_f1": 62.38,
+                "weighted_f1": 62.42,
+                "mean_conf": 48.19
+              },
+              "after_yolo_area": {
+                "top1_acc": 63.98,
+                "top3_acc": 89.83,
+                "macro_f1": 62.96,
+                "weighted_f1": 63.43,
+                "mean_conf": 46.15
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 59.2,
+                "top3_acc": 83.6,
+                "macro_f1": 58.63,
+                "weighted_f1": 58.84,
+                "mean_conf": 46.13,
+                "missing10_top1": 68.91
+              },
+              "after_yolo_area": {
+                "top1_acc": 55.07,
+                "top3_acc": 77.97,
+                "macro_f1": 55.06,
+                "weighted_f1": 54.12,
+                "mean_conf": 40.4,
+                "missing10_top1": 44.54
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 46.38,
+                "top3_acc": 66.27,
+                "macro_f1": 43.66,
+                "weighted_f1": 44.15,
+                "mean_conf": 42.18,
+                "missing10_top1": 39.35,
+                "missing3_labonly_top1": 10.11
+              },
+              "after_yolo_area": {
+                "top1_acc": 48.74,
+                "top3_acc": 68.42,
+                "macro_f1": 45.68,
+                "weighted_f1": 46.14,
+                "mean_conf": 37.49,
+                "missing10_top1": 35.8,
+                "missing3_labonly_top1": 15.73
+              }
+            }
+          }
+        },
+        {
+          "classifier": "linear_svc_cal",
+          "fit_time_s": 12.6,
+          "macro_avg_top1_before_yolo": 64.39,
+          "macro_avg_top1_after_yolo": 64.91,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 87.81,
+                "top3_acc": 98.57,
+                "macro_f1": 87.55,
+                "weighted_f1": 87.51,
+                "mean_conf": 68.69,
+                "missing10_top1": 98.51,
+                "missing3_labonly_top1": 98.33
+              },
+              "after_yolo_area": {
+                "top1_acc": 89.09,
+                "top3_acc": 98.79,
+                "macro_f1": 88.91,
+                "weighted_f1": 88.75,
+                "mean_conf": 69.08,
+                "missing10_top1": 98.78,
+                "missing3_labonly_top1": 98.75
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 67.25,
+                "top3_acc": 90.31,
+                "macro_f1": 65.17,
+                "weighted_f1": 67.08,
+                "mean_conf": 55.44,
+                "missing10_top1": 91.3,
+                "missing3_labonly_top1": 93.33
+              },
+              "after_yolo_area": {
+                "top1_acc": 67.14,
+                "top3_acc": 90.16,
+                "macro_f1": 65.06,
+                "weighted_f1": 66.97,
+                "mean_conf": 55.44,
+                "missing10_top1": 91.3,
+                "missing3_labonly_top1": 93.33
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 61.86,
+                "top3_acc": 85.17,
+                "macro_f1": 62.62,
+                "weighted_f1": 62.68,
+                "mean_conf": 54.14
+              },
+              "after_yolo_area": {
+                "top1_acc": 63.98,
+                "top3_acc": 88.14,
+                "macro_f1": 63.76,
+                "weighted_f1": 64.31,
+                "mean_conf": 51.08
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 59.32,
+                "top3_acc": 81.85,
+                "macro_f1": 58.38,
+                "weighted_f1": 58.78,
+                "mean_conf": 53.18,
+                "missing10_top1": 72.27
+              },
+              "after_yolo_area": {
+                "top1_acc": 54.94,
+                "top3_acc": 76.6,
+                "macro_f1": 55.03,
+                "weighted_f1": 54.06,
+                "mean_conf": 45.63,
+                "missing10_top1": 44.54
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 45.71,
+                "top3_acc": 65.31,
+                "macro_f1": 43.22,
+                "weighted_f1": 43.65,
+                "mean_conf": 50.11,
+                "missing10_top1": 36.98,
+                "missing3_labonly_top1": 8.99
+              },
+              "after_yolo_area": {
+                "top1_acc": 49.41,
+                "top3_acc": 68.2,
+                "macro_f1": 46.37,
+                "weighted_f1": 46.91,
+                "mean_conf": 43.4,
+                "missing10_top1": 34.32,
+                "missing3_labonly_top1": 13.48
+              }
+            }
+          }
+        }
+      ]
+    },
+    "efficientnet_b0": {
+      "feature_dim": 1280,
+      "deep_only": [
+        {
+          "classifier": "knn_cosine_k15",
+          "fit_time_s": 0.0,
+          "macro_avg_top1_before_yolo": 63.87,
+          "macro_avg_top1_after_yolo": 64.96,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 83.21,
+                "top3_acc": 97.72,
+                "macro_f1": 82.61,
+                "weighted_f1": 82.64,
+                "mean_conf": 76.24,
+                "missing10_top1": 97.96,
+                "missing3_labonly_top1": 96.25
+              },
+              "after_yolo_area": {
+                "top1_acc": 83.25,
+                "top3_acc": 97.72,
+                "macro_f1": 82.54,
+                "weighted_f1": 82.57,
+                "mean_conf": 76.01,
+                "missing10_top1": 98.37,
+                "missing3_labonly_top1": 97.92
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 71.49,
+                "top3_acc": 91.34,
+                "macro_f1": 70.35,
+                "weighted_f1": 70.71,
+                "mean_conf": 65.22,
+                "missing10_top1": 90.62,
+                "missing3_labonly_top1": 90.0
+              },
+              "after_yolo_area": {
+                "top1_acc": 71.38,
+                "top3_acc": 91.2,
+                "macro_f1": 70.24,
+                "weighted_f1": 70.6,
+                "mean_conf": 65.17,
+                "missing10_top1": 90.62,
+                "missing3_labonly_top1": 90.0
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 61.02,
+                "top3_acc": 83.05,
+                "macro_f1": 62.03,
+                "weighted_f1": 61.27,
+                "mean_conf": 56.18
+              },
+              "after_yolo_area": {
+                "top1_acc": 63.14,
+                "top3_acc": 88.56,
+                "macro_f1": 63.74,
+                "weighted_f1": 63.45,
+                "mean_conf": 51.93
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 58.57,
+                "top3_acc": 82.48,
+                "macro_f1": 58.07,
+                "weighted_f1": 57.81,
+                "mean_conf": 57.74,
+                "missing10_top1": 75.63
+              },
+              "after_yolo_area": {
+                "top1_acc": 56.2,
+                "top3_acc": 79.1,
+                "macro_f1": 57.14,
+                "weighted_f1": 55.99,
+                "mean_conf": 48.76,
+                "missing10_top1": 61.34
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 45.04,
+                "top3_acc": 65.61,
+                "macro_f1": 41.97,
+                "weighted_f1": 42.75,
+                "mean_conf": 53.37,
+                "missing10_top1": 42.31,
+                "missing3_labonly_top1": 15.73
+              },
+              "after_yolo_area": {
+                "top1_acc": 50.81,
+                "top3_acc": 70.71,
+                "macro_f1": 48.14,
+                "weighted_f1": 49.05,
+                "mean_conf": 46.01,
+                "missing10_top1": 41.42,
+                "missing3_labonly_top1": 19.1
+              }
+            }
+          }
+        },
+        {
+          "classifier": "logreg",
+          "fit_time_s": 2.69,
+          "macro_avg_top1_before_yolo": 67.56,
+          "macro_avg_top1_after_yolo": 67.28,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 86.56,
+                "top3_acc": 98.36,
+                "macro_f1": 86.45,
+                "weighted_f1": 86.18,
+                "mean_conf": 63.08,
+                "missing10_top1": 97.55,
+                "missing3_labonly_top1": 95.42
+              },
+              "after_yolo_area": {
+                "top1_acc": 86.32,
+                "top3_acc": 98.22,
+                "macro_f1": 86.09,
+                "weighted_f1": 85.86,
+                "mean_conf": 62.9,
+                "missing10_top1": 98.1,
+                "missing3_labonly_top1": 97.5
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 71.45,
+                "top3_acc": 92.2,
+                "macro_f1": 71.43,
+                "weighted_f1": 71.48,
+                "mean_conf": 44.15,
+                "missing10_top1": 85.87,
+                "missing3_labonly_top1": 85.42
+              },
+              "after_yolo_area": {
+                "top1_acc": 71.31,
+                "top3_acc": 92.05,
+                "macro_f1": 71.3,
+                "weighted_f1": 71.34,
+                "mean_conf": 44.12,
+                "missing10_top1": 85.87,
+                "missing3_labonly_top1": 85.42
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 65.25,
+                "top3_acc": 90.25,
+                "macro_f1": 65.63,
+                "weighted_f1": 65.86,
+                "mean_conf": 48.51
+              },
+              "after_yolo_area": {
+                "top1_acc": 66.1,
+                "top3_acc": 92.37,
+                "macro_f1": 66.49,
+                "weighted_f1": 66.82,
+                "mean_conf": 46.03
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 63.2,
+                "top3_acc": 88.49,
+                "macro_f1": 62.62,
+                "weighted_f1": 62.64,
+                "mean_conf": 46.3,
+                "missing10_top1": 75.63
+              },
+              "after_yolo_area": {
+                "top1_acc": 60.45,
+                "top3_acc": 84.61,
+                "macro_f1": 60.41,
+                "weighted_f1": 59.8,
+                "mean_conf": 40.39,
+                "missing10_top1": 57.14
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 51.33,
+                "top3_acc": 68.71,
+                "macro_f1": 48.21,
+                "weighted_f1": 48.94,
+                "mean_conf": 41.19,
+                "missing10_top1": 44.97,
+                "missing3_labonly_top1": 10.11
+              },
+              "after_yolo_area": {
+                "top1_acc": 52.22,
+                "top3_acc": 71.67,
+                "macro_f1": 49.2,
+                "weighted_f1": 49.89,
+                "mean_conf": 36.99,
+                "missing10_top1": 37.87,
+                "missing3_labonly_top1": 13.48
+              }
+            }
+          }
+        },
+        {
+          "classifier": "linear_svc_cal",
+          "fit_time_s": 30.25,
+          "macro_avg_top1_before_yolo": 67.04,
+          "macro_avg_top1_after_yolo": 67.38,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 87.1,
+                "top3_acc": 98.29,
+                "macro_f1": 86.76,
+                "weighted_f1": 86.57,
+                "mean_conf": 69.4,
+                "missing10_top1": 97.83,
+                "missing3_labonly_top1": 95.83
+              },
+              "after_yolo_area": {
+                "top1_acc": 86.74,
+                "top3_acc": 98.08,
+                "macro_f1": 86.32,
+                "weighted_f1": 86.22,
+                "mean_conf": 69.17,
+                "missing10_top1": 98.23,
+                "missing3_labonly_top1": 97.5
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 72.45,
+                "top3_acc": 91.52,
+                "macro_f1": 72.17,
+                "weighted_f1": 72.47,
+                "mean_conf": 57.27,
+                "missing10_top1": 86.28,
+                "missing3_labonly_top1": 85.42
+              },
+              "after_yolo_area": {
+                "top1_acc": 72.34,
+                "top3_acc": 91.41,
+                "macro_f1": 72.07,
+                "weighted_f1": 72.36,
+                "mean_conf": 57.24,
+                "missing10_top1": 86.28,
+                "missing3_labonly_top1": 85.42
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 63.98,
+                "top3_acc": 89.41,
+                "macro_f1": 64.49,
+                "weighted_f1": 64.81,
+                "mean_conf": 56.19
+              },
+              "after_yolo_area": {
+                "top1_acc": 66.95,
+                "top3_acc": 91.53,
+                "macro_f1": 67.07,
+                "weighted_f1": 67.41,
+                "mean_conf": 52.46
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 61.58,
+                "top3_acc": 86.11,
+                "macro_f1": 60.89,
+                "weighted_f1": 60.76,
+                "mean_conf": 55.46,
+                "missing10_top1": 73.11
+              },
+              "after_yolo_area": {
+                "top1_acc": 60.08,
+                "top3_acc": 82.1,
+                "macro_f1": 60.3,
+                "weighted_f1": 59.69,
+                "mean_conf": 47.33,
+                "missing10_top1": 57.14
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 50.07,
+                "top3_acc": 67.16,
+                "macro_f1": 47.22,
+                "weighted_f1": 47.82,
+                "mean_conf": 51.21,
+                "missing10_top1": 42.01,
+                "missing3_labonly_top1": 13.48
+              },
+              "after_yolo_area": {
+                "top1_acc": 50.81,
+                "top3_acc": 70.12,
+                "macro_f1": 47.89,
+                "weighted_f1": 48.44,
+                "mean_conf": 44.71,
+                "missing10_top1": 36.69,
+                "missing3_labonly_top1": 14.61
+              }
+            }
+          }
+        },
+        {
+          "classifier": "random_forest",
+          "fit_time_s": 5.99,
+          "macro_avg_top1_before_yolo": 63.36,
+          "macro_avg_top1_after_yolo": 64.48,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 82.11,
+                "top3_acc": 97.51,
+                "macro_f1": 81.52,
+                "weighted_f1": 81.49,
+                "mean_conf": 33.51,
+                "missing10_top1": 98.23,
+                "missing3_labonly_top1": 98.33
+              },
+              "after_yolo_area": {
+                "top1_acc": 80.9,
+                "top3_acc": 97.15,
+                "macro_f1": 80.19,
+                "weighted_f1": 80.26,
+                "mean_conf": 33.4,
+                "missing10_top1": 97.69,
+                "missing3_labonly_top1": 97.92
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 66.71,
+                "top3_acc": 89.31,
+                "macro_f1": 65.57,
+                "weighted_f1": 65.74,
+                "mean_conf": 22.13,
+                "missing10_top1": 89.81,
+                "missing3_labonly_top1": 90.42
+              },
+              "after_yolo_area": {
+                "top1_acc": 66.54,
+                "top3_acc": 89.17,
+                "macro_f1": 65.34,
+                "weighted_f1": 65.53,
+                "mean_conf": 22.11,
+                "missing10_top1": 89.81,
+                "missing3_labonly_top1": 90.42
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 62.29,
+                "top3_acc": 85.17,
+                "macro_f1": 63.64,
+                "weighted_f1": 63.15,
+                "mean_conf": 23.55
+              },
+              "after_yolo_area": {
+                "top1_acc": 66.95,
+                "top3_acc": 90.25,
+                "macro_f1": 67.67,
+                "weighted_f1": 67.32,
+                "mean_conf": 22.2
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 58.2,
+                "top3_acc": 83.23,
+                "macro_f1": 57.1,
+                "weighted_f1": 56.71,
+                "mean_conf": 21.96,
+                "missing10_top1": 76.47
+              },
+              "after_yolo_area": {
+                "top1_acc": 57.32,
+                "top3_acc": 82.1,
+                "macro_f1": 57.5,
+                "weighted_f1": 56.95,
+                "mean_conf": 19.05,
+                "missing10_top1": 57.98
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 47.49,
+                "top3_acc": 66.64,
+                "macro_f1": 43.87,
+                "weighted_f1": 44.19,
+                "mean_conf": 19.67,
+                "missing10_top1": 42.01,
+                "missing3_labonly_top1": 20.22
+              },
+              "after_yolo_area": {
+                "top1_acc": 50.67,
+                "top3_acc": 71.97,
+                "macro_f1": 47.78,
+                "weighted_f1": 48.21,
+                "mean_conf": 17.58,
+                "missing10_top1": 41.42,
+                "missing3_labonly_top1": 20.22
+              }
+            }
+          }
+        }
+      ],
+      "hybrid_deep_plus_handcrafted": [
+        {
+          "classifier": "knn_cosine_k15",
+          "fit_time_s": 0.0,
+          "macro_avg_top1_before_yolo": 32.11,
+          "macro_avg_top1_after_yolo": 32.52,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 52.42,
+                "top3_acc": 74.59,
+                "macro_f1": 50.73,
+                "weighted_f1": 51.59,
+                "mean_conf": 41.61,
+                "missing10_top1": 80.98,
+                "missing3_labonly_top1": 88.33
+              },
+              "after_yolo_area": {
+                "top1_acc": 55.49,
+                "top3_acc": 77.51,
+                "macro_f1": 54.09,
+                "weighted_f1": 54.56,
+                "mean_conf": 42.66,
+                "missing10_top1": 83.97,
+                "missing3_labonly_top1": 90.42
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 16.04,
+                "top3_acc": 32.07,
+                "macro_f1": 12.98,
+                "weighted_f1": 13.91,
+                "mean_conf": 17.88,
+                "missing10_top1": 22.55,
+                "missing3_labonly_top1": 47.08
+              },
+              "after_yolo_area": {
+                "top1_acc": 15.97,
+                "top3_acc": 32.0,
+                "macro_f1": 12.93,
+                "weighted_f1": 13.87,
+                "mean_conf": 17.89,
+                "missing10_top1": 22.55,
+                "missing3_labonly_top1": 47.08
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 33.47,
+                "top3_acc": 56.36,
+                "macro_f1": 34.6,
+                "weighted_f1": 33.31,
+                "mean_conf": 35.88
+              },
+              "after_yolo_area": {
+                "top1_acc": 33.9,
+                "top3_acc": 63.14,
+                "macro_f1": 33.72,
+                "weighted_f1": 32.7,
+                "mean_conf": 31.82
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 34.29,
+                "top3_acc": 57.57,
+                "macro_f1": 34.52,
+                "weighted_f1": 34.57,
+                "mean_conf": 34.48,
+                "missing10_top1": 48.74
+              },
+              "after_yolo_area": {
+                "top1_acc": 30.04,
+                "top3_acc": 53.94,
+                "macro_f1": 29.52,
+                "weighted_f1": 30.53,
+                "mean_conf": 27.83,
+                "missing10_top1": 31.93
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 24.33,
+                "top3_acc": 41.86,
+                "macro_f1": 22.49,
+                "weighted_f1": 23.32,
+                "mean_conf": 31.33,
+                "missing10_top1": 25.74,
+                "missing3_labonly_top1": 4.49
+              },
+              "after_yolo_area": {
+                "top1_acc": 27.22,
+                "top3_acc": 45.12,
+                "macro_f1": 25.63,
+                "weighted_f1": 26.38,
+                "mean_conf": 25.34,
+                "missing10_top1": 21.3,
+                "missing3_labonly_top1": 4.49
+              }
+            }
+          }
+        },
+        {
+          "classifier": "logreg",
+          "fit_time_s": 7.07,
+          "macro_avg_top1_before_yolo": 64.34,
+          "macro_avg_top1_after_yolo": 65.1,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 86.32,
+                "top3_acc": 98.43,
+                "macro_f1": 86.52,
+                "weighted_f1": 86.13,
+                "mean_conf": 65.78,
+                "missing10_top1": 98.64,
+                "missing3_labonly_top1": 99.17
+              },
+              "after_yolo_area": {
+                "top1_acc": 86.28,
+                "top3_acc": 98.68,
+                "macro_f1": 86.6,
+                "weighted_f1": 86.08,
+                "mean_conf": 65.81,
+                "missing10_top1": 97.96,
+                "missing3_labonly_top1": 97.92
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 67.36,
+                "top3_acc": 90.81,
+                "macro_f1": 66.72,
+                "weighted_f1": 67.77,
+                "mean_conf": 42.33,
+                "missing10_top1": 88.18,
+                "missing3_labonly_top1": 96.67
+              },
+              "after_yolo_area": {
+                "top1_acc": 67.25,
+                "top3_acc": 90.7,
+                "macro_f1": 66.63,
+                "weighted_f1": 67.67,
+                "mean_conf": 42.3,
+                "missing10_top1": 88.18,
+                "missing3_labonly_top1": 96.67
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 59.75,
+                "top3_acc": 87.29,
+                "macro_f1": 60.59,
+                "weighted_f1": 59.98,
+                "mean_conf": 49.96
+              },
+              "after_yolo_area": {
+                "top1_acc": 63.98,
+                "top3_acc": 90.68,
+                "macro_f1": 64.18,
+                "weighted_f1": 64.23,
+                "mean_conf": 47.95
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 61.08,
+                "top3_acc": 86.11,
+                "macro_f1": 60.21,
+                "weighted_f1": 60.44,
+                "mean_conf": 48.08,
+                "missing10_top1": 73.11
+              },
+              "after_yolo_area": {
+                "top1_acc": 57.57,
+                "top3_acc": 81.35,
+                "macro_f1": 58.17,
+                "weighted_f1": 57.11,
+                "mean_conf": 42.25,
+                "missing10_top1": 52.94
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 47.19,
+                "top3_acc": 68.27,
+                "macro_f1": 44.34,
+                "weighted_f1": 45.07,
+                "mean_conf": 43.51,
+                "missing10_top1": 40.83,
+                "missing3_labonly_top1": 8.99
+              },
+              "after_yolo_area": {
+                "top1_acc": 50.44,
+                "top3_acc": 70.12,
+                "macro_f1": 47.44,
+                "weighted_f1": 48.16,
+                "mean_conf": 38.84,
+                "missing10_top1": 36.98,
+                "missing3_labonly_top1": 12.36
+              }
+            }
+          }
+        },
+        {
+          "classifier": "linear_svc_cal",
+          "fit_time_s": 59.07,
+          "macro_avg_top1_before_yolo": 65.66,
+          "macro_avg_top1_after_yolo": 66.29,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 87.99,
+                "top3_acc": 98.65,
+                "macro_f1": 88.13,
+                "weighted_f1": 87.79,
+                "mean_conf": 68.57,
+                "missing10_top1": 98.51,
+                "missing3_labonly_top1": 97.92
+              },
+              "after_yolo_area": {
+                "top1_acc": 87.38,
+                "top3_acc": 98.68,
+                "macro_f1": 87.48,
+                "weighted_f1": 87.14,
+                "mean_conf": 68.93,
+                "missing10_top1": 98.51,
+                "missing3_labonly_top1": 98.75
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 71.03,
+                "top3_acc": 91.45,
+                "macro_f1": 70.57,
+                "weighted_f1": 71.14,
+                "mean_conf": 54.13,
+                "missing10_top1": 89.95,
+                "missing3_labonly_top1": 95.42
+              },
+              "after_yolo_area": {
+                "top1_acc": 70.92,
+                "top3_acc": 91.34,
+                "macro_f1": 70.47,
+                "weighted_f1": 71.03,
+                "mean_conf": 54.08,
+                "missing10_top1": 89.95,
+                "missing3_labonly_top1": 95.42
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 60.59,
+                "top3_acc": 86.02,
+                "macro_f1": 61.67,
+                "weighted_f1": 61.62,
+                "mean_conf": 55.05
+              },
+              "after_yolo_area": {
+                "top1_acc": 65.25,
+                "top3_acc": 91.1,
+                "macro_f1": 66.29,
+                "weighted_f1": 66.42,
+                "mean_conf": 51.1
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 60.33,
+                "top3_acc": 85.48,
+                "macro_f1": 60.06,
+                "weighted_f1": 59.84,
+                "mean_conf": 53.61,
+                "missing10_top1": 67.23
+              },
+              "after_yolo_area": {
+                "top1_acc": 57.7,
+                "top3_acc": 80.23,
+                "macro_f1": 57.96,
+                "weighted_f1": 57.19,
+                "mean_conf": 46.23,
+                "missing10_top1": 52.1
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 48.37,
+                "top3_acc": 67.75,
+                "macro_f1": 45.83,
+                "weighted_f1": 46.32,
+                "mean_conf": 49.58,
+                "missing10_top1": 41.72,
+                "missing3_labonly_top1": 11.24
+              },
+              "after_yolo_area": {
+                "top1_acc": 50.22,
+                "top3_acc": 69.53,
+                "macro_f1": 47.32,
+                "weighted_f1": 47.93,
+                "mean_conf": 43.32,
+                "missing10_top1": 37.28,
+                "missing3_labonly_top1": 12.36
+              }
+            }
+          }
+        }
+      ]
+    },
+    "convnext_tiny": {
+      "feature_dim": 768,
+      "deep_only": [
+        {
+          "classifier": "knn_cosine_k15",
+          "fit_time_s": 0.0,
+          "macro_avg_top1_before_yolo": 69.31,
+          "macro_avg_top1_after_yolo": 69.58,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 88.49,
+                "top3_acc": 98.5,
+                "macro_f1": 88.63,
+                "weighted_f1": 88.29,
+                "mean_conf": 81.31,
+                "missing10_top1": 99.05,
+                "missing3_labonly_top1": 98.33
+              },
+              "after_yolo_area": {
+                "top1_acc": 88.85,
+                "top3_acc": 98.47,
+                "macro_f1": 88.9,
+                "weighted_f1": 88.64,
+                "mean_conf": 81.4,
+                "missing10_top1": 99.18,
+                "missing3_labonly_top1": 98.75
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 78.12,
+                "top3_acc": 95.47,
+                "macro_f1": 77.28,
+                "weighted_f1": 77.21,
+                "mean_conf": 72.56,
+                "missing10_top1": 97.15,
+                "missing3_labonly_top1": 96.25
+              },
+              "after_yolo_area": {
+                "top1_acc": 78.05,
+                "top3_acc": 95.37,
+                "macro_f1": 77.22,
+                "weighted_f1": 77.15,
+                "mean_conf": 72.53,
+                "missing10_top1": 97.15,
+                "missing3_labonly_top1": 96.25
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 63.14,
+                "top3_acc": 88.14,
+                "macro_f1": 63.89,
+                "weighted_f1": 63.9,
+                "mean_conf": 63.35
+              },
+              "after_yolo_area": {
+                "top1_acc": 66.95,
+                "top3_acc": 92.37,
+                "macro_f1": 66.18,
+                "weighted_f1": 66.48,
+                "mean_conf": 59.15
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 64.21,
+                "top3_acc": 88.49,
+                "macro_f1": 63.35,
+                "weighted_f1": 63.93,
+                "mean_conf": 64.95,
+                "missing10_top1": 76.47
+              },
+              "after_yolo_area": {
+                "top1_acc": 59.82,
+                "top3_acc": 82.6,
+                "macro_f1": 60.04,
+                "weighted_f1": 59.65,
+                "mean_conf": 53.86,
+                "missing10_top1": 61.34
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 52.59,
+                "top3_acc": 72.12,
+                "macro_f1": 49.34,
+                "weighted_f1": 49.96,
+                "mean_conf": 58.5,
+                "missing10_top1": 45.27,
+                "missing3_labonly_top1": 17.98
+              },
+              "after_yolo_area": {
+                "top1_acc": 54.22,
+                "top3_acc": 72.63,
+                "macro_f1": 51.31,
+                "weighted_f1": 52.23,
+                "mean_conf": 49.89,
+                "missing10_top1": 41.42,
+                "missing3_labonly_top1": 21.35
+              }
+            }
+          }
+        },
+        {
+          "classifier": "logreg",
+          "fit_time_s": 4.6,
+          "macro_avg_top1_before_yolo": 75.37,
+          "macro_avg_top1_after_yolo": 73.35,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 92.3,
+                "top3_acc": 99.32,
+                "macro_f1": 92.53,
+                "weighted_f1": 92.29,
+                "mean_conf": 70.61,
+                "missing10_top1": 98.1,
+                "missing3_labonly_top1": 97.08
+              },
+              "after_yolo_area": {
+                "top1_acc": 92.52,
+                "top3_acc": 99.25,
+                "macro_f1": 92.75,
+                "weighted_f1": 92.48,
+                "mean_conf": 70.48,
+                "missing10_top1": 98.64,
+                "missing3_labonly_top1": 98.33
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 82.43,
+                "top3_acc": 96.58,
+                "macro_f1": 82.51,
+                "weighted_f1": 82.15,
+                "mean_conf": 52.9,
+                "missing10_top1": 93.21,
+                "missing3_labonly_top1": 94.58
+              },
+              "after_yolo_area": {
+                "top1_acc": 82.36,
+                "top3_acc": 96.51,
+                "macro_f1": 82.43,
+                "weighted_f1": 82.08,
+                "mean_conf": 52.85,
+                "missing10_top1": 93.21,
+                "missing3_labonly_top1": 94.58
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 72.88,
+                "top3_acc": 93.64,
+                "macro_f1": 72.78,
+                "weighted_f1": 73.64,
+                "mean_conf": 56.75
+              },
+              "after_yolo_area": {
+                "top1_acc": 69.49,
+                "top3_acc": 95.34,
+                "macro_f1": 69.01,
+                "weighted_f1": 69.57,
+                "mean_conf": 53.6
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 70.96,
+                "top3_acc": 91.74,
+                "macro_f1": 70.66,
+                "weighted_f1": 70.78,
+                "mean_conf": 54.76,
+                "missing10_top1": 80.67
+              },
+              "after_yolo_area": {
+                "top1_acc": 64.33,
+                "top3_acc": 86.36,
+                "macro_f1": 64.75,
+                "weighted_f1": 64.44,
+                "mean_conf": 45.15,
+                "missing10_top1": 58.82
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 58.28,
+                "top3_acc": 75.74,
+                "macro_f1": 55.36,
+                "weighted_f1": 56.01,
+                "mean_conf": 46.72,
+                "missing10_top1": 47.63,
+                "missing3_labonly_top1": 12.36
+              },
+              "after_yolo_area": {
+                "top1_acc": 58.06,
+                "top3_acc": 75.07,
+                "macro_f1": 54.87,
+                "weighted_f1": 55.57,
+                "mean_conf": 40.51,
+                "missing10_top1": 39.05,
+                "missing3_labonly_top1": 14.61
+              }
+            }
+          }
+        },
+        {
+          "classifier": "linear_svc_cal",
+          "fit_time_s": 13.68,
+          "macro_avg_top1_before_yolo": 74.86,
+          "macro_avg_top1_after_yolo": 73.09,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 93.12,
+                "top3_acc": 99.11,
+                "macro_f1": 93.27,
+                "weighted_f1": 93.04,
+                "mean_conf": 78.48,
+                "missing10_top1": 98.78,
+                "missing3_labonly_top1": 97.5
+              },
+              "after_yolo_area": {
+                "top1_acc": 93.01,
+                "top3_acc": 99.11,
+                "macro_f1": 93.05,
+                "weighted_f1": 92.85,
+                "mean_conf": 78.26,
+                "missing10_top1": 98.78,
+                "missing3_labonly_top1": 97.5
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 82.32,
+                "top3_acc": 96.04,
+                "macro_f1": 82.38,
+                "weighted_f1": 81.85,
+                "mean_conf": 67.74,
+                "missing10_top1": 93.07,
+                "missing3_labonly_top1": 92.08
+              },
+              "after_yolo_area": {
+                "top1_acc": 82.25,
+                "top3_acc": 96.01,
+                "macro_f1": 82.3,
+                "weighted_f1": 81.77,
+                "mean_conf": 67.71,
+                "missing10_top1": 93.07,
+                "missing3_labonly_top1": 92.08
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 70.76,
+                "top3_acc": 91.1,
+                "macro_f1": 70.4,
+                "weighted_f1": 71.24,
+                "mean_conf": 65.64
+              },
+              "after_yolo_area": {
+                "top1_acc": 69.49,
+                "top3_acc": 92.8,
+                "macro_f1": 68.82,
+                "weighted_f1": 69.51,
+                "mean_conf": 61.5
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 71.46,
+                "top3_acc": 89.99,
+                "macro_f1": 70.7,
+                "weighted_f1": 71.1,
+                "mean_conf": 65.46,
+                "missing10_top1": 81.51
+              },
+              "after_yolo_area": {
+                "top1_acc": 63.83,
+                "top3_acc": 84.73,
+                "macro_f1": 63.97,
+                "weighted_f1": 63.96,
+                "mean_conf": 54.34,
+                "missing10_top1": 58.82
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 56.66,
+                "top3_acc": 73.52,
+                "macro_f1": 53.73,
+                "weighted_f1": 54.33,
+                "mean_conf": 58.67,
+                "missing10_top1": 46.15,
+                "missing3_labonly_top1": 12.36
+              },
+              "after_yolo_area": {
+                "top1_acc": 56.88,
+                "top3_acc": 73.45,
+                "macro_f1": 53.91,
+                "weighted_f1": 54.65,
+                "mean_conf": 50.04,
+                "missing10_top1": 39.94,
+                "missing3_labonly_top1": 15.73
+              }
+            }
+          }
+        },
+        {
+          "classifier": "random_forest",
+          "fit_time_s": 3.49,
+          "macro_avg_top1_before_yolo": 69.1,
+          "macro_avg_top1_after_yolo": 68.95,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 86.6,
+                "top3_acc": 98.33,
+                "macro_f1": 86.88,
+                "weighted_f1": 86.56,
+                "mean_conf": 31.69,
+                "missing10_top1": 99.18,
+                "missing3_labonly_top1": 99.17
+              },
+              "after_yolo_area": {
+                "top1_acc": 86.71,
+                "top3_acc": 98.25,
+                "macro_f1": 86.93,
+                "weighted_f1": 86.59,
+                "mean_conf": 31.75,
+                "missing10_top1": 99.18,
+                "missing3_labonly_top1": 99.58
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 74.13,
+                "top3_acc": 92.84,
+                "macro_f1": 74.2,
+                "weighted_f1": 73.83,
+                "mean_conf": 19.62,
+                "missing10_top1": 91.85,
+                "missing3_labonly_top1": 93.75
+              },
+              "after_yolo_area": {
+                "top1_acc": 74.06,
+                "top3_acc": 92.77,
+                "macro_f1": 74.13,
+                "weighted_f1": 73.76,
+                "mean_conf": 19.6,
+                "missing10_top1": 91.85,
+                "missing3_labonly_top1": 93.75
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 65.25,
+                "top3_acc": 89.41,
+                "macro_f1": 65.77,
+                "weighted_f1": 66.18,
+                "mean_conf": 23.19
+              },
+              "after_yolo_area": {
+                "top1_acc": 67.8,
+                "top3_acc": 91.95,
+                "macro_f1": 67.56,
+                "weighted_f1": 68.02,
+                "mean_conf": 21.84
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 65.83,
+                "top3_acc": 88.61,
+                "macro_f1": 65.71,
+                "weighted_f1": 65.52,
+                "mean_conf": 21.73,
+                "missing10_top1": 73.95
+              },
+              "after_yolo_area": {
+                "top1_acc": 60.83,
+                "top3_acc": 85.36,
+                "macro_f1": 60.93,
+                "weighted_f1": 60.57,
+                "mean_conf": 17.86,
+                "missing10_top1": 58.82
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 53.7,
+                "top3_acc": 71.75,
+                "macro_f1": 51.13,
+                "weighted_f1": 51.86,
+                "mean_conf": 18.93,
+                "missing10_top1": 45.27,
+                "missing3_labonly_top1": 16.85
+              },
+              "after_yolo_area": {
+                "top1_acc": 55.33,
+                "top3_acc": 73.22,
+                "macro_f1": 52.3,
+                "weighted_f1": 52.92,
+                "mean_conf": 15.78,
+                "missing10_top1": 40.24,
+                "missing3_labonly_top1": 19.1
+              }
+            }
+          }
+        }
+      ],
+      "hybrid_deep_plus_handcrafted": [
+        {
+          "classifier": "knn_cosine_k15",
+          "fit_time_s": 0.0,
+          "macro_avg_top1_before_yolo": 35.75,
+          "macro_avg_top1_after_yolo": 35.01,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 54.17,
+                "top3_acc": 76.62,
+                "macro_f1": 52.22,
+                "weighted_f1": 53.43,
+                "mean_conf": 42.32,
+                "missing10_top1": 81.11,
+                "missing3_labonly_top1": 87.92
+              },
+              "after_yolo_area": {
+                "top1_acc": 56.99,
+                "top3_acc": 79.33,
+                "macro_f1": 55.54,
+                "weighted_f1": 56.29,
+                "mean_conf": 43.37,
+                "missing10_top1": 83.83,
+                "missing3_labonly_top1": 90.0
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 19.42,
+                "top3_acc": 34.71,
+                "macro_f1": 15.18,
+                "weighted_f1": 16.05,
+                "mean_conf": 18.54,
+                "missing10_top1": 28.12,
+                "missing3_labonly_top1": 55.83
+              },
+              "after_yolo_area": {
+                "top1_acc": 19.28,
+                "top3_acc": 34.6,
+                "macro_f1": 15.1,
+                "weighted_f1": 15.96,
+                "mean_conf": 18.54,
+                "missing10_top1": 28.12,
+                "missing3_labonly_top1": 55.83
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 35.17,
+                "top3_acc": 58.9,
+                "macro_f1": 35.76,
+                "weighted_f1": 35.13,
+                "mean_conf": 36.73
+              },
+              "after_yolo_area": {
+                "top1_acc": 33.9,
+                "top3_acc": 62.71,
+                "macro_f1": 32.39,
+                "weighted_f1": 31.98,
+                "mean_conf": 32.5
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 39.8,
+                "top3_acc": 61.58,
+                "macro_f1": 39.62,
+                "weighted_f1": 40.13,
+                "mean_conf": 36.27,
+                "missing10_top1": 52.94
+              },
+              "after_yolo_area": {
+                "top1_acc": 35.29,
+                "top3_acc": 58.07,
+                "macro_f1": 34.69,
+                "weighted_f1": 35.58,
+                "mean_conf": 28.41,
+                "missing10_top1": 35.29
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 30.18,
+                "top3_acc": 47.56,
+                "macro_f1": 28.28,
+                "weighted_f1": 29.12,
+                "mean_conf": 32.89,
+                "missing10_top1": 26.33,
+                "missing3_labonly_top1": 5.62
+              },
+              "after_yolo_area": {
+                "top1_acc": 29.59,
+                "top3_acc": 48.59,
+                "macro_f1": 27.39,
+                "weighted_f1": 28.07,
+                "mean_conf": 26.03,
+                "missing10_top1": 21.6,
+                "missing3_labonly_top1": 5.62
+              }
+            }
+          }
+        },
+        {
+          "classifier": "logreg",
+          "fit_time_s": 1.73,
+          "macro_avg_top1_before_yolo": 72.48,
+          "macro_avg_top1_after_yolo": 70.75,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 92.27,
+                "top3_acc": 99.22,
+                "macro_f1": 92.28,
+                "weighted_f1": 92.22,
+                "mean_conf": 72.83,
+                "missing10_top1": 98.23,
+                "missing3_labonly_top1": 97.5
+              },
+              "after_yolo_area": {
+                "top1_acc": 92.87,
+                "top3_acc": 99.29,
+                "macro_f1": 93.01,
+                "weighted_f1": 92.82,
+                "mean_conf": 72.7,
+                "missing10_top1": 98.37,
+                "missing3_labonly_top1": 97.5
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 76.3,
+                "top3_acc": 95.15,
+                "macro_f1": 75.94,
+                "weighted_f1": 76.38,
+                "mean_conf": 49.92,
+                "missing10_top1": 92.12,
+                "missing3_labonly_top1": 97.92
+              },
+              "after_yolo_area": {
+                "top1_acc": 76.19,
+                "top3_acc": 95.08,
+                "macro_f1": 75.84,
+                "weighted_f1": 76.28,
+                "mean_conf": 49.87,
+                "missing10_top1": 92.12,
+                "missing3_labonly_top1": 97.92
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 69.07,
+                "top3_acc": 93.22,
+                "macro_f1": 68.8,
+                "weighted_f1": 69.24,
+                "mean_conf": 56.95
+              },
+              "after_yolo_area": {
+                "top1_acc": 67.8,
+                "top3_acc": 94.49,
+                "macro_f1": 67.41,
+                "weighted_f1": 67.87,
+                "mean_conf": 53.66
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 69.71,
+                "top3_acc": 90.99,
+                "macro_f1": 69.02,
+                "weighted_f1": 69.38,
+                "mean_conf": 55.44,
+                "missing10_top1": 77.31
+              },
+              "after_yolo_area": {
+                "top1_acc": 61.95,
+                "top3_acc": 84.23,
+                "macro_f1": 62.19,
+                "weighted_f1": 62.02,
+                "mean_conf": 46.01,
+                "missing10_top1": 53.78
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 55.03,
+                "top3_acc": 73.67,
+                "macro_f1": 52.15,
+                "weighted_f1": 52.8,
+                "mean_conf": 48.05,
+                "missing10_top1": 44.38,
+                "missing3_labonly_top1": 7.87
+              },
+              "after_yolo_area": {
+                "top1_acc": 54.96,
+                "top3_acc": 73.52,
+                "macro_f1": 51.93,
+                "weighted_f1": 52.58,
+                "mean_conf": 41.91,
+                "missing10_top1": 38.46,
+                "missing3_labonly_top1": 12.36
+              }
+            }
+          }
+        },
+        {
+          "classifier": "linear_svc_cal",
+          "fit_time_s": 18.11,
+          "macro_avg_top1_before_yolo": 73.95,
+          "macro_avg_top1_after_yolo": 72.12,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 93.62,
+                "top3_acc": 99.22,
+                "macro_f1": 93.65,
+                "weighted_f1": 93.54,
+                "mean_conf": 77.35,
+                "missing10_top1": 99.05,
+                "missing3_labonly_top1": 98.75
+              },
+              "after_yolo_area": {
+                "top1_acc": 93.83,
+                "top3_acc": 99.29,
+                "macro_f1": 93.92,
+                "weighted_f1": 93.71,
+                "mean_conf": 77.55,
+                "missing10_top1": 99.05,
+                "missing3_labonly_top1": 98.33
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 80.9,
+                "top3_acc": 94.9,
+                "macro_f1": 80.73,
+                "weighted_f1": 80.67,
+                "mean_conf": 63.05,
+                "missing10_top1": 93.75,
+                "missing3_labonly_top1": 95.83
+              },
+              "after_yolo_area": {
+                "top1_acc": 80.79,
+                "top3_acc": 94.87,
+                "macro_f1": 80.65,
+                "weighted_f1": 80.58,
+                "mean_conf": 63.01,
+                "missing10_top1": 93.75,
+                "missing3_labonly_top1": 95.83
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 69.49,
+                "top3_acc": 91.53,
+                "macro_f1": 69.46,
+                "weighted_f1": 69.88,
+                "mean_conf": 63.61
+              },
+              "after_yolo_area": {
+                "top1_acc": 67.8,
+                "top3_acc": 91.95,
+                "macro_f1": 67.19,
+                "weighted_f1": 67.84,
+                "mean_conf": 59.18
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 70.21,
+                "top3_acc": 89.61,
+                "macro_f1": 69.5,
+                "weighted_f1": 69.95,
+                "mean_conf": 63.37,
+                "missing10_top1": 78.15
+              },
+              "after_yolo_area": {
+                "top1_acc": 61.45,
+                "top3_acc": 82.85,
+                "macro_f1": 61.44,
+                "weighted_f1": 61.19,
+                "mean_conf": 52.56,
+                "missing10_top1": 52.1
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 55.55,
+                "top3_acc": 72.86,
+                "macro_f1": 52.75,
+                "weighted_f1": 53.38,
+                "mean_conf": 56.83,
+                "missing10_top1": 44.97,
+                "missing3_labonly_top1": 11.24
+              },
+              "after_yolo_area": {
+                "top1_acc": 56.73,
+                "top3_acc": 72.26,
+                "macro_f1": 53.86,
+                "weighted_f1": 54.53,
+                "mean_conf": 48.8,
+                "missing10_top1": 40.83,
+                "missing3_labonly_top1": 14.61
+              }
+            }
+          }
+        }
+      ]
+    },
+    "yolov8n_cls": {
+      "feature_dim": 256,
+      "deep_only": [
+        {
+          "classifier": "knn_cosine_k15",
+          "fit_time_s": 0.0,
+          "macro_avg_top1_before_yolo": 40.23,
+          "macro_avg_top1_after_yolo": 41.98,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 55.24,
+                "top3_acc": 81.33,
+                "macro_f1": 53.7,
+                "weighted_f1": 54.17,
+                "mean_conf": 57.27,
+                "missing10_top1": 82.88,
+                "missing3_labonly_top1": 92.92
+              },
+              "after_yolo_area": {
+                "top1_acc": 55.77,
+                "top3_acc": 81.36,
+                "macro_f1": 53.77,
+                "weighted_f1": 54.31,
+                "mean_conf": 57.01,
+                "missing10_top1": 83.56,
+                "missing3_labonly_top1": 93.75
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 40.06,
+                "top3_acc": 64.4,
+                "macro_f1": 38.82,
+                "weighted_f1": 39.36,
+                "mean_conf": 50.18,
+                "missing10_top1": 74.46,
+                "missing3_labonly_top1": 85.83
+              },
+              "after_yolo_area": {
+                "top1_acc": 40.02,
+                "top3_acc": 64.33,
+                "macro_f1": 38.74,
+                "weighted_f1": 39.28,
+                "mean_conf": 50.18,
+                "missing10_top1": 74.46,
+                "missing3_labonly_top1": 85.83
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 42.8,
+                "top3_acc": 70.34,
+                "macro_f1": 43.66,
+                "weighted_f1": 43.25,
+                "mean_conf": 46.05
+              },
+              "after_yolo_area": {
+                "top1_acc": 43.64,
+                "top3_acc": 72.88,
+                "macro_f1": 44.47,
+                "weighted_f1": 44.78,
+                "mean_conf": 43.27
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 34.29,
+                "top3_acc": 59.7,
+                "macro_f1": 34.65,
+                "weighted_f1": 34.28,
+                "mean_conf": 45.91,
+                "missing10_top1": 49.58
+              },
+              "after_yolo_area": {
+                "top1_acc": 35.92,
+                "top3_acc": 62.45,
+                "macro_f1": 36.12,
+                "weighted_f1": 35.52,
+                "mean_conf": 37.24,
+                "missing10_top1": 45.38
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 28.77,
+                "top3_acc": 47.63,
+                "macro_f1": 27.02,
+                "weighted_f1": 27.48,
+                "mean_conf": 43.9,
+                "missing10_top1": 34.02,
+                "missing3_labonly_top1": 7.87
+              },
+              "after_yolo_area": {
+                "top1_acc": 34.54,
+                "top3_acc": 56.21,
+                "macro_f1": 32.72,
+                "weighted_f1": 32.84,
+                "mean_conf": 36.11,
+                "missing10_top1": 34.32,
+                "missing3_labonly_top1": 20.22
+              }
+            }
+          }
+        },
+        {
+          "classifier": "logreg",
+          "fit_time_s": 0.81,
+          "macro_avg_top1_before_yolo": 43.32,
+          "macro_avg_top1_after_yolo": 44.26,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 58.55,
+                "top3_acc": 86.49,
+                "macro_f1": 57.29,
+                "weighted_f1": 57.44,
+                "mean_conf": 48.01,
+                "missing10_top1": 84.38,
+                "missing3_labonly_top1": 93.75
+              },
+              "after_yolo_area": {
+                "top1_acc": 58.52,
+                "top3_acc": 86.56,
+                "macro_f1": 56.98,
+                "weighted_f1": 57.1,
+                "mean_conf": 47.98,
+                "missing10_top1": 83.7,
+                "missing3_labonly_top1": 95.42
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 42.27,
+                "top3_acc": 72.59,
+                "macro_f1": 41.34,
+                "weighted_f1": 41.61,
+                "mean_conf": 43.08,
+                "missing10_top1": 77.04,
+                "missing3_labonly_top1": 87.5
+              },
+              "after_yolo_area": {
+                "top1_acc": 42.27,
+                "top3_acc": 72.52,
+                "macro_f1": 41.32,
+                "weighted_f1": 41.59,
+                "mean_conf": 43.07,
+                "missing10_top1": 77.04,
+                "missing3_labonly_top1": 87.5
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 46.61,
+                "top3_acc": 74.15,
+                "macro_f1": 46.76,
+                "weighted_f1": 46.6,
+                "mean_conf": 37.01
+              },
+              "after_yolo_area": {
+                "top1_acc": 48.31,
+                "top3_acc": 80.08,
+                "macro_f1": 47.72,
+                "weighted_f1": 47.84,
+                "mean_conf": 36.91
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 39.67,
+                "top3_acc": 67.21,
+                "macro_f1": 39.38,
+                "weighted_f1": 38.99,
+                "mean_conf": 36.63,
+                "missing10_top1": 58.82
+              },
+              "after_yolo_area": {
+                "top1_acc": 38.17,
+                "top3_acc": 65.33,
+                "macro_f1": 38.62,
+                "weighted_f1": 37.31,
+                "mean_conf": 31.52,
+                "missing10_top1": 52.1
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 29.51,
+                "top3_acc": 53.92,
+                "macro_f1": 27.19,
+                "weighted_f1": 27.44,
+                "mean_conf": 35.19,
+                "missing10_top1": 36.09,
+                "missing3_labonly_top1": 8.99
+              },
+              "after_yolo_area": {
+                "top1_acc": 34.02,
+                "top3_acc": 59.17,
+                "macro_f1": 31.64,
+                "weighted_f1": 32.01,
+                "mean_conf": 31.34,
+                "missing10_top1": 35.5,
+                "missing3_labonly_top1": 19.1
+              }
+            }
+          }
+        },
+        {
+          "classifier": "linear_svc_cal",
+          "fit_time_s": 6.06,
+          "macro_avg_top1_before_yolo": 44.55,
+          "macro_avg_top1_after_yolo": 44.93,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 59.19,
+                "top3_acc": 88.17,
+                "macro_f1": 58.12,
+                "weighted_f1": 58.45,
+                "mean_conf": 48.88,
+                "missing10_top1": 83.42,
+                "missing3_labonly_top1": 91.67
+              },
+              "after_yolo_area": {
+                "top1_acc": 59.34,
+                "top3_acc": 88.1,
+                "macro_f1": 57.67,
+                "weighted_f1": 58.07,
+                "mean_conf": 48.9,
+                "missing10_top1": 83.02,
+                "missing3_labonly_top1": 93.33
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 43.12,
+                "top3_acc": 71.99,
+                "macro_f1": 42.98,
+                "weighted_f1": 43.12,
+                "mean_conf": 44.75,
+                "missing10_top1": 75.41,
+                "missing3_labonly_top1": 85.83
+              },
+              "after_yolo_area": {
+                "top1_acc": 43.16,
+                "top3_acc": 71.99,
+                "macro_f1": 43.03,
+                "weighted_f1": 43.17,
+                "mean_conf": 44.75,
+                "missing10_top1": 75.41,
+                "missing3_labonly_top1": 85.83
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 50.42,
+                "top3_acc": 75.42,
+                "macro_f1": 50.26,
+                "weighted_f1": 49.7,
+                "mean_conf": 39.06
+              },
+              "after_yolo_area": {
+                "top1_acc": 47.88,
+                "top3_acc": 82.63,
+                "macro_f1": 48.87,
+                "weighted_f1": 48.35,
+                "mean_conf": 38.66
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 39.67,
+                "top3_acc": 67.33,
+                "macro_f1": 39.85,
+                "weighted_f1": 39.46,
+                "mean_conf": 38.79,
+                "missing10_top1": 54.62
+              },
+              "after_yolo_area": {
+                "top1_acc": 39.8,
+                "top3_acc": 64.21,
+                "macro_f1": 41.05,
+                "weighted_f1": 39.72,
+                "mean_conf": 33.26,
+                "missing10_top1": 52.1
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 30.33,
+                "top3_acc": 53.11,
+                "macro_f1": 28.29,
+                "weighted_f1": 28.62,
+                "mean_conf": 36.88,
+                "missing10_top1": 33.14,
+                "missing3_labonly_top1": 6.74
+              },
+              "after_yolo_area": {
+                "top1_acc": 34.47,
+                "top3_acc": 59.62,
+                "macro_f1": 32.86,
+                "weighted_f1": 33.12,
+                "mean_conf": 32.78,
+                "missing10_top1": 34.32,
+                "missing3_labonly_top1": 17.98
+              }
+            }
+          }
+        },
+        {
+          "classifier": "random_forest",
+          "fit_time_s": 2.38,
+          "macro_avg_top1_before_yolo": 43.83,
+          "macro_avg_top1_after_yolo": 44.84,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 59.27,
+                "top3_acc": 85.96,
+                "macro_f1": 57.9,
+                "weighted_f1": 58.63,
+                "mean_conf": 45.79,
+                "missing10_top1": 83.56,
+                "missing3_labonly_top1": 92.08
+              },
+              "after_yolo_area": {
+                "top1_acc": 59.62,
+                "top3_acc": 87.17,
+                "macro_f1": 57.95,
+                "weighted_f1": 58.5,
+                "mean_conf": 46.02,
+                "missing10_top1": 84.51,
+                "missing3_labonly_top1": 94.58
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 43.19,
+                "top3_acc": 71.92,
+                "macro_f1": 42.75,
+                "weighted_f1": 43.21,
+                "mean_conf": 36.22,
+                "missing10_top1": 78.12,
+                "missing3_labonly_top1": 84.17
+              },
+              "after_yolo_area": {
+                "top1_acc": 43.19,
+                "top3_acc": 71.85,
+                "macro_f1": 42.71,
+                "weighted_f1": 43.17,
+                "mean_conf": 36.22,
+                "missing10_top1": 78.12,
+                "missing3_labonly_top1": 84.17
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 48.73,
+                "top3_acc": 72.46,
+                "macro_f1": 50.25,
+                "weighted_f1": 50.24,
+                "mean_conf": 34.74
+              },
+              "after_yolo_area": {
+                "top1_acc": 47.46,
+                "top3_acc": 82.2,
+                "macro_f1": 47.18,
+                "weighted_f1": 46.92,
+                "mean_conf": 33.89
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 37.55,
+                "top3_acc": 67.58,
+                "macro_f1": 38.03,
+                "weighted_f1": 37.58,
+                "mean_conf": 33.34,
+                "missing10_top1": 51.26
+              },
+              "after_yolo_area": {
+                "top1_acc": 38.05,
+                "top3_acc": 65.58,
+                "macro_f1": 38.8,
+                "weighted_f1": 38.08,
+                "mean_conf": 28.49,
+                "missing10_top1": 47.06
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 30.4,
+                "top3_acc": 52.66,
+                "macro_f1": 28.82,
+                "weighted_f1": 29.11,
+                "mean_conf": 30.6,
+                "missing10_top1": 33.14,
+                "missing3_labonly_top1": 8.99
+              },
+              "after_yolo_area": {
+                "top1_acc": 35.87,
+                "top3_acc": 59.32,
+                "macro_f1": 33.75,
+                "weighted_f1": 33.98,
+                "mean_conf": 27.45,
+                "missing10_top1": 34.32,
+                "missing3_labonly_top1": 19.1
+              }
+            }
+          }
+        }
+      ],
+      "hybrid_deep_plus_handcrafted": [
+        {
+          "classifier": "knn_cosine_k15",
+          "fit_time_s": 0.0,
+          "macro_avg_top1_before_yolo": 32.26,
+          "macro_avg_top1_after_yolo": 34.87,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 55.81,
+                "top3_acc": 78.9,
+                "macro_f1": 52.85,
+                "weighted_f1": 54.35,
+                "mean_conf": 47.05,
+                "missing10_top1": 86.55,
+                "missing3_labonly_top1": 95.42
+              },
+              "after_yolo_area": {
+                "top1_acc": 57.84,
+                "top3_acc": 81.22,
+                "macro_f1": 55.42,
+                "weighted_f1": 56.57,
+                "mean_conf": 47.92,
+                "missing10_top1": 88.32,
+                "missing3_labonly_top1": 96.25
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 21.77,
+                "top3_acc": 43.37,
+                "macro_f1": 16.84,
+                "weighted_f1": 17.85,
+                "mean_conf": 27.05,
+                "missing10_top1": 39.95,
+                "missing3_labonly_top1": 87.92
+              },
+              "after_yolo_area": {
+                "top1_acc": 21.74,
+                "top3_acc": 43.44,
+                "macro_f1": 16.83,
+                "weighted_f1": 17.84,
+                "mean_conf": 27.05,
+                "missing10_top1": 39.95,
+                "missing3_labonly_top1": 87.92
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 29.24,
+                "top3_acc": 57.2,
+                "macro_f1": 30.44,
+                "weighted_f1": 29.63,
+                "mean_conf": 38.29
+              },
+              "after_yolo_area": {
+                "top1_acc": 37.71,
+                "top3_acc": 64.41,
+                "macro_f1": 35.76,
+                "weighted_f1": 35.27,
+                "mean_conf": 36.34
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 30.79,
+                "top3_acc": 54.69,
+                "macro_f1": 31.04,
+                "weighted_f1": 30.47,
+                "mean_conf": 36.99,
+                "missing10_top1": 44.54
+              },
+              "after_yolo_area": {
+                "top1_acc": 30.79,
+                "top3_acc": 54.57,
+                "macro_f1": 31.48,
+                "weighted_f1": 30.9,
+                "mean_conf": 30.85,
+                "missing10_top1": 39.5
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 23.67,
+                "top3_acc": 42.68,
+                "macro_f1": 21.92,
+                "weighted_f1": 22.53,
+                "mean_conf": 34.96,
+                "missing10_top1": 27.81,
+                "missing3_labonly_top1": 6.74
+              },
+              "after_yolo_area": {
+                "top1_acc": 26.26,
+                "top3_acc": 46.97,
+                "macro_f1": 24.69,
+                "weighted_f1": 24.95,
+                "mean_conf": 28.83,
+                "missing10_top1": 27.81,
+                "missing3_labonly_top1": 16.85
+              }
+            }
+          }
+        },
+        {
+          "classifier": "logreg",
+          "fit_time_s": 1.7,
+          "macro_avg_top1_before_yolo": 43.87,
+          "macro_avg_top1_after_yolo": 43.92,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 64.9,
+                "top3_acc": 90.77,
+                "macro_f1": 63.91,
+                "weighted_f1": 63.94,
+                "mean_conf": 56.15,
+                "missing10_top1": 88.04,
+                "missing3_labonly_top1": 93.75
+              },
+              "after_yolo_area": {
+                "top1_acc": 66.36,
+                "top3_acc": 90.91,
+                "macro_f1": 65.59,
+                "weighted_f1": 65.5,
+                "mean_conf": 55.67,
+                "missing10_top1": 89.4,
+                "missing3_labonly_top1": 95.0
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 38.28,
+                "top3_acc": 68.5,
+                "macro_f1": 36.02,
+                "weighted_f1": 36.27,
+                "mean_conf": 45.6,
+                "missing10_top1": 64.81,
+                "missing3_labonly_top1": 89.17
+              },
+              "after_yolo_area": {
+                "top1_acc": 38.24,
+                "top3_acc": 68.46,
+                "macro_f1": 35.96,
+                "weighted_f1": 36.22,
+                "mean_conf": 45.58,
+                "missing10_top1": 64.81,
+                "missing3_labonly_top1": 89.17
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 46.19,
+                "top3_acc": 72.03,
+                "macro_f1": 46.95,
+                "weighted_f1": 46.71,
+                "mean_conf": 41.4
+              },
+              "after_yolo_area": {
+                "top1_acc": 41.95,
+                "top3_acc": 78.39,
+                "macro_f1": 40.16,
+                "weighted_f1": 40.26,
+                "mean_conf": 42.09
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 39.8,
+                "top3_acc": 68.34,
+                "macro_f1": 39.73,
+                "weighted_f1": 39.29,
+                "mean_conf": 40.62,
+                "missing10_top1": 59.66
+              },
+              "after_yolo_area": {
+                "top1_acc": 39.67,
+                "top3_acc": 65.83,
+                "macro_f1": 39.9,
+                "weighted_f1": 38.76,
+                "mean_conf": 35.47,
+                "missing10_top1": 48.74
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 30.18,
+                "top3_acc": 52.81,
+                "macro_f1": 27.85,
+                "weighted_f1": 28.19,
+                "mean_conf": 38.99,
+                "missing10_top1": 34.91,
+                "missing3_labonly_top1": 6.74
+              },
+              "after_yolo_area": {
+                "top1_acc": 33.36,
+                "top3_acc": 58.8,
+                "macro_f1": 31.18,
+                "weighted_f1": 31.44,
+                "mean_conf": 34.57,
+                "missing10_top1": 32.84,
+                "missing3_labonly_top1": 17.98
+              }
+            }
+          }
+        },
+        {
+          "classifier": "linear_svc_cal",
+          "fit_time_s": 7.44,
+          "macro_avg_top1_before_yolo": 45.6,
+          "macro_avg_top1_after_yolo": 45.46,
+          "scenarios": {
+            "dataset_v2": {
+              "before_yolo": {
+                "top1_acc": 67.32,
+                "top3_acc": 91.02,
+                "macro_f1": 66.17,
+                "weighted_f1": 66.68,
+                "mean_conf": 49.75,
+                "missing10_top1": 90.08,
+                "missing3_labonly_top1": 95.42
+              },
+              "after_yolo_area": {
+                "top1_acc": 67.53,
+                "top3_acc": 91.48,
+                "macro_f1": 66.33,
+                "weighted_f1": 66.76,
+                "mean_conf": 49.88,
+                "missing10_top1": 90.62,
+                "missing3_labonly_top1": 95.42
+              }
+            },
+            "dataset_v2_mobile_stress": {
+              "before_yolo": {
+                "top1_acc": 41.13,
+                "top3_acc": 69.67,
+                "macro_f1": 39.6,
+                "weighted_f1": 40.05,
+                "mean_conf": 44.04,
+                "missing10_top1": 71.88,
+                "missing3_labonly_top1": 90.0
+              },
+              "after_yolo_area": {
+                "top1_acc": 41.2,
+                "top3_acc": 69.71,
+                "macro_f1": 39.68,
+                "weighted_f1": 40.13,
+                "mean_conf": 44.03,
+                "missing10_top1": 71.88,
+                "missing3_labonly_top1": 90.0
+              }
+            },
+            "plantdoc": {
+              "before_yolo": {
+                "top1_acc": 47.88,
+                "top3_acc": 74.15,
+                "macro_f1": 48.45,
+                "weighted_f1": 48.17,
+                "mean_conf": 38.89
+              },
+              "after_yolo_area": {
+                "top1_acc": 44.92,
+                "top3_acc": 79.66,
+                "macro_f1": 44.42,
+                "weighted_f1": 44.68,
+                "mean_conf": 38.99
+              }
+            },
+            "plantwild_test": {
+              "before_yolo": {
+                "top1_acc": 40.68,
+                "top3_acc": 68.46,
+                "macro_f1": 40.42,
+                "weighted_f1": 40.45,
+                "mean_conf": 38.22,
+                "missing10_top1": 57.14
+              },
+              "after_yolo_area": {
+                "top1_acc": 40.68,
+                "top3_acc": 65.58,
+                "macro_f1": 41.22,
+                "weighted_f1": 40.12,
+                "mean_conf": 32.93,
+                "missing10_top1": 51.26
+              }
+            },
+            "internet": {
+              "before_yolo": {
+                "top1_acc": 30.99,
+                "top3_acc": 52.59,
+                "macro_f1": 28.66,
+                "weighted_f1": 29.17,
+                "mean_conf": 35.89,
+                "missing10_top1": 34.32,
+                "missing3_labonly_top1": 7.87
+              },
+              "after_yolo_area": {
+                "top1_acc": 32.99,
+                "top3_acc": 58.88,
+                "macro_f1": 30.96,
+                "weighted_f1": 31.28,
+                "mean_conf": 31.89,
+                "missing10_top1": 32.54,
+                "missing3_labonly_top1": 14.61
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "multi_4backbone_plus_handcrafted_fusion": [
+    {
+      "classifier": "knn_cosine_k15",
+      "fit_time_s": 0.01,
+      "macro_avg_top1_before_yolo": 52.79,
+      "macro_avg_top1_after_yolo": 53.32,
+      "scenarios": {
+        "dataset_v2": {
+          "before_yolo": {
+            "top1_acc": 71.92,
+            "top3_acc": 91.55,
+            "macro_f1": 70.7,
+            "weighted_f1": 71.02,
+            "mean_conf": 60.42,
+            "missing10_top1": 95.24,
+            "missing3_labonly_top1": 100.0
+          },
+          "after_yolo_area": {
+            "top1_acc": 74.41,
+            "top3_acc": 93.34,
+            "macro_f1": 73.71,
+            "weighted_f1": 73.89,
+            "mean_conf": 62.58,
+            "missing10_top1": 96.06,
+            "missing3_labonly_top1": 99.58
+          }
+        },
+        "dataset_v2_mobile_stress": {
+          "before_yolo": {
+            "top1_acc": 47.33,
+            "top3_acc": 72.13,
+            "macro_f1": 46.53,
+            "weighted_f1": 46.02,
+            "mean_conf": 37.29,
+            "missing10_top1": 71.06,
+            "missing3_labonly_top1": 90.42
+          },
+          "after_yolo_area": {
+            "top1_acc": 47.33,
+            "top3_acc": 72.06,
+            "macro_f1": 46.53,
+            "weighted_f1": 46.02,
+            "mean_conf": 37.28,
+            "missing10_top1": 71.06,
+            "missing3_labonly_top1": 90.42
+          }
+        },
+        "plantdoc": {
+          "before_yolo": {
+            "top1_acc": 52.12,
+            "top3_acc": 77.12,
+            "macro_f1": 52.99,
+            "weighted_f1": 53.02,
+            "mean_conf": 50.41
+          },
+          "after_yolo_area": {
+            "top1_acc": 53.81,
+            "top3_acc": 82.63,
+            "macro_f1": 53.45,
+            "weighted_f1": 53.37,
+            "mean_conf": 46.38
+          }
+        },
+        "plantwild_test": {
+          "before_yolo": {
+            "top1_acc": 51.69,
+            "top3_acc": 78.35,
+            "macro_f1": 51.7,
+            "weighted_f1": 51.76,
+            "mean_conf": 49.65,
+            "missing10_top1": 65.55
+          },
+          "after_yolo_area": {
+            "top1_acc": 47.56,
+            "top3_acc": 73.34,
+            "macro_f1": 48.13,
+            "weighted_f1": 47.63,
+            "mean_conf": 41.66,
+            "missing10_top1": 52.94
+          }
+        },
+        "internet": {
+          "before_yolo": {
+            "top1_acc": 40.9,
+            "top3_acc": 60.65,
+            "macro_f1": 38.09,
+            "weighted_f1": 38.62,
+            "mean_conf": 44.82,
+            "missing10_top1": 40.24,
+            "missing3_labonly_top1": 12.36
+          },
+          "after_yolo_area": {
+            "top1_acc": 43.49,
+            "top3_acc": 66.64,
+            "macro_f1": 40.99,
+            "weighted_f1": 41.78,
+            "mean_conf": 38.47,
+            "missing10_top1": 36.69,
+            "missing3_labonly_top1": 20.22
+          }
+        }
+      }
+    },
+    {
+      "classifier": "logreg",
+      "fit_time_s": 4.57,
+      "macro_avg_top1_before_yolo": 72.71,
+      "macro_avg_top1_after_yolo": 71.53,
+      "scenarios": {
+        "dataset_v2": {
+          "before_yolo": {
+            "top1_acc": 92.66,
+            "top3_acc": 99.47,
+            "macro_f1": 92.92,
+            "weighted_f1": 92.57,
+            "mean_conf": 79.38,
+            "missing10_top1": 99.05,
+            "missing3_labonly_top1": 97.92
+          },
+          "after_yolo_area": {
+            "top1_acc": 92.91,
+            "top3_acc": 99.43,
+            "macro_f1": 93.08,
+            "weighted_f1": 92.81,
+            "mean_conf": 79.26,
+            "missing10_top1": 99.18,
+            "missing3_labonly_top1": 98.33
+          }
+        },
+        "dataset_v2_mobile_stress": {
+          "before_yolo": {
+            "top1_acc": 78.26,
+            "top3_acc": 96.04,
+            "macro_f1": 78.2,
+            "weighted_f1": 78.54,
+            "mean_conf": 59.66,
+            "missing10_top1": 92.8,
+            "missing3_labonly_top1": 95.0
+          },
+          "after_yolo_area": {
+            "top1_acc": 78.12,
+            "top3_acc": 95.9,
+            "macro_f1": 78.06,
+            "weighted_f1": 78.39,
+            "mean_conf": 59.61,
+            "missing10_top1": 92.8,
+            "missing3_labonly_top1": 95.0
+          }
+        },
+        "plantdoc": {
+          "before_yolo": {
+            "top1_acc": 69.92,
+            "top3_acc": 91.95,
+            "macro_f1": 70.37,
+            "weighted_f1": 70.74,
+            "mean_conf": 62.74
+          },
+          "after_yolo_area": {
+            "top1_acc": 71.61,
+            "top3_acc": 94.92,
+            "macro_f1": 71.05,
+            "weighted_f1": 71.9,
+            "mean_conf": 59.67
+          }
+        },
+        "plantwild_test": {
+          "before_yolo": {
+            "top1_acc": 68.59,
+            "top3_acc": 91.11,
+            "macro_f1": 68.02,
+            "weighted_f1": 68.34,
+            "mean_conf": 60.22,
+            "missing10_top1": 77.31
+          },
+          "after_yolo_area": {
+            "top1_acc": 60.2,
+            "top3_acc": 84.73,
+            "macro_f1": 60.33,
+            "weighted_f1": 59.82,
+            "mean_conf": 51.19,
+            "missing10_top1": 51.26
+          }
+        },
+        "internet": {
+          "before_yolo": {
+            "top1_acc": 54.14,
+            "top3_acc": 73.89,
+            "macro_f1": 51.88,
+            "weighted_f1": 52.2,
+            "mean_conf": 53.21,
+            "missing10_top1": 45.56,
+            "missing3_labonly_top1": 10.11
+          },
+          "after_yolo_area": {
+            "top1_acc": 54.81,
+            "top3_acc": 73.52,
+            "macro_f1": 52.19,
+            "weighted_f1": 52.59,
+            "mean_conf": 47.36,
+            "missing10_top1": 39.35,
+            "missing3_labonly_top1": 16.85
+          }
+        }
+      }
+    },
+    {
+      "classifier": "linear_svc_cal",
+      "fit_time_s": 61.14,
+      "macro_avg_top1_before_yolo": 73.8,
+      "macro_avg_top1_after_yolo": 72.43,
+      "scenarios": {
+        "dataset_v2": {
+          "before_yolo": {
+            "top1_acc": 93.55,
+            "top3_acc": 99.39,
+            "macro_f1": 93.68,
+            "weighted_f1": 93.43,
+            "mean_conf": 78.63,
+            "missing10_top1": 99.46,
+            "missing3_labonly_top1": 98.75
+          },
+          "after_yolo_area": {
+            "top1_acc": 93.66,
+            "top3_acc": 99.57,
+            "macro_f1": 93.77,
+            "weighted_f1": 93.48,
+            "mean_conf": 78.82,
+            "missing10_top1": 99.46,
+            "missing3_labonly_top1": 98.75
+          }
+        },
+        "dataset_v2_mobile_stress": {
+          "before_yolo": {
+            "top1_acc": 81.36,
+            "top3_acc": 95.9,
+            "macro_f1": 81.51,
+            "weighted_f1": 81.48,
+            "mean_conf": 64.18,
+            "missing10_top1": 94.7,
+            "missing3_labonly_top1": 94.17
+          },
+          "after_yolo_area": {
+            "top1_acc": 81.25,
+            "top3_acc": 95.79,
+            "macro_f1": 81.4,
+            "weighted_f1": 81.37,
+            "mean_conf": 64.14,
+            "missing10_top1": 94.7,
+            "missing3_labonly_top1": 94.17
+          }
+        },
+        "plantdoc": {
+          "before_yolo": {
+            "top1_acc": 69.92,
+            "top3_acc": 90.25,
+            "macro_f1": 70.57,
+            "weighted_f1": 70.65,
+            "mean_conf": 65.02
+          },
+          "after_yolo_area": {
+            "top1_acc": 70.34,
+            "top3_acc": 94.92,
+            "macro_f1": 69.94,
+            "weighted_f1": 70.61,
+            "mean_conf": 60.53
+          }
+        },
+        "plantwild_test": {
+          "before_yolo": {
+            "top1_acc": 69.21,
+            "top3_acc": 89.11,
+            "macro_f1": 68.51,
+            "weighted_f1": 68.94,
+            "mean_conf": 63.66,
+            "missing10_top1": 75.63
+          },
+          "after_yolo_area": {
+            "top1_acc": 60.83,
+            "top3_acc": 82.73,
+            "macro_f1": 61.07,
+            "weighted_f1": 60.51,
+            "mean_conf": 53.53,
+            "missing10_top1": 52.1
+          }
+        },
+        "internet": {
+          "before_yolo": {
+            "top1_acc": 54.96,
+            "top3_acc": 72.04,
+            "macro_f1": 52.53,
+            "weighted_f1": 53.01,
+            "mean_conf": 56.82,
+            "missing10_top1": 45.27,
+            "missing3_labonly_top1": 12.36
+          },
+          "after_yolo_area": {
+            "top1_acc": 56.07,
+            "top3_acc": 72.41,
+            "macro_f1": 53.22,
+            "weighted_f1": 53.76,
+            "mean_conf": 49.64,
+            "missing10_top1": 39.05,
+            "missing3_labonly_top1": 17.98
+          }
+        }
+      }
+    }
+  ]
+}
