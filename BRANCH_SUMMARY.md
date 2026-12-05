@@ -40,3 +40,11 @@ Lưu ý: ảnh Mobile Stress làm tỉ lệ YOLOv8n phát hiện lá giảm từ
 ## 6. Tệp chính
 - `scripts/fair_eval_engine.py`, `scripts/run_fair_stage{1_original,2_same_data,3_classical_ml,4_ensemble}.py`, `scripts/mobile_preprocessing_tri.py`
 - `notebooks/fair_bench/` (4 notebook), `notebooks/eda_reports/fair_stage*.json`
+
+## 7. Thí nghiệm bổ sung (tối ưu thêm)
+
+**TN7: làm rõ ảnh (MobileLeafPreprocessor của Trí) trước khi dò lá và phân loại.** Giả thuyết: ảnh rõ hơn thì điểm tăng. Kết quả (TB 5 kịch bản, sau YOLO + TTA): ConvNeXt-Tiny 73.91 xuống 68.06, ResNet-18 68.81 xuống 61.77, EfficientNet-B0 68.54 xuống 60.80, YOLOv8n-Cls 42.36 xuống 36.29. Tỉ lệ dò được lá trên ảnh điện thoại tăng từ 0.53% lên 12.15%. Kết luận: không dùng, vì 4 mô hình này chưa được huấn luyện cùng bộ làm rõ ảnh (giả thuyết, chưa kiểm chứng).
+
+**TN8: hạ ngưỡng tự tin của bộ dò lá (0.30, 0.10, 0.05) trên ảnh điện thoại.** Tỉ lệ dò được lá tăng 0.53%, 3.53%, 12.97%, nhưng điểm sau YOLO giảm (ConvNeXt-Tiny: 83.46%, 82.54%, 76.62%). Kết luận: giữ ngưỡng 0.30. Nút thắt ở ảnh điện thoại không nằm ở bộ dò lá, vì mô hình phân loại nhìn cả ảnh đã đạt 76% đến 84% (trừ YOLOv8n-Cls 43%).
+
+File: `scripts/run_exp7_preprocessing.py`, `scripts/run_exp8_yolo_threshold.py`, `notebooks/eda_reports/exp7_preprocessing_results.json`, `notebooks/eda_reports/exp8_yolo_threshold_results.json`.
