@@ -7,6 +7,7 @@ data_v2/
 data_v3/
 data_plantdoc/
 data_plantdoc_leaves/
+datav4/
 models/yolo/
 archive.zip
 dataset.zip
@@ -44,3 +45,17 @@ yarn-error.log*
 .DS_Store
 .vscode/
 .idea/
+
+# Heavy model checkpoints & team reference models
+models/team_ref/
+models/fair_*.pth
+models/fair_*.onnx
+models/convnext_tiny_*.pth
+models/yolov8n_leaf_cls_*.pth
+models/resnet18_v2_*.pth
+models/resnet18_v2_*.onnx
+models/resnet18_long_v2_run_02*
+models/resnet18_long_v2_adapted*
+models/exp2_*.pth
+models/exp3_*.pth
+notebooks/*/.ipynb_checkpoints/
