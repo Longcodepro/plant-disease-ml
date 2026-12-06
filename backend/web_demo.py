@@ -215,6 +215,12 @@ async def diagnose(req: DiagnoseRequest):
         if crop_mask is not None:
             masked = probs * crop_mask
             probs = masked / max(masked.sum(), 1e-8)
+        else:
+            # Tận dụng nhánh head_crop (Hierarchical Inference: P(disease) * P(crop)^0.5 — tăng điểm miễn phí 0ms!)
+            crop_probs = _softmax(logits_cr[0].astype(np.float64))
+            crop_prior = np.array([crop_probs[cls_to_crop[i]] for i in range(mapping["num_classes"])], dtype=np.float64)
+            hier = probs * np.sqrt(np.maximum(crop_prior, 1e-8))
+            probs = hier / max(hier.sum(), 1e-8)
 
         pred_idx = int(np.argmax(probs))
         pred_label = idx_to_class[str(pred_idx)]
