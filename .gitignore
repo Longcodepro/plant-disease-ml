@@ -59,3 +59,7 @@ models/resnet18_long_v2_adapted*
 models/exp2_*.pth
 models/exp3_*.pth
 notebooks/*/.ipynb_checkpoints/
+
+models/exp9_*.pth
+models/*_backup.pth
+wandb/

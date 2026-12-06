@@ -48,3 +48,5 @@ Lưu ý: ảnh Mobile Stress làm tỉ lệ YOLOv8n phát hiện lá giảm từ
 **TN8: hạ ngưỡng tự tin của bộ dò lá (0.30, 0.10, 0.05) trên ảnh điện thoại.** Tỉ lệ dò được lá tăng 0.53%, 3.53%, 12.97%, nhưng điểm sau YOLO giảm (ConvNeXt-Tiny: 83.46%, 82.54%, 76.62%). Kết luận: giữ ngưỡng 0.30. Nút thắt ở ảnh điện thoại không nằm ở bộ dò lá, vì mô hình phân loại nhìn cả ảnh đã đạt 76% đến 84% (trừ YOLOv8n-Cls 43%).
 
 File: `scripts/run_exp7_preprocessing.py`, `scripts/run_exp8_yolo_threshold.py`, `notebooks/eda_reports/exp7_preprocessing_results.json`, `notebooks/eda_reports/exp8_yolo_threshold_results.json`.
+
+**TN9: huấn luyện lại ConvNeXt-Tiny với tăng cường dữ liệu mạnh hơn** (TrivialAugmentWide, cắt nhỏ hơn, che ô nhiều hơn; mọi thứ khác giữ nguyên). Kết quả TB 5 kịch bản (TTA): trước YOLO 75.89 lên 75.96, sau YOLO 73.91 lên 75.44. Val Macro-F1 72.54 lên 72.98. Khoảng cách train-val thu hẹp (train 75.68, val 70.92, trước đó 80.86 và 70.51). Cải thiện nhỏ (khoảng 1.5 điểm ở chế độ sau YOLO, gần như không đổi ở chế độ trước YOLO), chỉ một lần chạy `SEED=42` nên chưa chắc chắn. File: `scripts/run_exp9_strong_aug.py`, `notebooks/eda_reports/exp9_strong_aug_results.json`.
