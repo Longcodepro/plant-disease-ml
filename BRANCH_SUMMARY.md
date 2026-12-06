@@ -38,8 +38,9 @@ Lưu ý: ảnh Mobile Stress làm tỉ lệ YOLOv8n phát hiện lá giảm từ
 - LogReg stacking: 68.57% (chế độ Adaptive), kém hơn mô hình đơn.
 
 ## 6. Tệp chính
-- `scripts/fair_eval_engine.py`, `scripts/run_fair_stage{1_original,2_same_data,3_classical_ml,4_ensemble}.py`, `scripts/mobile_preprocessing_tri.py`
-- `notebooks/fair_bench/` (4 notebook), `notebooks/eda_reports/fair_stage*.json`
+- **Báo cáo tổng hợp đầy đủ 10 thí nghiệm (`Exp 1` → `Exp 10`):** `notebooks/eda_reports/THONG_KE_10_THI_NGHIEM.md`
+- `scripts/fair_eval_engine.py`, `scripts/run_fair_stage{1_original,2_same_data,3_classical_ml,4_ensemble}.py`, `scripts/mobile_preprocessing_tri.py`, `scripts/prepare_plantwild.py`
+- `notebooks/fair_bench/` (4 notebook), `notebooks/eda_reports/fair_stage*.json`, `notebooks/eda_reports/exp{1..10}*.json`
 
 ## 7. Thí nghiệm bổ sung (tối ưu thêm)
 

@@ -66,3 +66,4 @@ wandb/
 models/exp10_*.pth
 models/exp11_*.pth
 models/exp12_*.pth
+models/resnet18_long_v2_finetuned_best.onnx
