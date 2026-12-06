@@ -77,7 +77,7 @@ git checkout feat/crop-disease-curriculum-long
 # Tạo môi trường conda (Python 3.10+, khuyến nghị có GPU CUDA):
 conda create -n MachineLearning python=3.10 -y
 conda activate MachineLearning
-pip install torch torchvision ultralytics onnxruntime fastapi uvicorn pydantic pillow opencv-python matplotlib scikit-learn pandas pyarrow gdown wandb jupyter
+pip install torch torchvision ultralytics onnxruntime fastapi uvicorn python-multipart pydantic pillow opencv-python matplotlib scikit-learn pandas pyarrow gdown wandb jupyter
 ```
 *(Lưu ý quan trọng: trên máy phát triển gốc, `python3` mặc định không có `ultralytics`; luôn kích hoạt conda env `MachineLearning` hoặc gọi thẳng `/home/long/miniconda3/envs/MachineLearning/bin/python`.)*
 
@@ -97,13 +97,18 @@ python scripts/download_assets.py --group dataset
 python scripts/download_assets.py --group all
 ```
 
-### Bước 3: Chạy Web Demo Nền Trắng Tối Giản
+### Bước 3: Build Giao diện React (Khôi + Phân tích từng đơn lá) & Chạy Web Server + Postman
 ```bash
+# 1. Build giao diện React + Tailwind + Recharts (1 lần duy nhất):
+cd frontend && npm install && npm run build && cd ..
+
+# 2. Khởi chạy Web Server (phục vụ cả React UI lẫn toàn bộ REST API tại :8000):
 ./run_web_demo.sh
-# Mở trình duyệt tại: http://127.0.0.1:8000
+# Mở trình duyệt tại: http://127.0.0.1:8000 (bản tối giản cũ vẫn giữ tại /simple)
 ```
-- **API:** [`backend/web_demo.py`](backend/web_demo.py) nhận JSON base64 (`POST /api/diagnose` — không phụ thuộc `python-multipart`), chạy YOLO → ONNX `production_best.onnx` → Hierarchical `head_crop` prior → XAI CAM overlay → Weighted Soft Voting → Top-3 + cảnh báo độ tin cậy `< 55%`.
-- **UI:** [`backend/static/index.html`](backend/static/index.html).
+- **API ([`backend/web_demo.py`](backend/web_demo.py)):** Hỗ trợ đầy đủ hợp đồng REST của nhóm (`/api/health`, `/api/model-info`, `/api/samples`, `/api/predict`, `/api/predict-batch`, `/api/metrics`) + giữ tương thích `/api/info`, `/api/diagnose`. Tích hợp sẵn SHA-256 LRU Cache, Hierarchical `head_crop` prior (0ms overhead), Mask-Guided XAI RGBA 60fps, Weighted Soft Voting và khuyến nghị nông học (`backend/agronomy.py`).
+- **UI ([`frontend/src/components/DiagnoseView.tsx`](frontend/src/components/DiagnoseView.tsx)):** Đầy đủ 3 tab (Chẩn đoán + XaiInspector 60fps, Batch, Monitor Recharts) **kèm lưới Phân tích từng đơn lá cắt rời (YOLOv8n-Leaf) + XAI riêng từng lá + Bảng Weighted Soft Voting**.
+- **Bộ Postman kiểm chứng tự động:** Import [`postman/plant_disease_outdoor_api.postman_collection.json`](postman/plant_disease_outdoor_api.postman_collection.json) vào Postman → bấm **Run Collection** để tự động chấm 11 test case (Health, Model Info, Samples, Predict + XAI, Cache Hit SHA-256, Known-Crop Filter, Upload File, Batch, Metrics, Guard 400 & Path Traversal).
 
 ### Bước 4: Tái lập Các Thí nghiệm (Nếu muốn chạy lại Training / Evaluation)
 > **Quy tắc chống tràn RAM/VRAM (cho GPU 6GB / RAM 23GB):** Luôn giữ `BATCH=16`, `stream=True` khi chạy YOLO hàng loạt và gọi `gc.collect(); torch.cuda.empty_cache()`.
