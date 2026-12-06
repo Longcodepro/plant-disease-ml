@@ -1,166 +1,172 @@
 {
+  "plantwild_original_classes": 89,
+  "plantwild_original_images": 18542,
+  "plantwild_34_images": 7678,
+  "plantwild_55_images": 10864,
+  "added_squash_healthy": 410,
+  "added_orange_healthy": 547,
   "target_classes": 36,
   "target_crops": 14,
   "plantseg_total_matched": 2715,
   "plantseg_unique_clean": 2680,
   "plantseg_internal_dups": 35,
   "plantseg_internet_leaks": 0,
-  "plantwild_v1_total": 8635,
-  "plantwild_v1_overlap_plantseg": 0,
-  "plantwild_v1_internet_leaks": 0,
+  "plantwild_36_total": 8635,
+  "plantwild_internal_dups": 161,
+  "plantwild_internet_leaks": 0,
   "internet_test_34c": 1221,
   "yolo_no_leaf_count": 114,
   "yolo_clean_leaf_mask50_count": 2235,
   "per_class_yolo_audit": [
     {
-      "class_34": "Apple___Apple_scab",
+      "class_36": "Apple___Apple_scab",
       "total": 255,
       "no_leaf": 23,
       "clean_leaf": 193,
       "clean_pct": 75.7
     },
     {
-      "class_34": "Apple___Black_rot",
+      "class_36": "Apple___Black_rot",
       "total": 83,
       "no_leaf": 28,
       "clean_leaf": 39,
       "clean_pct": 47.0
     },
     {
-      "class_34": "Apple___Cedar_apple_rust",
+      "class_36": "Apple___Cedar_apple_rust",
       "total": 139,
       "no_leaf": 5,
       "clean_leaf": 125,
       "clean_pct": 89.9
     },
     {
-      "class_34": "Cherry_(including_sour)___Powdery_mildew",
+      "class_36": "Cherry_(including_sour)___Powdery_mildew",
       "total": 33,
       "no_leaf": 0,
       "clean_leaf": 30,
       "clean_pct": 90.9
     },
     {
-      "class_34": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "class_36": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
       "total": 107,
       "no_leaf": 2,
       "clean_leaf": 104,
       "clean_pct": 97.2
     },
     {
-      "class_34": "Corn_(maize)___Common_rust_",
+      "class_36": "Corn_(maize)___Common_rust_",
       "total": 177,
       "no_leaf": 3,
       "clean_leaf": 161,
       "clean_pct": 91.0
     },
     {
-      "class_34": "Corn_(maize)___Northern_Leaf_Blight",
+      "class_36": "Corn_(maize)___Northern_Leaf_Blight",
       "total": 130,
       "no_leaf": 1,
       "clean_leaf": 110,
       "clean_pct": 84.6
     },
     {
-      "class_34": "Grape___Black_rot",
+      "class_36": "Grape___Black_rot",
       "total": 121,
       "no_leaf": 20,
       "clean_leaf": 39,
       "clean_pct": 32.2
     },
     {
-      "class_34": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "class_36": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
       "total": 91,
       "no_leaf": 0,
       "clean_leaf": 89,
       "clean_pct": 97.8
     },
     {
-      "class_34": "Orange___Haunglongbing_(Citrus_greening)",
+      "class_36": "Orange___Haunglongbing_(Citrus_greening)",
       "total": 134,
       "no_leaf": 4,
       "clean_leaf": 112,
       "clean_pct": 83.6
     },
     {
-      "class_34": "Pepper,_bell___Bacterial_spot",
+      "class_36": "Pepper,_bell___Bacterial_spot",
       "total": 71,
       "no_leaf": 1,
       "clean_leaf": 70,
       "clean_pct": 98.6
     },
     {
-      "class_34": "Potato___Early_blight",
+      "class_36": "Potato___Early_blight",
       "total": 124,
       "no_leaf": 0,
       "clean_leaf": 114,
       "clean_pct": 91.9
     },
     {
-      "class_34": "Potato___Late_blight",
+      "class_36": "Potato___Late_blight",
       "total": 115,
       "no_leaf": 1,
       "clean_leaf": 105,
       "clean_pct": 91.3
     },
     {
-      "class_34": "Squash___Powdery_mildew",
+      "class_36": "Squash___Powdery_mildew",
       "total": 181,
       "no_leaf": 1,
       "clean_leaf": 152,
       "clean_pct": 84.0
     },
     {
-      "class_34": "Strawberry___Leaf_scorch",
+      "class_36": "Strawberry___Leaf_scorch",
       "total": 39,
       "no_leaf": 0,
       "clean_leaf": 37,
       "clean_pct": 94.9
     },
     {
-      "class_34": "Tomato___Bacterial_spot",
+      "class_36": "Tomato___Bacterial_spot",
       "total": 107,
       "no_leaf": 5,
       "clean_leaf": 86,
       "clean_pct": 80.4
     },
     {
-      "class_34": "Tomato___Early_blight",
+      "class_36": "Tomato___Early_blight",
       "total": 177,
       "no_leaf": 9,
       "clean_leaf": 156,
       "clean_pct": 88.1
     },
     {
-      "class_34": "Tomato___Late_blight",
+      "class_36": "Tomato___Late_blight",
       "total": 163,
       "no_leaf": 9,
       "clean_leaf": 127,
       "clean_pct": 77.9
     },
     {
-      "class_34": "Tomato___Leaf_Mold",
+      "class_36": "Tomato___Leaf_Mold",
       "total": 155,
       "no_leaf": 0,
       "clean_leaf": 151,
       "clean_pct": 97.4
     },
     {
-      "class_34": "Tomato___Septoria_leaf_spot",
+      "class_36": "Tomato___Septoria_leaf_spot",
       "total": 125,
       "no_leaf": 0,
       "clean_leaf": 119,
       "clean_pct": 95.2
     },
     {
-      "class_34": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "class_36": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
       "total": 89,
       "no_leaf": 2,
       "clean_leaf": 62,
       "clean_pct": 69.7
     },
     {
-      "class_34": "Tomato___Tomato_mosaic_virus",
+      "class_36": "Tomato___Tomato_mosaic_virus",
       "total": 64,
       "no_leaf": 0,
       "clean_leaf": 54,
