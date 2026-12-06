@@ -1,0 +1,335 @@
+{
+  "info": {
+    "_postman_id": "a7f3c910-4b2e-4d1c-9e8a-36c000outdoor",
+    "name": "PlantGuard Outdoor 36-Class API — Kiểm chứng Đầu vào & Đầu ra",
+    "description": "Bộ Postman Collection chuẩn hóa để kiểm chứng toàn bộ đầu vào, đầu ra, XAI, Cache SHA-256, Known-Crop Filter, Batch Inference, Metrics và Error Handling cho hệ thống chẩn đoán bệnh lá cây ngoài trời 36 lớp (YOLOv8n-Leaf + EfficientNet-B0 ONNX FP32 + Hierarchical head_crop).\n\nCách chạy:\n1. Khởi động server: `./run_web_demo.sh` (mặc định tại `http://127.0.0.1:8000`).\n2. Import file JSON này vào Postman.\n3. Bấm **Run Collection** để chạy tự động toàn bộ test case.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "sample_filename",
+      "value": "TomatoEarlyBlight1.JPG",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (GET /api/health)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('Model loaded & status ok', () => {",
+              "  pm.expect(d.status).to.eql('ok');",
+              "  pm.expect(d.model_loaded).to.eql(true);",
+              "  pm.expect(d.model_version).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/health"
+      }
+    },
+    {
+      "name": "2. Model Info & Metadata (GET /api/model-info)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('36 Outdoor classes & Pareto ONNX FP32 metadata', () => {",
+              "  pm.expect(d.num_classes).to.eql(36);",
+              "  pm.expect(d.model_size_mb).to.be.below(20);",
+              "  pm.expect(d.confidence_threshold).to.eql(0.55);",
+              "  pm.expect(d.backend_type).to.include('onnx');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/model-info"
+      }
+    },
+    {
+      "name": "3. List Sample Images (GET /api/samples)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('Has sample images', () => {",
+              "  pm.expect(d.count).to.be.above(0);",
+              "  pm.expect(d.samples).to.be.an('array').and.not.empty;",
+              "});",
+              "const tomato = d.samples.find(s => s.filename.toLowerCase().includes('tomato'));",
+              "if (tomato) { pm.collectionVariables.set('sample_filename', tomato.filename); }",
+              "else if (d.samples.length > 0) { pm.collectionVariables.set('sample_filename', d.samples[0].filename); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/samples"
+      }
+    },
+    {
+      "name": "4. Predict Single Sample + XAI (POST /api/predict — Auto 36c)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('Valid prediction schema & confidence range [0, 1]', () => {",
+              "  pm.expect(d.predicted_class).to.be.a('string').and.include('___');",
+              "  pm.expect(d.confidence).to.be.within(0, 1);",
+              "  pm.expect(d.top_3).to.be.an('array').with.lengthOf(3);",
+              "  pm.expect(d.inference_time_ms).to.be.above(0);",
+              "});",
+              "pm.test('XAI images & Agronomy advisory present', () => {",
+              "  pm.expect(d.original_image_base64).to.include('data:image/jpeg;base64,');",
+              "  pm.expect(d.heatmap_only_base64).to.include('data:image/png;base64,');",
+              "  pm.expect(d.heatmap_overlay_base64).to.include('data:image/jpeg;base64,');",
+              "  pm.expect(d.advisory).to.have.property('summary');",
+              "  pm.expect(d.advisory.treatment).to.be.an('array');",
+              "  pm.expect(d.outdoor_details.num_leaves).to.be.at.least(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "sample_name", "value": "{{sample_filename}}", "type": "text" },
+            { "key": "include_xai", "value": "true", "type": "text" },
+            { "key": "crop_filter", "value": "auto", "type": "text" }
+          ]
+        },
+        "url": "{{base_url}}/api/predict"
+      }
+    },
+    {
+      "name": "5. Predict Repeat — Verify SHA-256 Cache Hit (< 20ms)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('SHA-256 cache hit & ultra-low latency', () => {",
+              "  pm.expect(d.cache_hit).to.eql(true);",
+              "  pm.expect(d.inference_time_ms).to.be.below(20);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "sample_name", "value": "{{sample_filename}}", "type": "text" },
+            { "key": "include_xai", "value": "true", "type": "text" },
+            { "key": "crop_filter", "value": "auto", "type": "text" }
+          ]
+        },
+        "url": "{{base_url}}/api/predict"
+      }
+    },
+    {
+      "name": "6. Predict Known-Crop Mode (crop_filter = Tomato)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('Prediction constrained strictly to Tomato classes', () => {",
+              "  pm.expect(d.predicted_class.startsWith('Tomato___')).to.eql(true);",
+              "  pm.expect(d.outdoor_details.selected_crop_filter).to.eql('Tomato');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "sample_name", "value": "{{sample_filename}}", "type": "text" },
+            { "key": "include_xai", "value": "true", "type": "text" },
+            { "key": "crop_filter", "value": "Tomato", "type": "text" }
+          ]
+        },
+        "url": "{{base_url}}/api/predict"
+      }
+    },
+    {
+      "name": "7. Predict Upload Local File (POST /api/predict — Chọn file từ máy)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 (khi đã chọn file) hoặc 400 (khi chưa chọn file)', () => {",
+              "  pm.expect([200, 400]).to.include(pm.response.code);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": [] },
+            { "key": "include_xai", "value": "true", "type": "text" },
+            { "key": "crop_filter", "value": "auto", "type": "text" }
+          ]
+        },
+        "url": "{{base_url}}/api/predict"
+      }
+    },
+    {
+      "name": "8. Predict Batch Upload (POST /api/predict-batch — Chọn nhiều ảnh)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 (khi đã chọn ảnh) hoặc 400/422 (khi chưa chọn)', () => {",
+              "  pm.expect([200, 400, 422]).to.include(pm.response.code);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "files", "type": "file", "src": [] }
+          ]
+        },
+        "url": "{{base_url}}/api/predict-batch"
+      }
+    },
+    {
+      "name": "9. Live System Metrics (GET /api/metrics)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('Metrics tracked accurately', () => {",
+              "  pm.expect(d.total_requests).to.be.at.least(1);",
+              "  pm.expect(d.latency_ms).to.have.keys(['avg', 'p50', 'p95', 'min', 'max']);",
+              "  pm.expect(d.history).to.be.an('array').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/metrics"
+      }
+    },
+    {
+      "name": "10. Guard Test — Missing Input (Expect 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rejects empty request with HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": "{{base_url}}/api/predict"
+      }
+    },
+    {
+      "name": "11. Security Guard Test — Path Traversal (Expect 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Blocks path traversal with HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "sample_name", "value": "../../etc/passwd", "type": "text" }
+          ]
+        },
+        "url": "{{base_url}}/api/predict"
+      }
+    }
+  ]
+}
