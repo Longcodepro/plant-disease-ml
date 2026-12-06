@@ -2,6 +2,13 @@
 data/*
 !data/test/
 !data/test/*
+data_v1/
+data_v2/
+data_v3/
+data_plantdoc/
+data_plantdoc_leaves/
+datav4/
+data_unified/
 archive.zip
 dataset.zip
 *.zip
@@ -30,12 +37,26 @@ frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Large model binaries (>100MB GitHub limit — lưu trên Google Drive / Release)
+# Large model binaries & legacy branch checkpoints
 models/convnext_tiny_khoi.pth
 models/convnext_tiny_khoi.onnx
+models/team_ref/
+models/yolo/
+models/fair_*.pth
+models/fair_*.onnx
+models/convnext_tiny_*.pth
+models/yolov8n_leaf_cls_*.pth
+models/resnet18_v2_*.pth
+models/resnet18_v2_*.onnx
+models/resnet18_long_v2_*
+models/exp*.pth
+models/*_backup.pth
 
-# Thư mục học tập Machine Learning cá nhân
+# Thư mục học tập & cache thí nghiệm cục bộ
 hoc_tap_ml/
+experiments_edge_detection/
+mobile_android/
+wandb/
 
 # Mac & IDE
 .DS_Store
