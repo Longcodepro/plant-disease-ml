@@ -50,6 +50,8 @@ models/resnet18_v2_*.pth
 models/resnet18_v2_*.onnx
 models/resnet18_long_v2_*
 models/exp*.pth
+models/tn*.pth
+models/tn*.onnx
 models/*_backup.pth
 
 # Thư mục học tập & cache thí nghiệm cục bộ
