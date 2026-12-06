@@ -57,6 +57,7 @@ hoc_tap_ml/
 experiments_edge_detection/
 mobile_android/
 wandb/
+_legacy_backup/
 
 # Mac & IDE
 .DS_Store
