@@ -71,9 +71,68 @@ print("ROOT_DIR:", ROOT_DIR)
 print("CUDA available:", torch.cuda.is_available())"""
         ),
         md_cell(
-            """## Bước 1: Khớp nhãn 36 lớp & 14 loài cây
+            """## Bước 1: Minh chứng Nguồn gốc, Tách/Gộp dữ liệu & Khớp nhãn 36 lớp (14 loài cây)
 
-Ánh xạ 22 lớp bệnh từ `plantseg_raw/metadata.csv` và 36 lớp từ `plantwild_v1/` về một bảng nhãn chuẩn duy nhất (22 lớp bệnh + 14 lớp lá khỏe mạnh)."""
+Trước khi đi vào phân bố chi tiết, cell dưới đây ghi lại **toàn bộ dấu vết (Data Lineage)** làm minh chứng cho báo cáo:
+1. **Tách bộ `PlantWild` gốc (89 lớp):** Đối chiếu với bộ chuẩn 38 lớp của dự án, `PlantWild` tách thành **`PlantWild_34`** (34 lớp khớp mục tiêu) và **`PlantWild_55`** (55 lớp ngoài phạm vi).
+2. **Phát hiện lỗ hổng 2 lớp khỏe mạnh:** Trong 14 loài cây của `PlantWild_34`, có 12 cây có lớp khỏe (`healthy`), riêng **`Orange` (Cam)** và **`Squash` (Bí)** bị khuyết lớp khỏe.
+3. **Minh chứng gộp lên 36 lớp:** Lấy `Squash___healthy` từ `PlantWild_55` (`squash leaf`) và `Orange___healthy` từ `Project-AgML/orange_leaf_disease_classification` (`healthy_leaf`), giúp **14/14 loài cây** đều có đủ trạng thái Khỏe & Bệnh."""
+        ),
+        code_cell(
+            """with open(ROOT_DIR / "models" / "class_indices.json", encoding="utf-8") as f:
+    STD_38_CLASSES = sorted(json.load(f)["class_to_idx"].keys())
+
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+
+def scan_image_folder(root: Path, allowed_classes: set[str] | None = None) -> list[dict]:
+    items = []
+    if not root.exists():
+        return items
+    for cls_dir in sorted(root.iterdir()):
+        if not cls_dir.is_dir():
+            continue
+        if allowed_classes is not None and cls_dir.name not in allowed_classes:
+            continue
+        for p in sorted(cls_dir.iterdir()):
+            if p.is_file() and p.suffix.lower() in IMAGE_EXTS:
+                items.append({"path": p, "class_34": cls_dir.name, "crop": cls_dir.name.split("___")[0]})
+    return items
+
+# Thống kê minh chứng tách PlantWild gốc (89 lớp) -> PlantWild_34 + PlantWild_55
+pw55_dir = ROOT_DIR / "_legacy_backup" / "datav4" / "ood_55_classes"
+pw55_items = scan_image_folder(pw55_dir)
+pw55_classes = len({x["class_34"] for x in pw55_items})
+
+TARGET_34_SET = set(STD_38_CLASSES) & {d.name for d in PLANTWILD_DIR.iterdir() if d.is_dir()}
+pw34_items = scan_image_folder(PLANTWILD_DIR, TARGET_34_SET)
+squash_added = scan_image_folder(PLANTWILD_DIR, {"Squash___healthy"})
+orange_added = scan_image_folder(PLANTWILD_DIR, {"Orange___healthy"})
+
+lineage_rows = [
+    {"Giai đoạn": "1. PlantWild gốc (89 lớp)", "Số lớp": len(TARGET_34_SET) + pw55_classes, "Số ảnh": len(pw34_items) + len(pw55_items), "Ghi chú minh chứng": "Bộ gốc Hugging Face uqtwei2/PlantWild (v1)"},
+    {"Giai đoạn": "1a. Tách -> PlantWild_34", "Số lớp": len(TARGET_34_SET), "Số ảnh": len(pw34_items), "Ghi chú minh chứng": "34 lớp khớp chuẩn 38 lớp dự án (22 bệnh + 12 khỏe; thiếu 4 bệnh & 2 khỏe)"},
+    {"Giai đoạn": "1b. Tách -> PlantWild_55", "Số lớp": pw55_classes, "Số ảnh": len(pw55_items), "Ghi chú minh chứng": "55 lớp ngoài phạm vi (gồm lớp 'squash leaf' dùng bổ sung ở bước sau)"},
+    {"Giai đoạn": "2a. Gộp + Squash___healthy", "Số lớp": 1, "Số ảnh": len(squash_added), "Ghi chú minh chứng": "Trích xuất từ PlantWild_55/squash leaf (lấp lỗ hổng cây Bí)"},
+    {"Giai đoạn": "2b. Gộp + Orange___healthy", "Số lớp": 1, "Số ảnh": len(orange_added), "Ghi chú minh chứng": "Bổ sung từ Project-AgML/orange_leaf_disease_classification (lấp lỗ hổng cây Cam)"},
+    {"Giai đoạn": "3. Tập PlantWild sau gộp", "Số lớp": len(TARGET_34_SET) + 2, "Số ảnh": len(pw34_items) + len(squash_added) + len(orange_added), "Ghi chú minh chứng": "Đủ 36 lớp: 14/14 loài cây đều có cả lớp Khỏe mạnh & Bệnh"},
+]
+df_lineage = pd.DataFrame(lineage_rows)
+display(df_lineage)
+
+# Kiểm chứng 14/14 loài cây sau gộp đều có đủ lớp Healthy & Bệnh
+ALL_36 = sorted(TARGET_34_SET | {"Squash___healthy", "Orange___healthy"})
+crop_audit = []
+for cr in sorted(set(c.split("___")[0] for c in ALL_36)):
+    c_classes = [c for c in ALL_36 if c.startswith(cr + "___")]
+    has_healthy_before = any(c in TARGET_34_SET and c.endswith("healthy") for c in c_classes)
+    has_healthy_after = any(c.endswith("healthy") for c in c_classes)
+    crop_audit.append({
+        "Loài cây (14)": cr,
+        "Số lớp bệnh": sum(1 for c in c_classes if not c.endswith("healthy")),
+        "Khỏe trước gộp (34L)": "Có" if has_healthy_before else "THIẾU",
+        "Khỏe sau gộp (36L)": "Có" if has_healthy_after else "THIẾU",
+    })
+display(pd.DataFrame(crop_audit))"""
         ),
         code_cell(
             """PLANTSEG_TO_34 = {
