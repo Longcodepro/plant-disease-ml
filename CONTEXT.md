@@ -96,8 +96,22 @@ Toàn bộ logic huấn luyện & đánh giá được chuẩn hóa tập trung 
 - **Backend:** [`backend/web_demo.py`](backend/web_demo.py) (FastAPI + Uvicorn, cổng `8000`).
   - Endpoint `POST /api/diagnose` nhận payload JSON base64 (`DiagnoseRequest`) để không phụ thuộc `python-multipart`.
   - Chạy trọn pipeline: YOLO detect lá → lọc crop nhỏ → tính diện tích & độ sắc nét Laplacian → chạy ONNX Runtime `production_best.onnx` → tạo bản đồ nhiệt XAI CAM từ `production_cam_weights.npy` → tính bảng Weighted Soft Voting (`w_i = Area_i × log(1 + Sharpness_i)`) → trả về kết luận cuối (có hỗ trợ `crop_filter` cho chế độ Known-Crop).
-- **Frontend:** [`backend/static/index.html`](backend/static/index.html) (HTML/CSS/JS thuần, nền trắng tối giản, hiển thị đủ 4 bước chẩn đoán).
+- **Frontend:** [`backend/static/index.html`](backend/static/index.html) (HTML/CSS/JS thuần, nền trắng tối giản, hiển thị đủ 4 bước chẩn đoán + Top-3 + cảnh báo độ tin cậy thấp `< 55%` theo chuẩn *Abstention* — Chip Huyen Ch. 7).
 - **Khởi chạy:** `./run_web_demo.sh` → truy cập `http://127.0.0.1:8000`.
+
+---
+
+## 5B. Vòng Kiểm chứng chéo (`PlantDoc`) & Nâng cấp `Champion v2 (300px)`
+
+1. **Cross-Domain Zero-Shot trên `PlantDoc` ([`scripts/eval_plantdoc_cross_domain.py`](scripts/eval_plantdoc_cross_domain.py)):**
+   - Nguồn: `Project-AgML/plant_doc_classification` (2.569 ảnh → lọc bỏ `106` ảnh trùng MD5 với `PlantWild`/`PlantSeg` + `8` trùng nội bộ + `2` ngoài 36 lớp → **2.453 ảnh hoàn toàn sạch**, 27 lớp, 7.440 lá cắt `>=128px`).
+   - Kết quả 4 model TN4 (YOLO + Weighted Voting): `EfficientNet-B0 59.03%` (+19.85%), `ResNet-18 59.32%` (+16.76%), `ResNet-50 61.31%` (+13.61%), `ConvNeXt-Tiny 65.80%` (+12.03%, Top-3 `86.83%`, Known-Crop `76.84%`); Ensemble 4 model: **`66.04%`** (Top-3 **`87.65%`**, Known-Crop **`77.29%`**).
+2. **Tận dụng nhánh `head_crop` (Hierarchical) + TTA lật ngang ([`scripts/eval_hierarchical_tta.py`](scripts/eval_hierarchical_tta.py)):**
+   - Cả 4 model đều tăng miễn phí không cần train lại (`EfficientNet-B0 59.03% → 60.01%`, `ConvNeXt-Tiny 65.80% → 66.04%`, Top-3 đạt **`87.93%`**).
+3. **Champion v2 (`ConvNeXt-Tiny @ 300×300`, 12 ep, MixUp + Label Smoothing `0.10`, [`scripts/train_champion_v2_300px.py`](scripts/train_champion_v2_300px.py)):**
+   - Valid (`clean_outdoor`): **`78.63%` Acc / `77.00%` Macro-F1 / `91.86%` XAI** (+1.26% so với v1 `224px`).
+   - `PlantDoc` (2.453 ảnh): Before YOLO nhảy **+4.69%** (`53.77% → 58.46%`), YOLO+WVote+TTA đạt **`66.49%`** (vượt cả Ensemble 4 model v1!), Known-Crop **`77.13%`**.
+   - Biểu đồ tổng hợp 300 DPI: [`notebooks/eda_reports/figures/fig14_plantdoc_cross_domain.png`](notebooks/eda_reports/figures/fig14_plantdoc_cross_domain.png).
 
 ---
 

@@ -118,6 +118,7 @@
       <div class="verdict">
         <div class="verdict-title" id="finalTitle"></div>
         <div class="meta-row" id="finalDetails"></div>
+        <div id="lowConfWarn" class="hidden" style="margin-top:10px; padding:10px 12px; border:1px solid #f59e0b; background:#fffbeb; color:#92400e; border-radius:6px; font-size:13px;"></div>
       </div>
     </div>
   </div>
@@ -219,6 +220,13 @@
           `Kết luận cuối cùng: <span class="${fClass}">${fc.crop} — ${fc.disease}</span> (${fc.confidence_pct}%)`;
         document.getElementById("finalDetails").textContent =
           `Tỷ lệ lá có dấu hiệu bệnh: ${d.diseased_leaves}/${d.num_leaves} lá | Lá khỏe: ${d.healthy_leaves}/${d.num_leaves} lá | Tổng thời gian: ${d.elapsed_ms} ms.`;
+        const warnBox = document.getElementById("lowConfWarn");
+        if (fc.is_low_confidence) {
+          warnBox.textContent = "⚠️ " + fc.low_confidence_advice;
+          warnBox.classList.remove("hidden");
+        } else {
+          warnBox.classList.add("hidden");
+        }
 
         resultsArea.classList.remove("hidden");
         statusText.textContent = "Hoàn tất.";

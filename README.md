@@ -70,6 +70,24 @@ Cả 4 kiến trúc đều huấn luyện cùng 1 công thức thắng cuộc t�
 
 ![Biểu đồ Pareto Chi phí vs Độ chính xác](notebooks/eda_reports/figures/fig13_tn6_pareto_cost_vs_acc.png)
 
+### 2.4. Kiểm chứng chéo Zero-Shot trên `PlantDoc` (2.453 ảnh thực địa) & Nâng cấp `Champion v2 (300px)`
+
+Để kiểm chứng khả năng tổng quát hóa chéo (*Cross-Domain*), toàn bộ 4 kiến trúc TN4 + bản nâng cấp **Champion v2 (`ConvNeXt-Tiny @ 300×300`, 12 epoch, MixUp + Label Smoothing `0.10`)** được chấm độc lập trên [`Project-AgML/plant_doc_classification`](https://huggingface.co/datasets/Project-AgML/plant_doc_classification) sau khi **lọc sạch 100% ảnh trùng MD5** với tập Train (`2.569` ảnh gốc → loại `106` ảnh trùng MD5 + `8` trùng nội bộ + `2` ngoài 36 lớp → còn **2.453 ảnh hoàn toàn mới**, 27 lớp khớp 1-1):
+
+| Kiến trúc | Trước YOLO | **YOLO + W-Vote** | Cải thiện | `+TTA + Hier` | **Top-3 (36 lớp)** | **Known-Crop** |
+|---|---:|---:|---:|---:|---:|---:|
+| **`EfficientNet-B0` (224px)** | 39.18% | 59.03% | **+19.85%** | 60.01% | 82.88% | 73.66% |
+| **`ResNet-18` (224px)** | 42.56% | 59.32% | +16.76% | 59.56% | 83.25% | 73.50% |
+| **`ResNet-50` (224px)** | 47.70% | 61.31% | +13.61% | 61.56% | 84.35% | 74.32% |
+| **`ConvNeXt-Tiny` (224px)** | 53.77% | 65.80% | +12.03% | 66.04% | **87.93%** | 77.01% |
+| **🏆 `ConvNeXt-Tiny v2` (300px + MixUp)** | **58.46%** | **66.45%** | +7.99% | **66.49%** | 86.67% | **77.13%** |
+| **🏆 Ensemble 4 Model (224px)** | — | 66.04% | — | — | **87.65%** | **77.29%** |
+
+- **Trên tập Valid (`clean_outdoor`, 2.779 lá):** `Champion v2 (300px)` phá kỷ lục mới với **`Val Acc = 78.63%`** (+1.26% so với v1), **`Val Macro-F1 = 77.00%`** (+1.26%) và **`XAI Pointing Game = 91.86%`** (đỉnh `92.43%` ở Ep 11).
+- **Error Analysis (`internet_test`):** 2 nhóm lỗi lớn nhất là (1) lá khỏe các cây thân gỗ (`Peach`, `Cherry`, `Blueberry`) dễ bị kéo về `Apple___healthy` (29 ảnh), và (2) các cặp bệnh anh em trên cùng 1 loài (`Potato Early ↔ Late Blight` 14 ảnh, `Tomato Septoria → Early Blight` 11 ảnh, `Apple Black Rot → Cedar Rust` 8 ảnh).
+
+![Kiểm chứng chéo trên 3 bộ dữ liệu và PlantDoc Zero-Leak](notebooks/eda_reports/figures/fig14_plantdoc_cross_domain.png)
+
 ---
 
 ## 3. Hướng dẫn Chạy nhanh & Tải Model/Dataset từ Google Drive

@@ -256,6 +256,8 @@ async def diagnose(req: DiagnoseRequest):
 
     final_idx = int(top3_idx[0])
     final_label = idx_to_class[str(final_idx)]
+    final_conf = round(float(agg_probs[final_idx]) * 100.0, 2)
+    is_low_conf = final_conf < 55.0
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
 
     return JSONResponse({
@@ -274,6 +276,12 @@ async def diagnose(req: DiagnoseRequest):
             "crop": final_label.split("___")[0],
             "disease": final_label.split("___")[1].replace("_", " "),
             "is_healthy": final_label.endswith("healthy"),
-            "confidence_pct": round(float(agg_probs[final_idx]) * 100.0, 2),
+            "confidence_pct": final_conf,
+            "is_low_confidence": is_low_conf,
+            "low_confidence_advice": (
+                "Độ tin cậy thấp (< 55%): Ảnh có thể bị mờ, ngược sáng hoặc lá thuộc loài khó phân biệt. "
+                "Hãy tham khảo Top-3 gợi ý bên dưới, chọn đúng loại cây ở ô lọc, hoặc chụp cận cảnh rõ đốm bệnh hơn."
+                if is_low_conf else ""
+            ),
         },
     })
