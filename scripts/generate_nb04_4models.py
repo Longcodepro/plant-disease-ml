@@ -152,7 +152,7 @@ for cfg in ARCH_CONFIGS:
         grad_accum=ga,
         use_multitask_crop=True,
         crop_loss_weight=0.25,
-        mask_loss_weight=0.35,
+        mask_loss_weight=0.20,
         init_backbone_from=s1_ckpt,
         use_wandb=True,
     )
