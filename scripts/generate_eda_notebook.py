@@ -31,12 +31,12 @@ def code_cell(code: str) -> dict:
 def build_notebook() -> dict:
     cells = [
         md_cell(
-            """# Notebook 01: Khám Phá & Kiểm Toán Dữ Liệu Ngoài Trời (34 Lớp)
+            """# Notebook 01: Khám Phá & Kiểm Toán Dữ Liệu Ngoài Trời (36 Lớp)
 
 **Mục tiêu:** Kiểm toán toàn diện 3 nguồn dữ liệu ngoài trời trong `data/` trước khi bước vào Tiền xử lý & Chia tập:
 1. `data/plantseg_raw/` — 11,458 ảnh bệnh ngoài trời kèm bản đồ tô vùng bệnh (`masks/`).
-2. `data/plantwild_v1/` — Nguồn bổ sung 12 lớp lá khỏe mạnh (`healthy`) và đối chứng ảnh bệnh ngoài trời.
-3. `data/internet_test/` — Tập ảnh thực tế độc lập dùng để chấm thi cuối cùng."""
+2. `data/plantwild_v1/` — Nguồn bổ sung 14 lớp lá khỏe mạnh (`healthy`, đã bổ sung đủ `Orange___healthy` và `Squash___healthy`) cùng ảnh bệnh ngoài trời.
+3. `data/internet_test/` — Tập ảnh thực tế độc lập dùng để chấm thi cuối cùng (34 lớp gốc)."""
         ),
         code_cell(
             """import csv
@@ -71,9 +71,9 @@ print("ROOT_DIR:", ROOT_DIR)
 print("CUDA available:", torch.cuda.is_available())"""
         ),
         md_cell(
-            """## Bước 1: Khớp nhãn 34 lớp & 14 loài cây
+            """## Bước 1: Khớp nhãn 36 lớp & 14 loài cây
 
-Ánh xạ 22 lớp bệnh từ `plantseg_raw/metadata.csv` và 34 lớp từ `plantwild_v1/` về một bảng nhãn chuẩn duy nhất (22 lớp bệnh + 12 lớp lá khỏe mạnh)."""
+Ánh xạ 22 lớp bệnh từ `plantseg_raw/metadata.csv` và 36 lớp từ `plantwild_v1/` về một bảng nhãn chuẩn duy nhất (22 lớp bệnh + 14 lớp lá khỏe mạnh)."""
         ),
         code_cell(
             """PLANTSEG_TO_34 = {
@@ -131,8 +131,8 @@ inet_items = scan_image_folder(INTERNET_DIR, TARGET_SET)
 
 print(f"Tổng số lớp mục tiêu: {len(TARGET_34_CLASSES)} lớp ({len(CROPS_14)} loài cây)")
 print(f"PlantSeg khớp 22 lớp bệnh: {len(ps_matched):,} / {len(ps_all_rows):,} ảnh")
-print(f"PlantWild v1 (34 lớp):     {len(pw_items):,} ảnh (trong đó {sum(1 for x in pw_items if x['class_34'].endswith('healthy')):,} ảnh healthy)")
-print(f"Internet Test (34 lớp):    {len(inet_items):,} ảnh")"""
+print(f"PlantWild v1 ({len(TARGET_34_CLASSES)} lớp):     {len(pw_items):,} ảnh (trong đó {sum(1 for x in pw_items if x['class_34'].endswith('healthy')):,} ảnh healthy)")
+print(f"Internet Test (34 lớp gốc): {len(inet_items):,} ảnh")"""
         ),
         code_cell(
             """ps_cnt = Counter(r["class_34"] for r in ps_matched)
@@ -160,7 +160,7 @@ axes[0].barh(y_pos, df_sorted["plantwild_v1"], left=df_sorted["plantseg_disease"
 axes[0].set_yticks(y_pos)
 axes[0].set_yticklabels(df_sorted["class_34"], fontsize=7.5)
 axes[0].set_xlabel("Số lượng ảnh thô")
-axes[0].set_title("Phân bố 34 lớp theo nguồn dữ liệu")
+axes[0].set_title(f"Phân bố {len(TARGET_34_CLASSES)} lớp theo nguồn dữ liệu")
 axes[0].legend(loc="lower right", fontsize=8.5)
 
 df_crop = df_cls.groupby("crop")[["plantseg_disease", "plantwild_v1", "internet_test"]].sum().sort_values("plantwild_v1", ascending=True)

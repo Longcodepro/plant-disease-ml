@@ -1,11 +1,11 @@
 {
-  "target_classes": 34,
+  "target_classes": 36,
   "target_crops": 14,
   "plantseg_total_matched": 2715,
   "plantseg_unique_clean": 2680,
   "plantseg_internal_dups": 35,
   "plantseg_internet_leaks": 0,
-  "plantwild_v1_total": 7678,
+  "plantwild_v1_total": 8635,
   "plantwild_v1_overlap_plantseg": 0,
   "plantwild_v1_internet_leaks": 0,
   "internet_test_34c": 1221,
