@@ -96,6 +96,13 @@ ASSETS: Dict[str, List[Dict[str, str]]] = {
             "size": "16 MB",
             "type": "file",
         },
+        {
+            "name": "champion_v2_convnext_tiny_300px_best.pth",
+            "file_id": "1TzlV55ShueQW08L0fuawODFdVRnaUdVA",
+            "dest": "models/champion_v2_convnext_tiny_300px_best.pth",
+            "size": "107 MB",
+            "type": "file",
+        },
     ],
     "dataset": [
         {
@@ -112,6 +119,14 @@ ASSETS: Dict[str, List[Dict[str, str]]] = {
             "dest": "data/clean_outdoor",
             "zip_extract_to": "data",
             "size": "1.8 GB",
+            "type": "zip",
+        },
+        {
+            "name": "plantdoc_test.zip",
+            "file_id": "15WNvFn8Q7Ms-xnSZrMQXBxr00SQh9-rU",
+            "dest": "data/plantdoc_test",
+            "zip_extract_to": "data",
+            "size": "943 MB",
             "type": "zip",
         },
     ],
