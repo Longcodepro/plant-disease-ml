@@ -63,3 +63,6 @@ notebooks/*/.ipynb_checkpoints/
 models/exp9_*.pth
 models/*_backup.pth
 wandb/
+models/exp10_*.pth
+models/exp11_*.pth
+models/exp12_*.pth

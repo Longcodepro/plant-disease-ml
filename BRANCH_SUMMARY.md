@@ -50,3 +50,13 @@ Lưu ý: ảnh Mobile Stress làm tỉ lệ YOLOv8n phát hiện lá giảm từ
 File: `scripts/run_exp7_preprocessing.py`, `scripts/run_exp8_yolo_threshold.py`, `notebooks/eda_reports/exp7_preprocessing_results.json`, `notebooks/eda_reports/exp8_yolo_threshold_results.json`.
 
 **TN9: huấn luyện lại ConvNeXt-Tiny với tăng cường dữ liệu mạnh hơn** (TrivialAugmentWide, cắt nhỏ hơn, che ô nhiều hơn; mọi thứ khác giữ nguyên). Kết quả TB 5 kịch bản (TTA): trước YOLO 75.89 lên 75.96, sau YOLO 73.91 lên 75.44. Val Macro-F1 72.54 lên 72.98. Khoảng cách train-val thu hẹp (train 75.68, val 70.92, trước đó 80.86 và 70.51). Cải thiện nhỏ (khoảng 1.5 điểm ở chế độ sau YOLO, gần như không đổi ở chế độ trước YOLO), chỉ một lần chạy `SEED=42` nên chưa chắc chắn. File: `scripts/run_exp9_strong_aug.py`, `notebooks/eda_reports/exp9_strong_aug_results.json`.
+
+**TN10: sửa cách dạy bộ trích xuất đặc trưng bằng Giáo trình 2 bước (Curriculum Learning) và thay kho ảnh cắt vụn 64px bằng ảnh thực địa gốc 614px trên CẢ 4 MÔ HÌNH.**
+- Phát hiện nguyên nhân gốc: kho `data_plantdoc_leaves/train_split` có trung vị cạnh ngắn chỉ 64px (61.8% < 80px), còn `data_plantdoc/train` gốc đạt 614px (0% < 80px). Quét MD5 loại bỏ 58 ảnh trùng với các tập kiểm thử (0% rò rỉ).
+- Cách dạy mới (công bằng cho cả 4 mạng): Bước A học triệu chứng chuẩn 4 epochs trên ảnh Lab sạch; Bước B thích nghi 9 epochs trên `data_plantdoc/train` gốc + `PlantWild` + giữ lại ~37% ảnh Lab (nửa sạch, nửa BgSwap) + nhiễu điện thoại.
+- Kết quả TB 5 kịch bản (Before YOLO + TTA / After YOLO + TTA):
+  - `ConvNeXt-Tiny`: **79.34% / 75.56%** (tăng từ 75.88% / 73.90% ở Giai đoạn 2; mô hình đơn vượt cả Ensemble Giai đoạn 4 là 77.96%; Lab sạch 98.18%, Mobile Stress 92.37%, PlantDoc 74.15%, PlantWild 71.71%, Internet 60.36%).
+  - `ResNet-18`: **70.18% / 69.10%** (tăng từ 68.45% / 68.81%; Lab sạch 95.69%, Mobile Stress 86.85%).
+  - `EfficientNet-B0`: **69.40% / 69.10%** (tăng từ 67.99% / 68.54%; Lab sạch 95.94%, Mobile Stress 83.71%).
+  - `YOLOv8n-Cls`: **55.75% / 56.91%** (tăng vọt +14.84 / +14.54 điểm từ 40.91% / 42.37%; Lab sạch 87.28%, Mobile Stress 70.74%, Internet 37.87%).
+- File: `scripts/run_exp10_curriculum_clean_features.py`, `notebooks/eda_reports/exp10_curriculum_clean_features.json`.
