@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chẩn Đoán Bệnh Lá Cây — YOLO + XAI + Biểu Quyết</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 60px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 6px; font-weight: 700; }
+    .subtitle { color: #475569; font-size: 14px; margin: 0 0 22px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      padding: 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;
+      margin-bottom: 24px;
+    }
+    input[type="file"], select {
+      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px;
+      background: #ffffff; color: #0f172a; font-size: 14px;
+    }
+    button {
+      padding: 9px 18px; border: 1px solid #0f172a; border-radius: 6px;
+      background: #0f172a; color: #ffffff; font-size: 14px; font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .section {
+      border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px;
+      margin-bottom: 20px; background: #ffffff;
+    }
+    .section h2 { font-size: 16px; margin: 0 0 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .hidden { display: none; }
+    .yolo-img { max-width: 100%; max-height: 380px; border: 1px solid #e2e8f0; border-radius: 6px; display: block; }
+    .leaves-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .leaf-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; background: #ffffff; }
+    .leaf-card-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .leaf-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .leaf-imgs img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid #e2e8f0; border-radius: 4px; }
+    .img-cap { font-size: 11px; color: #64748b; text-align: center; margin-top: 2px; }
+    .meta-row { font-size: 12.5px; color: #334155; margin: 2px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+    th { background: #f8fafc; font-weight: 600; }
+    .verdict {
+      border: 2px solid #0f172a; border-radius: 8px; padding: 16px 18px;
+      background: #ffffff;
+    }
+    .verdict-title { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+    .badge-ok { color: #15803d; font-weight: 700; }
+    .badge-bad { color: #b91c1c; font-weight: 700; }
+    .formula { font-family: monospace; font-size: 13px; color: #334155; background: #f8fafc; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 12px; }
+    .status { font-size: 13.5px; color: #475569; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Chẩn Đoán Bệnh Lá Cây — Quy Trình Trực Quan (YOLO → XAI → Biểu Quyết)</h1>
+    <p class="subtitle" id="modelInfo">Đang tải thông tin mô hình...</p>
+
+    <div class="toolbar">
+      <input type="file" id="fileInput" accept="image/*" />
+      <select id="cropSelect">
+        <option value="auto">Tự động nhận diện loài cây</option>
+      </select>
+      <button id="runBtn">Phân tích ảnh</button>
+      <span class="status" id="statusText"></span>
+    </div>
+
+    <div id="resultsArea" class="hidden">
+      <!-- Bước 1: YOLO -->
+      <div class="section">
+        <h2>Bước 1: YOLO phát hiện và tách từng đơn lá</h2>
+        <p class="meta-row" id="yoloSummary"></p>
+        <img id="yoloImg" class="yolo-img" alt="YOLO Detection" />
+      </div>
+
+      <!-- Bước 2: Từng lá + XAI -->
+      <div class="section">
+        <h2>Bước 2: Từng đơn lá sau khi cắt + XAI Grad-CAM tô đốm bệnh &amp; Kết luận riêng</h2>
+        <div id="leavesGrid" class="leaves-grid"></div>
+      </div>
+
+      <!-- Bước 3: Phép tính biểu quyết -->
+      <div class="section">
+        <h2>Bước 3: Bảng phép tính biểu quyết có trọng số (Diện tích × Độ nét)</h2>
+        <div class="formula" id="formulaBox"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Lá</th>
+              <th>Diện tích (px²)</th>
+              <th>Độ nét (Laplacian)</th>
+              <th>Trọng số biểu quyết (%)</th>
+              <th>Dự đoán riêng</th>
+              <th>Độ tự tin (%)</th>
+            </tr>
+          </thead>
+          <tbody id="votingTableBody"></tbody>
+        </table>
+        <h3 style="font-size:14px; margin:14px 0 8px;">Top 3 điểm tổng hợp sau biểu quyết:</h3>
+        <table>
+          <thead>
+            <tr><th>Hạng</th><th>Loài cây</th><th>Tình trạng / Bệnh</th><th>Điểm tổng hợp (%)</th></tr>
+          </thead>
+          <tbody id="top3Body"></tbody>
+        </table>
+      </div>
+
+      <!-- Bước 4: Kết luận cuối cùng -->
+      <div class="verdict">
+        <div class="verdict-title" id="finalTitle"></div>
+        <div class="meta-row" id="finalDetails"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const cropSelect = document.getElementById("cropSelect");
+    const runBtn = document.getElementById("runBtn");
+    const statusText = document.getElementById("statusText");
+    const resultsArea = document.getElementById("resultsArea");
+
+    fetch("/api/info")
+      .then(r => r.json())
+      .then(data => {
+        const m = data.model_meta || {};
+        document.getElementById("modelInfo").textContent =
+          `Mô hình Production: ${m.display_name || "EfficientNet-B0 ONNX"} (${m.size_mb || "15.5"} MB, ${m.cpu_ms || "6.6"} ms/lá CPU, ${data.num_classes} lớp / ${data.crops.length} loài cây)`;
+        data.crops.forEach(cr => {
+          const opt = document.createElement("option");
+          opt.value = cr;
+          opt.textContent = "Chỉ lọc cây: " + cr;
+          cropSelect.appendChild(opt);
+        });
+      })
+      .catch(() => {
+        document.getElementById("modelInfo").textContent = "Chưa nạp xong mô hình Production.";
+      });
+
+    runBtn.addEventListener("click", async () => {
+      if (!fileInput.files.length) {
+        statusText.textContent = "Vui lòng chọn một file ảnh trước.";
+        return;
+      }
+      runBtn.disabled = true;
+      statusText.textContent = "Đang chạy YOLO tách lá + XAI tô đốm...";
+
+      try {
+        const b64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(fileInput.files[0]);
+        });
+        const res = await fetch("/api/diagnose", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image_b64: b64, selected_crop: cropSelect.value }),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const d = await res.json();
+
+        document.getElementById("yoloImg").src = d.original_with_yolo_b64;
+        document.getElementById("yoloSummary").textContent = d.used_fallback_full_image
+          ? "Ảnh chụp dí sát lá (YOLO không thấy viền ngoài) → dùng trực tiếp toàn khung ảnh để soi đốm bệnh."
+          : `YOLO tách được ${d.num_leaves} đơn lá (xử lý toàn trình trong ${d.elapsed_ms} ms).`;
+
+        const grid = document.getElementById("leavesGrid");
+        const tbody = document.getElementById("votingTableBody");
+        grid.innerHTML = "";
+        tbody.innerHTML = "";
+
+        d.leaves.forEach(lf => {
+          const clsColor = lf.is_healthy ? "badge-ok" : "badge-bad";
+          grid.innerHTML += `
+            <div class="leaf-card">
+              <div class="leaf-card-head">
+                <span>Lá #${lf.leaf_id}</span>
+                <span>Trọng số: ${lf.norm_weight_pct}%</span>
+              </div>
+              <div class="leaf-imgs">
+                <div><img src="${lf.crop_b64}" /><div class="img-cap">Đơn lá cắt</div></div>
+                <div><img src="${lf.xai_b64}" /><div class="img-cap">XAI tô đốm</div></div>
+              </div>
+              <div class="meta-row">Kết luận riêng: <span class="${clsColor}">${lf.pred_crop} — ${lf.pred_disease}</span> (${lf.confidence_pct}%)</div>
+              <div class="meta-row">Diện tích: ${lf.area_px.toLocaleString()} px² | Độ nét: ${lf.sharpness}</div>
+            </div>`;
+
+          tbody.innerHTML += `
+            <tr>
+              <td>Lá #${lf.leaf_id}</td>
+              <td>${lf.area_px.toLocaleString()}</td>
+              <td>${lf.sharpness}</td>
+              <td><strong>${lf.norm_weight_pct}%</strong></td>
+              <td>${lf.pred_crop} — ${lf.pred_disease}</td>
+              <td>${lf.confidence_pct}%</td>
+            </tr>`;
+        });
+
+        document.getElementById("formulaBox").textContent = "Công thức: " + d.voting_formula;
+        const top3Body = document.getElementById("top3Body");
+        top3Body.innerHTML = "";
+        d.top3_voting.forEach((t, i) => {
+          top3Body.innerHTML += `<tr><td>#${i + 1}</td><td>${t.crop}</td><td>${t.disease}</td><td><strong>${t.score_pct}%</strong></td></tr>`;
+        });
+
+        const fc = d.final_conclusion;
+        const fClass = fc.is_healthy ? "badge-ok" : "badge-bad";
+        document.getElementById("finalTitle").innerHTML =
+          `Kết luận cuối cùng: <span class="${fClass}">${fc.crop} — ${fc.disease}</span> (${fc.confidence_pct}%)`;
+        document.getElementById("finalDetails").textContent =
+          `Tỷ lệ lá có dấu hiệu bệnh: ${d.diseased_leaves}/${d.num_leaves} lá | Lá khỏe: ${d.healthy_leaves}/${d.num_leaves} lá | Tổng thời gian: ${d.elapsed_ms} ms.`;
+
+        resultsArea.classList.remove("hidden");
+        statusText.textContent = "Hoàn tất.";
+      } catch (err) {
+        statusText.textContent = "Lỗi: " + err.message;
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

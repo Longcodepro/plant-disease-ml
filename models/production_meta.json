@@ -1,0 +1,9 @@
+{
+  "arch": "efficientnet_b0",
+  "display_name": "EfficientNet-B0 (ONNX FP32 — Pareto Optimal)",
+  "size_mb": 15.53,
+  "cpu_ms": 6.59,
+  "inet_yolo_acc": 63.14,
+  "inet_known_crop_acc": 77.07,
+  "xai_pointing_pct": 90.71
+}

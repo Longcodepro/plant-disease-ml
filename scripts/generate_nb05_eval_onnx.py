@@ -370,9 +370,15 @@ for arch, disp in ARCHS:
         input_names=["input"],
         output_names=["logits_disease", "logits_crop", "feat_map"],
         dynamic_axes={"input": {0: "batch"}, "logits_disease": {0: "batch"}, "logits_crop": {0: "batch"}, "feat_map": {0: "batch"}},
-        opset_version=14,
+        opset_version=17,
+        dynamo=False,
     )
-    quantize_dynamic(str(fp32_path), str(int8_path), weight_type=QuantType.QUInt8)
+    quantize_dynamic(
+        str(fp32_path),
+        str(int8_path),
+        weight_type=QuantType.QUInt8,
+        extra_options={"DisableShapeInference": True},
+    )
 
     fp32_mb = round(fp32_path.stat().st_size / (1024 * 1024), 2)
     int8_mb = round(int8_path.stat().st_size / (1024 * 1024), 2)
@@ -450,7 +456,29 @@ except Exception as exc:
 out_json = REPORTS_DIR / "tn5_tn6_eval_onnx_results.json"
 with open(out_json, "w", encoding="utf-8") as f:
     json.dump({"tn5_internet_eval": tn5_results, "tn6_onnx_pareto": tn6_rows}, f, indent=2, ensure_ascii=False)
-print("Đã lưu kết quả TN5 & TN6 tại:", out_json)"""
+print("Đã lưu kết quả TN5 & TN6 tại:", out_json)
+
+# Tự động đóng gói bản Production (chọn mô hình tối ưu nhất theo Pareto Accuracy / Latency) cho Web Demo
+import shutil
+best_prod = max(tn6_rows, key=lambda r: r["inet_dual_acc"] - 0.08 * r["cpu_int8_ms"])
+prod_arch = best_prod["arch"]
+shutil.copy2(MODELS_DIR / f"tn6_{prod_arch}_int8.onnx", MODELS_DIR / "production_best_int8.onnx")
+
+prod_ckpt = torch.load(MODELS_DIR / f"tn4_{prod_arch}_stage2_36c_best.pth", map_location="cpu", weights_only=False)
+cam_w = prod_ckpt["model_state_dict"]["head_disease.weight"].numpy().astype(np.float32)
+np.save(MODELS_DIR / "production_cam_weights.npy", cam_w)
+
+with open(MODELS_DIR / "production_meta.json", "w", encoding="utf-8") as f:
+    json.dump({
+        "arch": prod_arch,
+        "display_name": best_prod["display"],
+        "int8_mb": best_prod["int8_mb"],
+        "cpu_int8_ms": best_prod["cpu_int8_ms"],
+        "inet_yolo_acc": best_prod["inet_yolo_acc"],
+        "inet_dual_acc": best_prod["inet_dual_acc"],
+        "inet_known_crop_acc": best_prod["inet_known_crop_acc"],
+    }, f, indent=2, ensure_ascii=False)
+print(f"[Production] Đã đóng gói {best_prod['display']} ({best_prod['int8_mb']} MB, {best_prod['cpu_int8_ms']} ms CPU) -> models/production_best_int8.onnx")"""
         ),
     ]
 
