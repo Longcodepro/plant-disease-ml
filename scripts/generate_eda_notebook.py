@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tạo Notebook 01: EDA theo đúng trình tự minh chứng báo cáo với biểu đồ chuẩn tạp chí khoa học (300 DPI)."""
+"""Tạo Notebook 01: EDA theo mạch PlantWild (89 lớp) -> PlantWild_35 + PlantWild_54 -> +1 lớp ngoài (Orange___healthy) = 36 lớp -> Đối chiếu PlantSeg (22 bệnh + mask) & YOLO Audit."""
 
 from __future__ import annotations
 
@@ -33,11 +33,11 @@ def build_notebook() -> dict:
         md_cell(
             """# Notebook 01: Khám Phá & Minh Chứng Dữ Liệu Ngoài Trời (EDA)
 
+**Mục tiêu bài toán:** Phân loại **36 lớp** ngoài thực địa trên **14 loài cây** (gồm **22 lớp bệnh** và **14 lớp lá khỏe mạnh** để cả 14 loài cây đều có trạng thái Khỏe vs Bệnh).
+
 **Trình tự chứng minh cho báo cáo khoa học:**
-1. **EDA `PlantWild` gốc (89 lớp):** Đối chiếu với chuẩn 38 lớp của dự án để chứng minh lý do tách thành **`PlantWild_34`** và **`PlantWild_55`**.
-2. **Đối chiếu `PlantSeg` & Lấy đủ 14 lớp khỏe cho 14 loài cây:**
-   - Đối chiếu `PlantWild` (89 lớp) qua `PlantSeg` → chốt **22 lớp bệnh** (thuộc 14 loài cây, có sẵn mask).
-   - Với 14 loài cây đó, cần lấy đủ **14 lớp lá khỏe mạnh**: tìm trong `PlantWild` (89 lớp) chỉ có **13 lớp khỏe** (12 lớp ở `PlantWild_34` + 1 lớp `squash leaf` ở `PlantWild_55`), bị **thiếu đúng 1 lớp (`Orange___healthy`)** nên phải qua bộ khác (`AgML Orange Leaf`) để lấy bù → Hoàn thiện **36 lớp (22 bệnh + 14 khỏe)**.
+1. **EDA `PlantWild` gốc (89 lớp):** Đối chiếu với mục tiêu 36 lớp → tách được **`PlantWild_35`** (35 lớp khớp mục tiêu: 22 bệnh + 13 khỏe) và **`PlantWild_54`** (54 lớp ngoài phạm vi). Do thiếu đúng **1 lớp (`Orange___healthy`)**, ta bổ sung thêm từ **`AgML Orange Leaf`** để đủ **36 lớp**.
+2. **Đối chiếu `PlantSeg` (115 lớp):** Rút ra toàn bộ **22/22 lớp bệnh** có kèm bản đồ tô vùng bệnh (`masks/`), kết hợp cùng **14 lớp khỏe** (`13` từ `PlantWild_35` + `1` từ `AgML Orange Leaf`).
 3. **Thống kê phân bố 36 lớp & Quét trùng lặp MD5** với tập thi `internet_test`.
 4. **Kiểm tra độ phân giải & Soi trực quan Mask (`PlantSeg`).**
 5. **Dùng YOLO kiểm toán "Ảnh Quả vs Ảnh Lá"** để chốt quy tắc lọc cho bước Tiền xử lý (Notebook 02).
@@ -59,7 +59,6 @@ import torch
 from PIL import Image
 from ultralytics import YOLO
 
-# Cấu hình phong cách biểu đồ chuẩn tạp chí khoa học (Nature / IEEE style)
 plt.rcParams.update({
     "figure.dpi": 120,
     "savefig.dpi": 300,
@@ -75,7 +74,6 @@ plt.rcParams.update({
     "axes.axisbelow": True,
 })
 
-# Bảng màu khoa học thân thiện (Okabe-Ito / ColorBrewer muted)
 C_BLUE = "#0072B2"
 C_GREEN = "#009E73"
 C_ORANGE = "#E69F00"
@@ -87,7 +85,7 @@ ROOT_DIR = next((p for p in [cwd, *cwd.parents] if (p / "data" / "plantseg_raw")
 DATA_DIR = ROOT_DIR / "data"
 PLANTSEG_DIR = DATA_DIR / "plantseg_raw"
 PLANTWILD_DIR = DATA_DIR / "plantwild_v1"
-PW55_DIR = ROOT_DIR / "_legacy_backup" / "datav4" / "ood_55_classes"
+PW54_DIR = ROOT_DIR / "_legacy_backup" / "datav4" / "ood_55_classes"
 INTERNET_DIR = DATA_DIR / "internet_test"
 YOLO_PATH = ROOT_DIR / "models" / "yolo" / "yolov8n_leaf.pt"
 REPORTS_DIR = ROOT_DIR / "notebooks" / "eda_reports"
@@ -112,57 +110,58 @@ def scan_folder(root: Path, allowed: set[str] | None = None, exclude: set[str] |
                 items.append({"path": p, "label": cls_dir.name, "crop": cls_dir.name.split("___")[0]})
     return items
 
-with open(ROOT_DIR / "models" / "class_indices.json", encoding="utf-8") as f:
-    STD_38_CLASSES = sorted(json.load(f)["class_to_idx"].keys())
-
 print("ROOT_DIR:", ROOT_DIR)
 print("Figures output:", FIG_DIR)
 print("CUDA available:", torch.cuda.is_available())"""
         ),
         md_cell(
-            """## Bước 1: EDA `PlantWild` gốc (89 lớp) & Lý do tách `PlantWild_34` / `PlantWild_55`
+            """## Bước 1: EDA `PlantWild` gốc (89 lớp) → Tách `PlantWild_35` & `PlantWild_54` + Bù 1 lớp ngoài
 
-Kiểm kê nguyên trạng bộ **`PlantWild` gốc** trước khi ghép nối thêm bất kỳ nguồn nào, đối chiếu với 38 lớp chuẩn của dự án (`models/class_indices.json`)."""
+Đối chiếu bộ **`PlantWild` gốc (89 lớp)** với mục tiêu **36 lớp** của bài toán:
+- **`PlantWild_35` (35 lớp khớp mục tiêu):** Gồm **22 lớp bệnh** và **13 lớp lá khỏe mạnh** (bao gồm `Squash___healthy`).
+- **`PlantWild_54` (54 lớp còn lại):** Các loài cây/bệnh ngoài phạm vi bài toán (không sử dụng).
+- **Lỗ hổng 1 lớp:** `PlantWild` không có lớp lá Cam khỏe (`Orange___healthy`) → lấy bù từ bộ **`Project-AgML/orange_leaf_disease_classification`** để đủ **36 lớp**."""
         ),
         code_cell(
-            """ADDED_HEALTHY = {"Orange___healthy", "Squash___healthy"}
-pw34_items = scan_folder(PLANTWILD_DIR, exclude=ADDED_HEALTHY)
-pw55_items = scan_folder(PW55_DIR)
+            """EXTERNAL_CLASS = {"Orange___healthy"}
+pw35_items = scan_folder(PLANTWILD_DIR, exclude=EXTERNAL_CLASS)
+# Trong _legacy_backup/datav4/ood_55_classes vẫn còn bản sao 'squash leaf' đã trích sang Squash___healthy -> loại khỏi đếm 54 lớp còn lại
+pw54_items = scan_folder(PW54_DIR, exclude={"squash leaf"})
+orange_ext_items = scan_folder(PLANTWILD_DIR, allowed=EXTERNAL_CLASS)
 
-pw34_classes = sorted({x["label"] for x in pw34_items})
-pw55_classes = sorted({x["label"] for x in pw55_items})
-missing_from_std38 = sorted(set(STD_38_CLASSES) - set(pw34_classes))
+pw35_classes = sorted({x["label"] for x in pw35_items})
+pw54_classes = sorted({x["label"] for x in pw54_items})
+TARGET_36_CLASSES = sorted(set(pw35_classes) | EXTERNAL_CLASS)
+CROPS_14 = sorted(set(c.split("___")[0] for c in TARGET_36_CLASSES))
 
-pw_total_classes = len(pw34_classes) + len(pw55_classes)
-pw_total_images = len(pw34_items) + len(pw55_items)
+pw_total_classes = len(pw35_classes) + len(pw54_classes)
+pw_total_images = len(pw35_items) + len(pw54_items)
 
 print(f"PlantWild gốc: {pw_total_classes} lớp | {pw_total_images:,} ảnh")
-print(f"  ├── PlantWild_34 (khớp chuẩn dự án): {len(pw34_classes)} lớp | {len(pw34_items):,} ảnh")
-print(f"  │     ├── Lớp bệnh:     {sum(1 for c in pw34_classes if not c.endswith('healthy'))} lớp")
-print(f"  │     └── Lớp khỏe:     {sum(1 for c in pw34_classes if c.endswith('healthy'))} lớp")
-print(f"  └── PlantWild_55 (ngoài phạm vi 38L): {len(pw55_classes)} lớp | {len(pw55_items):,} ảnh")
-print(f"4 lớp chuẩn bị khuyết trong PlantWild: {missing_from_std38}")
+print(f"  ├── PlantWild_35 (khớp mục tiêu): {len(pw35_classes)} lớp | {len(pw35_items):,} ảnh ({sum(1 for c in pw35_classes if not c.endswith('healthy'))} bệnh + {sum(1 for c in pw35_classes if c.endswith('healthy'))} khỏe)")
+print(f"  └── PlantWild_54 (không dùng):    {len(pw54_classes)} lớp | {len(pw54_items):,} ảnh")
+print(f"Bổ sung bên ngoài (thiếu từ PlantWild): Orange___healthy = {len(orange_ext_items)} ảnh (AgML Orange Leaf)")
+print(f"-> Tổng mục tiêu sau gộp: {len(TARGET_36_CLASSES)} lớp ({len(CROPS_14)} loài cây)")
 
 fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.2))
-
 axes[0].bar(
-    ["PlantWild_34\\n(34 lớp khớp)", "PlantWild_55\\n(55 lớp ngoài)"],
-    [len(pw34_items), len(pw55_items)],
-    color=[C_GREEN, C_SLATE],
+    ["PlantWild_35\\n(35 lớp dùng)", "PlantWild_54\\n(54 lớp bỏ)", "Ngoài PlantWild\\n(1 lớp bù)"],
+    [len(pw35_items), len(pw54_items), len(orange_ext_items)],
+    color=[C_GREEN, C_SLATE, C_ORANGE],
     width=0.52,
     edgecolor="#1e293b",
     linewidth=0.7,
 )
 axes[0].set_ylabel("Số lượng ảnh", fontsize=10)
-axes[0].set_title("(a) Tách bộ PlantWild gốc (89 lớp)", fontsize=11, fontweight="bold", pad=10)
+axes[0].set_title("(a) Tách PlantWild (89 lớp) & Bù 1 lớp thiếu", fontsize=11, fontweight="bold", pad=10)
 
-pw34_cnt = Counter(x["label"] for x in pw34_items)
-s_pw34 = pd.Series(pw34_cnt).sort_values()
-axes[1].hist(s_pw34.values, bins=14, color=C_BLUE, edgecolor="white", linewidth=0.8)
-axes[1].axvline(s_pw34.median(), color=C_RED, linestyle="--", linewidth=1.6, label=f"Trung vị: {s_pw34.median():.0f} ảnh")
-axes[1].set_xlabel("Số ảnh mỗi lớp trong PlantWild_34", fontsize=10)
+pw35_cnt = Counter(x["label"] for x in pw35_items)
+s_pw35 = pd.Series(pw35_cnt).sort_values()
+axes[1].hist(s_pw35.values, bins=14, color=C_BLUE, edgecolor="white", linewidth=0.8)
+axes[1].axvline(s_pw35.median(), color=C_RED, linestyle="--", linewidth=1.6, label=f"Trung vị: {s_pw35.median():.0f} ảnh")
+axes[1].set_xlabel("Số ảnh mỗi lớp trong PlantWild_35", fontsize=10)
 axes[1].set_ylabel("Số lượng lớp", fontsize=10)
-axes[1].set_title("(b) Phân bố độ dày ảnh của 34 lớp PlantWild_34", fontsize=11, fontweight="bold", pad=10)
+axes[1].set_title("(b) Phân bố độ dày ảnh của 35 lớp PlantWild_35", fontsize=11, fontweight="bold", pad=10)
 axes[1].legend(frameon=False, fontsize=9.5)
 
 plt.tight_layout()
@@ -170,12 +169,11 @@ plt.savefig(FIG_DIR / "fig1_plantwild_split_audit.png", bbox_inches="tight")
 plt.show()"""
         ),
         md_cell(
-            """## Bước 2: Đối chiếu `PlantSeg` (22 lớp bệnh) & Lấy đủ 14 lớp khỏe cho 14 loài cây
+            """## Bước 2: Đối chiếu `PlantSeg` (22 lớp bệnh có Mask) & Ma trận 14 loài cây (36 lớp)
 
-1. Đối chiếu `PlantWild` (89 lớp) qua **`PlantSeg`** (11,458 ảnh) → rút ra trọn vẹn **22 lớp bệnh** (thuộc 14 loài cây) kèm bản đồ mask.
-2. Để mô hình phân biệt được Khỏe vs Bệnh trên cả **14 loài cây**, ta cần lấy đủ **14 lớp lá khỏe mạnh**:
-   - Tìm trong toàn bộ `PlantWild` (89 lớp): chỉ thu được **13 lớp khỏe** (12 lớp từ `PlantWild_34` + 1 lớp `squash leaf` từ `PlantWild_55`).
-   - Do **thiếu đúng 1 lớp lá Cam khỏe (`Orange___healthy`)** trong cả `PlantWild` lẫn `PlantSeg`, ta lấy bù từ bộ **`Project-AgML/orange_leaf_disease_classification`** → Tròn **36 lớp (22 bệnh + 14 khỏe)**."""
+Kiểm chứng trên **`PlantSeg`** (11,458 ảnh):
+- Khớp trọn vẹn **22/22 lớp bệnh** của `PlantWild_35` và có sẵn bản đồ tô vùng bệnh (`masks/`).
+- Ghép cùng **13 lớp khỏe** từ `PlantWild_35` và **1 lớp khỏe** (`Orange___healthy`) từ nguồn ngoài → **14/14 loài cây** đều có đủ cả Khỏe lẫn Bệnh."""
         ),
         code_cell(
             """PLANTSEG_TO_STD = {
@@ -214,68 +212,54 @@ for r in ps_all_rows:
         ps_matched.append({**r, "class_36": cls_std, "crop": cls_std.split("___")[0]})
 
 ps_matched_classes = sorted({r["class_36"] for r in ps_matched})
-pw34_diseases = sorted(c for c in pw34_classes if not c.endswith("healthy"))
+pw35_diseases = sorted(c for c in pw35_classes if not c.endswith("healthy"))
 
 print(f"PlantSeg tổng thể: {len(ps_all_diseases)} lớp bệnh | {len(ps_all_rows):,} ảnh")
-print(f"PlantSeg khớp với bệnh của PlantWild_34: {len(ps_matched_classes)}/{len(pw34_diseases)} lớp bệnh ({len(ps_matched):,} ảnh có mask)")
-print("Khớp thiếu so với 22 lớp bệnh PlantWild_34:", sorted(set(pw34_diseases) - set(ps_matched_classes)))
-
-squash_added = scan_folder(PLANTWILD_DIR, allowed={"Squash___healthy"})
-orange_added = scan_folder(PLANTWILD_DIR, allowed={"Orange___healthy"})
-print(f"-> Bổ sung: Squash___healthy ({len(squash_added)} ảnh từ PlantWild_55) + Orange___healthy ({len(orange_added)} ảnh từ AgML Orange Leaf)")"""
-        ),
-        code_cell(
-            """TARGET_36_CLASSES = sorted(set(pw34_classes) | ADDED_HEALTHY)
-CROPS_14 = sorted(set(c.split("___")[0] for c in TARGET_36_CLASSES))
+print(f"PlantSeg khớp với bệnh của PlantWild_35: {len(ps_matched_classes)}/{len(pw35_diseases)} lớp bệnh ({len(ps_matched):,} ảnh có mask)")
 
 crop_evidence = []
 for cr in CROPS_14:
-    c_34 = [c for c in pw34_classes if c.startswith(cr + "___")]
+    c_35 = [c for c in pw35_classes if c.startswith(cr + "___")]
     c_36 = [c for c in TARGET_36_CLASSES if c.startswith(cr + "___")]
-    has_h_34 = any(c.endswith("healthy") for c in c_34)
+    has_h_pw = any(c.endswith("healthy") for c in c_35)
     has_h_36 = any(c.endswith("healthy") for c in c_36)
-    source_h = "PlantWild_34" if has_h_34 else ("PlantWild_55" if cr == "Squash" else "AgML Orange")
     crop_evidence.append({
         "Loài cây": cr,
-        "Số lớp bệnh": sum(1 for c in c_36 if not c.endswith("healthy")),
-        "Khỏe trước gộp": has_h_34,
-        "Khỏe sau gộp": has_h_36,
-        "Nguồn lớp Khỏe": source_h,
+        "Số lớp bệnh (PlantSeg & PW_35)": sum(1 for c in c_36 if not c.endswith("healthy")),
+        "Khỏe trong PlantWild_35": has_h_pw,
+        "Khỏe sau bổ sung (36L)": has_h_36,
+        "Nguồn lớp Khỏe": "PlantWild_35" if has_h_pw else "AgML Orange Leaf (ngoài)",
     })
 
 df_ev = pd.DataFrame(crop_evidence)
 display(df_ev)
 
-# Vẽ ma trận kiểm chứng 14 loài cây (Figure 2 chuẩn tạp chí)
 fig, ax = plt.subplots(figsize=(9.5, 5.2))
 y_idx = np.arange(len(df_ev))[::-1]
 for i, row in df_ev.iterrows():
     y = y_idx[i]
-    # Cột 1: Bệnh (PlantSeg + PW_34)
     ax.scatter(0, y, s=280, color=C_BLUE, marker="s", edgecolors="#1e293b", linewidth=0.6)
-    # Cột 2: Khỏe trước gộp (34L)
-    c_before = C_GREEN if row["Khỏe trước gộp"] else C_RED
-    m_before = "o" if row["Khỏe trước gộp"] else "X"
-    ax.scatter(1, y, s=260, color=c_before, marker=m_before, edgecolors="#1e293b", linewidth=0.6)
-    # Cột 3: Khỏe sau gộp (36L)
-    c_after = C_GREEN if row["Nguồn lớp Khỏe"] == "PlantWild_34" else C_ORANGE
-    ax.scatter(2, y, s=260, color=c_after, marker="o", edgecolors="#1e293b", linewidth=0.6)
+    c_pw = C_GREEN if row["Khỏe trong PlantWild_35"] else C_RED
+    m_pw = "o" if row["Khỏe trong PlantWild_35"] else "X"
+    ax.scatter(1, y, s=260, color=c_pw, marker=m_pw, edgecolors="#1e293b", linewidth=0.6)
+    c_36 = C_GREEN if row["Khỏe trong PlantWild_35"] else C_ORANGE
+    ax.scatter(2, y, s=260, color=c_36, marker="o", edgecolors="#1e293b", linewidth=0.6)
 
 ax.set_yticks(y_idx)
 ax.set_yticklabels(df_ev["Loài cây"], fontsize=9.5)
 ax.set_xticks([0, 1, 2])
-ax.set_xticklabels(["Lớp Bệnh\\n(PlantSeg + PW_34)", "Lớp Khỏe trước gộp\\n(34 lớp)", "Lớp Khỏe sau gộp\\n(36 lớp)"], fontsize=10, fontweight="bold")
+ax.set_xticklabels(["22 Lớp Bệnh\\n(PlantSeg + PW_35)", "Lớp Khỏe từ PlantWild_35\\n(13/14 cây)", "Đủ 14 Lớp Khỏe\\n(Mục tiêu 36 lớp)"], fontsize=9.8, fontweight="bold")
 ax.set_xlim(-0.5, 2.5)
 ax.set_ylim(-0.7, len(df_ev) - 0.3)
 ax.grid(axis="y", alpha=0.25)
 ax.grid(axis="x", visible=False)
-ax.set_title("Minh chứng độ phủ Khỏe/Bệnh trên 14 loài cây (Trước vs Sau bổ sung)", fontsize=11.5, fontweight="bold", pad=12)
+ax.set_title("Minh chứng độ phủ Khỏe/Bệnh trên 14 loài cây (PlantWild_35 vs Đủ 36 lớp)", fontsize=11.5, fontweight="bold", pad=12)
 
 legend_handles = [
-    mpatches.Patch(color=C_BLUE, label="Có lớp bệnh (PlantSeg & PlantWild_34)"),
-    mpatches.Patch(color=C_GREEN, label="Có lớp khỏe (PlantWild_34)"),
-    mpatches.Patch(color=C_RED, label="Khuyết lớp khỏe (Cam & Bí)"),
-    mpatches.Patch(color=C_ORANGE, label="Bổ sung lớp khỏe (PlantWild_55 / AgML)"),
+    mpatches.Patch(color=C_BLUE, label="Có lớp bệnh (PlantSeg & PlantWild_35)"),
+    mpatches.Patch(color=C_GREEN, label="Có lớp khỏe (PlantWild_35)"),
+    mpatches.Patch(color=C_RED, label="Thiếu trong PlantWild (Orange___healthy)"),
+    mpatches.Patch(color=C_ORANGE, label="Bù từ bộ ngoài (AgML Orange Leaf)"),
 ]
 ax.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, frameon=False, fontsize=9)
 plt.tight_layout()
@@ -310,7 +294,7 @@ fig, axes = plt.subplots(1, 2, figsize=(14, 9.2))
 df_sorted = df_cls.assign(tot=df_cls["plantseg_disease"] + df_cls["plantwild_and_added"]).sort_values("tot", ascending=True)
 y_pos = np.arange(len(df_sorted))
 axes[0].barh(y_pos, df_sorted["plantseg_disease"], color=C_BLUE, label="PlantSeg (có Mask)")
-axes[0].barh(y_pos, df_sorted["plantwild_and_added"], left=df_sorted["plantseg_disease"], color=C_GREEN, alpha=0.85, label="PlantWild (+AgML Orange)")
+axes[0].barh(y_pos, df_sorted["plantwild_and_added"], left=df_sorted["plantseg_disease"], color=C_GREEN, alpha=0.85, label="PlantWild_35 (+AgML Orange)")
 axes[0].set_yticks(y_pos)
 axes[0].set_yticklabels(df_sorted["class_36"], fontsize=7.8)
 axes[0].set_xlabel("Số lượng ảnh thô", fontsize=10)
@@ -321,7 +305,7 @@ df_crop = df_cls.groupby("crop")[["plantseg_disease", "plantwild_and_added"]].su
 df_crop = df_crop.assign(tot=df_crop["plantseg_disease"] + df_crop["plantwild_and_added"]).sort_values("tot", ascending=True)
 y_c = np.arange(len(df_crop))
 axes[1].barh(y_c, df_crop["plantseg_disease"], color=C_BLUE, label="PlantSeg")
-axes[1].barh(y_c, df_crop["plantwild_and_added"], left=df_crop["plantseg_disease"], color=C_GREEN, alpha=0.85, label="PlantWild (+AgML)")
+axes[1].barh(y_c, df_crop["plantwild_and_added"], left=df_crop["plantseg_disease"], color=C_GREEN, alpha=0.85, label="PlantWild_35 (+AgML)")
 axes[1].set_yticks(y_c)
 axes[1].set_yticklabels(df_crop.index, fontsize=9.5)
 axes[1].set_xlabel("Số lượng ảnh thô", fontsize=10)
@@ -377,7 +361,7 @@ for it in pw_all_36_items:
         pw_internal_dups += 1
 
 print(f"PlantSeg (22 bệnh): {len(ps_matched):,} ảnh | Trùng nội bộ: {ps_internal_dups} | Trùng internet_test: {ps_inet_leaks}")
-print(f"PlantWild + AgML (36 lớp): {len(pw_all_36_items):,} ảnh | Trùng PlantSeg: {pw_overlap_ps} | Trùng nội bộ: {pw_internal_dups} | Trùng internet_test: {pw_inet_leaks}")
+print(f"PlantWild_35 + AgML (36 lớp): {len(pw_all_36_items):,} ảnh | Trùng PlantSeg: {pw_overlap_ps} | Trùng nội bộ: {pw_internal_dups} | Trùng internet_test: {pw_inet_leaks}")
 print(f"Internet Test (34 lớp gốc): {len(inet_items):,} ảnh")"""
         ),
         md_cell(
@@ -552,10 +536,11 @@ plt.show()
 summary = {
     "plantwild_original_classes": pw_total_classes,
     "plantwild_original_images": pw_total_images,
-    "plantwild_34_images": len(pw34_items),
-    "plantwild_55_images": len(pw55_items),
-    "added_squash_healthy": len(squash_added),
-    "added_orange_healthy": len(orange_added),
+    "plantwild_35_classes": len(pw35_classes),
+    "plantwild_35_images": len(pw35_items),
+    "plantwild_54_classes": len(pw54_classes),
+    "plantwild_54_images": len(pw54_items),
+    "added_orange_healthy": len(orange_ext_items),
     "target_classes": len(TARGET_36_CLASSES),
     "target_crops": len(CROPS_14),
     "plantseg_total_matched": len(ps_matched),

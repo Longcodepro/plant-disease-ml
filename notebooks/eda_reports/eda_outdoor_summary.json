@@ -1,9 +1,10 @@
 {
   "plantwild_original_classes": 89,
   "plantwild_original_images": 18542,
-  "plantwild_34_images": 7678,
-  "plantwild_55_images": 10864,
-  "added_squash_healthy": 410,
+  "plantwild_35_classes": 35,
+  "plantwild_35_images": 8088,
+  "plantwild_54_classes": 54,
+  "plantwild_54_images": 10454,
   "added_orange_healthy": 547,
   "target_classes": 36,
   "target_crops": 14,
