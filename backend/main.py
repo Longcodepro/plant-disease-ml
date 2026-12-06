@@ -132,6 +132,34 @@ def _resolve_sample_path(filename: str) -> Path:
     return target
 
 
+STATIC_DIR = PROJECT_ROOT / "backend" / "static"
+APK_PATH = PROJECT_ROOT / "mobile_android" / "PlantDiseaseScanner.apk"
+
+
+@app.get("/", response_class=FileResponse)
+@app.get("/mobile", response_class=FileResponse)
+@app.get("/app", response_class=FileResponse)
+def serve_mobile_app():
+    """Giao diện Web App chuyên dụng cho điện thoại: tối giản, kích hoạt camera trực tiếp."""
+    mobile_file = STATIC_DIR / "mobile.html"
+    if not mobile_file.exists():
+        raise HTTPException(status_code=404, detail="Giao diện mobile chưa được tạo.")
+    return FileResponse(path=str(mobile_file), media_type="text/html")
+
+
+@app.get("/download-apk", response_class=FileResponse)
+@app.get("/apk", response_class=FileResponse)
+def download_android_apk():
+    """Tải file cài đặt Android (.apk) chạy offline trực tiếp trên điện thoại."""
+    if not APK_PATH.exists():
+        raise HTTPException(status_code=404, detail="Chưa tìm thấy file APK.")
+    return FileResponse(
+        path=str(APK_PATH),
+        media_type="application/vnd.android.package-archive",
+        filename="PlantDiseaseScanner.apk",
+    )
+
+
 @app.get("/health", response_model=HealthResponse)
 @app.get("/api/health", response_model=HealthResponse)
 def health_check():

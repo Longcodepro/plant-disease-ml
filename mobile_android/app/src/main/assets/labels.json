@@ -1,0 +1,344 @@
+[
+  {
+    "index": 0,
+    "raw": "Apple___Apple_scab",
+    "plant": "Apple",
+    "plant_vi": "Táo",
+    "condition": "Apple Scab",
+    "is_healthy": false,
+    "summary": "Bệnh ghẻ táo do nấm Venturia inaequalis gây đốm nâu ô-liu trên lá và làm sần vỏ quả, phát triển mạnh khi thời tiết ẩm mát."
+  },
+  {
+    "index": 1,
+    "raw": "Apple___Black_rot",
+    "plant": "Apple",
+    "plant_vi": "Táo",
+    "condition": "Black Rot",
+    "is_healthy": false,
+    "summary": "Bệnh thối đen trên táo do nấm Botryosphaeria obtusa gây đốm mắt ếch trên lá, loét cành và thối khô trái."
+  },
+  {
+    "index": 2,
+    "raw": "Apple___Cedar_apple_rust",
+    "plant": "Apple",
+    "plant_vi": "Táo",
+    "condition": "Cedar Apple Rust",
+    "is_healthy": false,
+    "summary": "Bệnh gỉ sắt táo do nấm Gymnosporangium juniperi-virginianae tạo đốm vàng cam sáng ở mặt trên lá và tua bào tử mặt dưới."
+  },
+  {
+    "index": 3,
+    "raw": "Apple___healthy",
+    "plant": "Apple",
+    "plant_vi": "Táo",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Apple hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 4,
+    "raw": "Blueberry___healthy",
+    "plant": "Blueberry",
+    "plant_vi": "Việt quất",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Blueberry hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 5,
+    "raw": "Cherry_(including_sour)___Powdery_mildew",
+    "plant": "Cherry (Including Sour)",
+    "plant_vi": "Anh đào",
+    "condition": "Powdery Mildew",
+    "is_healthy": false,
+    "summary": "Bệnh phấn trắng trên anh đào do nấm Podosphaera clandestina phủ lớp bột trắng mặt lá, làm lá xoăn và chồi non kém phát triển."
+  },
+  {
+    "index": 6,
+    "raw": "Cherry_(including_sour)___healthy",
+    "plant": "Cherry (Including Sour)",
+    "plant_vi": "Anh đào",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Cherry (Including Sour) hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 7,
+    "raw": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "plant": "Corn (Maize)",
+    "plant_vi": "Ngô (Bắp)",
+    "condition": "Cercospora Leaf Spot Gray Leaf Spot",
+    "is_healthy": false,
+    "summary": "Bệnh đốm lá xám trên ngô do nấm Cercospora zeae-maydis gây vết cháy hình chữ nhật song song gân lá, làm giảm mạnh khả năng quang hợp."
+  },
+  {
+    "index": 8,
+    "raw": "Corn_(maize)___Common_rust_",
+    "plant": "Corn (Maize)",
+    "plant_vi": "Ngô (Bắp)",
+    "condition": "Common Rust",
+    "is_healthy": false,
+    "summary": "Bệnh gỉ sắt thường trên ngô do nấm Puccinia sorghi tạo ổ bào tử màu nâu gỉ nổi rải rác hai mặt lá."
+  },
+  {
+    "index": 9,
+    "raw": "Corn_(maize)___Northern_Leaf_Blight",
+    "plant": "Corn (Maize)",
+    "plant_vi": "Ngô (Bắp)",
+    "condition": "Northern Leaf Blight",
+    "is_healthy": false,
+    "summary": "Bệnh cháy lá lớn (đốm lá lớn) trên ngô do nấm Exserohilum turcicum gây vết cháy dài hình thoi màu xám xanh."
+  },
+  {
+    "index": 10,
+    "raw": "Corn_(maize)___healthy",
+    "plant": "Corn (Maize)",
+    "plant_vi": "Ngô (Bắp)",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Corn (Maize) hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 11,
+    "raw": "Grape___Black_rot",
+    "plant": "Grape",
+    "plant_vi": "Nho",
+    "condition": "Black Rot",
+    "is_healthy": false,
+    "summary": "Bệnh thối đen nho do nấm Guignardia bidwellii gây đốm nâu viền đậm trên lá và làm quả teo tóp, đen cứng."
+  },
+  {
+    "index": 12,
+    "raw": "Grape___Esca_(Black_Measles)",
+    "plant": "Grape",
+    "plant_vi": "Nho",
+    "condition": "Esca (Black Measles)",
+    "is_healthy": false,
+    "summary": "Bệnh Esca (sởi đen nho) là phức hợp nấm gỗ làm lá xuất hiện sọc hoại tử dạng vằn hổ và quả có chấm tím đen."
+  },
+  {
+    "index": 13,
+    "raw": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "plant": "Grape",
+    "plant_vi": "Nho",
+    "condition": "Leaf Blight (Isariopsis Leaf Spot)",
+    "is_healthy": false,
+    "summary": "Bệnh cháy lá (đốm lá Isariopsis) trên nho gây các mảng hoại tử nâu đỏ góc cạnh, làm lá rụng sớm vào cuối vụ."
+  },
+  {
+    "index": 14,
+    "raw": "Grape___healthy",
+    "plant": "Grape",
+    "plant_vi": "Nho",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Grape hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 15,
+    "raw": "Orange___Haunglongbing_(Citrus_greening)",
+    "plant": "Orange",
+    "plant_vi": "Cam",
+    "condition": "Haunglongbing (Citrus Greening)",
+    "is_healthy": false,
+    "summary": "Bệnh vàng lá gân xanh (HLB / Greening) trên cam quýt do vi khuẩn Liberibacter sống trong mạch rây, lây qua rầy chổng cánh."
+  },
+  {
+    "index": 16,
+    "raw": "Peach___Bacterial_spot",
+    "plant": "Peach",
+    "plant_vi": "Đào",
+    "condition": "Bacterial Spot",
+    "is_healthy": false,
+    "summary": "Bệnh đốm vi khuẩn trên đào do Xanthomonas arboricola gây đốm thấm nước, thủng lỗ trên lá và nứt sần trên quả."
+  },
+  {
+    "index": 17,
+    "raw": "Peach___healthy",
+    "plant": "Peach",
+    "plant_vi": "Đào",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Peach hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 18,
+    "raw": "Pepper,_bell___Bacterial_spot",
+    "plant": "Pepper, Bell",
+    "plant_vi": "Ớt chuông",
+    "condition": "Bacterial Spot",
+    "is_healthy": false,
+    "summary": "Bệnh đốm vi khuẩn trên ớt chuông do Xanthomonas campestris gây đốm nâu sẫm viền vàng, làm rụng lá và thối sần quả."
+  },
+  {
+    "index": 19,
+    "raw": "Pepper,_bell___healthy",
+    "plant": "Pepper, Bell",
+    "plant_vi": "Ớt chuông",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Pepper, Bell hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 20,
+    "raw": "Potato___Early_blight",
+    "plant": "Potato",
+    "plant_vi": "Khoai tây",
+    "condition": "Early Blight",
+    "is_healthy": false,
+    "summary": "Bệnh đốm vòng (cháy lá sớm) trên khoai tây do nấm Alternaria solani tạo đốm nâu có vòng đồng tâm đặc trưng."
+  },
+  {
+    "index": 21,
+    "raw": "Potato___Late_blight",
+    "plant": "Potato",
+    "plant_vi": "Khoai tây",
+    "condition": "Late Blight",
+    "is_healthy": false,
+    "summary": "Bệnh mốc sương (sương mai) trên khoai tây do nấm Phytophthora infestans lây lan cực nhanh trong thời tiết mát ẩm, gây thối nhũn lá và củ."
+  },
+  {
+    "index": 22,
+    "raw": "Potato___healthy",
+    "plant": "Potato",
+    "plant_vi": "Khoai tây",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Potato hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 23,
+    "raw": "Raspberry___healthy",
+    "plant": "Raspberry",
+    "plant_vi": "Mâm xôi",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Raspberry hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 24,
+    "raw": "Soybean___healthy",
+    "plant": "Soybean",
+    "plant_vi": "Đậu nành",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Soybean hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 25,
+    "raw": "Squash___Powdery_mildew",
+    "plant": "Squash",
+    "plant_vi": "Bí",
+    "condition": "Powdery Mildew",
+    "is_healthy": false,
+    "summary": "Bệnh phấn trắng trên bí do nấm Podosphaera xanthii phủ lớp phấn trắng xám hai mặt lá, làm lá vàng khô và quả nhỏ."
+  },
+  {
+    "index": 26,
+    "raw": "Strawberry___Leaf_scorch",
+    "plant": "Strawberry",
+    "plant_vi": "Dâu tây",
+    "condition": "Leaf Scorch",
+    "is_healthy": false,
+    "summary": "Bệnh cháy lá dâu tây do nấm Diplocarpon earlianum gây nhiều đốm tím sẫm liên kết thành mảng cháy khô mép lá."
+  },
+  {
+    "index": 27,
+    "raw": "Strawberry___healthy",
+    "plant": "Strawberry",
+    "plant_vi": "Dâu tây",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Strawberry hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  },
+  {
+    "index": 28,
+    "raw": "Tomato___Bacterial_spot",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Bacterial Spot",
+    "is_healthy": false,
+    "summary": "Bệnh đốm vi khuẩn trên cà chua gây đốm nhỏ thấm nước hóa đen trên lá, cuống hoa và vết ghẻ trên quả."
+  },
+  {
+    "index": 29,
+    "raw": "Tomato___Early_blight",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Early Blight",
+    "is_healthy": false,
+    "summary": "Bệnh đốm vòng (cháy lá sớm) trên cà chua do nấm Alternaria solani gây vết đốm tròn đồng tâm màu nâu sẫm ở lá gốc."
+  },
+  {
+    "index": 30,
+    "raw": "Tomato___Late_blight",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Late Blight",
+    "is_healthy": false,
+    "summary": "Bệnh mốc sương cà chua do Phytophthora infestans gây mảng úng nước nâu đen lan nhanh toàn bộ lá, thân và quả trong điều kiện lạnh ẩm."
+  },
+  {
+    "index": 31,
+    "raw": "Tomato___Leaf_Mold",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Leaf Mold",
+    "is_healthy": false,
+    "summary": "Bệnh mốc lá cà chua do nấm Passalora fulva gây đốm vàng mặt trên lá và lớp mốc nâu ô-liu mịn ở mặt dưới, phổ biến trong nhà kính ẩm."
+  },
+  {
+    "index": 32,
+    "raw": "Tomato___Septoria_leaf_spot",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Septoria Leaf Spot",
+    "is_healthy": false,
+    "summary": "Bệnh đốm lá Septoria trên cà chua tạo hàng loạt đốm tròn nhỏ tâm xám trắng viền nâu, làm vàng và rụng lá từ gốc lên ngọn."
+  },
+  {
+    "index": 33,
+    "raw": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Spider Mites Two-spotted Spider Mite",
+    "is_healthy": false,
+    "summary": "Nhện đỏ hai chấm (Tetranychus urticae) chích hút mặt dưới lá làm lá chấm trắng bạc, vàng úa và có tơ mảnh khi mật độ cao."
+  },
+  {
+    "index": 34,
+    "raw": "Tomato___Target_Spot",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Target Spot",
+    "is_healthy": false,
+    "summary": "Bệnh đốm mục tiêu trên cà chua do nấm Corynespora cassiicola tạo đốm nâu có vòng đồng tâm và dễ gây rụng lá, đốm lõm trên quả."
+  },
+  {
+    "index": 35,
+    "raw": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Tomato Yellow Leaf Curl Virus",
+    "is_healthy": false,
+    "summary": "Bệnh xoăn vàng lá cà chua (TYLCV) do virus truyền qua bọ phấn trắng Bemisia tabaci, khiến ngọn cây chùn, lá non xoăn nhỏ và vàng mép."
+  },
+  {
+    "index": 36,
+    "raw": "Tomato___Tomato_mosaic_virus",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Tomato Mosaic Virus",
+    "is_healthy": false,
+    "summary": "Bệnh khảm virus cà chua (ToMV) làm lá loang lổ xanh đậm - nhạt, biến dạng dạng dương xỉ và lây lan cực nhanh qua tiếp xúc cơ học."
+  },
+  {
+    "index": 37,
+    "raw": "Tomato___healthy",
+    "plant": "Tomato",
+    "plant_vi": "Cà chua",
+    "condition": "Healthy",
+    "is_healthy": true,
+    "summary": "Lá Tomato hoàn toàn khỏe mạnh, sắc tố lá đồng đều và chưa ghi nhận dấu hiệu tổn thương do nấm, vi khuẩn hay virus."
+  }
+]
