@@ -52,6 +52,7 @@ models/resnet18_long_v2_*
 models/exp*.pth
 models/tn*.pth
 models/tn*.onnx
+models/champion_v2_*.pth
 models/production_*.onnx
 models/production_*.npy
 models/*_backup.pth
