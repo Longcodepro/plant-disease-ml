@@ -68,3 +68,16 @@ _legacy_backup/
 .DS_Store
 .vscode/
 .idea/
+
+# File tạm của LibreOffice / Office
+.~lock.*
+~$*
+.~*
+
+# Báo cáo, Slide & thư mục gom bài nộp Drive (file nặng / bản sao cục bộ)
+NopBai_Drive/
+Report/
+Report_LaTeX/
+Slide/
+BaoCaoChot.docx
+BaoCaoChot.pdf
