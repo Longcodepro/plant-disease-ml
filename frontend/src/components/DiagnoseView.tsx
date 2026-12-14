@@ -701,7 +701,7 @@ export function DiagnoseView() {
                     (acc, item) => acc + toPercentNumber(item.confidence),
                     0,
                   );
-                  const remainingClasses = Math.max(0, 38 - top3Items.length);
+                  const remainingClasses = Math.max(0, 36 - top3Items.length);
                   const remainingPct = Math.max(0, 100 - sumTop3Pct);
                   return (
                     <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
@@ -769,6 +769,149 @@ export function DiagnoseView() {
           )}
         </div>
       </section>
+
+      {/* Section bổ sung: Phân tích từng đơn lá (YOLOv8n-Leaf) + XAI riêng từng lá + Bảng Weighted Soft Voting */}
+      {result && result.outdoor_details && result.outdoor_details.leaves.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div className="flex items-center gap-2">
+              <Leaf className="h-4 w-4 text-emerald-600" />
+              <div>
+                <h3 className="text-sm font-bold text-slate-900">
+                  Phân tích từng đơn lá (YOLOv8n-Leaf) & Biểu quyết Trọng số
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  {result.outdoor_details.used_fallback_full_image
+                    ? "Ảnh chụp dí sát lá (dùng toàn khung ảnh để soi vùng bệnh)."
+                    : `YOLO tách được ${result.outdoor_details.num_leaves} đơn lá · ${result.outdoor_details.diseased_leaves} lá có dấu hiệu bệnh · ${result.outdoor_details.healthy_leaves} lá khỏe.`}
+                </p>
+              </div>
+            </div>
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700">
+              {result.outdoor_details.voting_formula}
+            </span>
+          </div>
+
+          {/* Grid từng đơn lá */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {result.outdoor_details.leaves.map((lf) => (
+              <div
+                key={lf.leaf_id}
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 transition hover:border-emerald-300 hover:bg-white"
+              >
+                <div className="mb-2.5 flex items-center justify-between text-xs">
+                  <span className="font-bold text-slate-800">
+                    Lá #{lf.leaf_id}
+                    {lf.yolo_conf > 0 && (
+                      <span className="ml-1.5 font-mono text-[10px] font-normal text-slate-400">
+                        YOLO {(lf.yolo_conf * 100).toFixed(0)}%
+                      </span>
+                    )}
+                  </span>
+                  <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
+                    Trọng số: {lf.norm_weight_pct.toFixed(1)}%
+                  </span>
+                </div>
+
+                {(lf.crop_b64 || lf.xai_b64) && (
+                  <div className="mb-3 grid grid-cols-2 gap-2">
+                    {lf.crop_b64 && (
+                      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                        <img
+                          src={lf.crop_b64}
+                          alt={`Đơn lá #${lf.leaf_id}`}
+                          className="aspect-square w-full object-cover"
+                        />
+                        <div className="py-1 text-center text-[10px] font-medium text-slate-500">
+                          Đơn lá cắt
+                        </div>
+                      </div>
+                    )}
+                    {lf.xai_b64 && (
+                      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                        <img
+                          src={lf.xai_b64}
+                          alt={`XAI đơn lá #${lf.leaf_id}`}
+                          className="aspect-square w-full object-cover"
+                        />
+                        <div className="py-1 text-center text-[10px] font-medium text-slate-500">
+                          XAI vùng bệnh
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div className="space-y-1 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`truncate font-bold ${
+                        lf.is_healthy ? "text-emerald-700" : "text-rose-700"
+                      }`}
+                      title={`${lf.pred_crop} — ${lf.pred_disease}`}
+                    >
+                      {lf.pred_crop} · {lf.pred_disease}
+                    </span>
+                    <span className="shrink-0 font-mono font-bold text-slate-700">
+                      {lf.confidence_pct.toFixed(1)}%
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>Diện tích: {lf.area_px.toLocaleString()} px²</span>
+                    <span>Độ nét: {lf.sharpness.toFixed(1)}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bảng Weighted Soft Voting chi tiết */}
+          <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th className="px-3.5 py-2.5">Đơn lá</th>
+                  <th className="px-3.5 py-2.5 text-right">Diện tích (px²)</th>
+                  <th className="px-3.5 py-2.5 text-right">Độ nét</th>
+                  <th className="px-3.5 py-2.5 text-right">Trọng số (%)</th>
+                  <th className="px-3.5 py-2.5">Kết luận riêng</th>
+                  <th className="px-3.5 py-2.5 text-right">Độ tin cậy</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 bg-white">
+                {result.outdoor_details.leaves.map((lf) => (
+                  <tr key={lf.leaf_id} className="hover:bg-slate-50/70">
+                    <td className="px-3.5 py-2 font-semibold text-slate-800">Lá #{lf.leaf_id}</td>
+                    <td className="px-3.5 py-2 text-right font-mono text-slate-600">
+                      {lf.area_px.toLocaleString()}
+                    </td>
+                    <td className="px-3.5 py-2 text-right font-mono text-slate-600">
+                      {lf.sharpness.toFixed(1)}
+                    </td>
+                    <td className="px-3.5 py-2 text-right font-mono font-bold text-emerald-700">
+                      {lf.norm_weight_pct.toFixed(2)}%
+                    </td>
+                    <td className="px-3.5 py-2">
+                      <span
+                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          lf.is_healthy
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-rose-50 text-rose-700"
+                        }`}
+                      >
+                        {lf.pred_crop} — {lf.pred_disease}
+                      </span>
+                    </td>
+                    <td className="px-3.5 py-2 text-right font-mono font-semibold text-slate-700">
+                      {lf.confidence_pct.toFixed(2)}%
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

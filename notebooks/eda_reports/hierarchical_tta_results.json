@@ -1,0 +1,38 @@
+{
+  "efficientnet_b0": {
+    "display_name": "EfficientNet-B0",
+    "base_top1": 59.03,
+    "hier_top1": 59.8,
+    "tta_top1": 59.52,
+    "tta_hier_top1": 60.01,
+    "tta_hier_top3": 82.88,
+    "tta_hier_kc": 73.66
+  },
+  "resnet18": {
+    "display_name": "ResNet-18",
+    "base_top1": 59.32,
+    "hier_top1": 59.48,
+    "tta_top1": 59.48,
+    "tta_hier_top1": 59.56,
+    "tta_hier_top3": 83.25,
+    "tta_hier_kc": 73.5
+  },
+  "resnet50": {
+    "display_name": "ResNet-50",
+    "base_top1": 61.31,
+    "hier_top1": 61.35,
+    "tta_top1": 61.31,
+    "tta_hier_top1": 61.56,
+    "tta_hier_top3": 84.35,
+    "tta_hier_kc": 74.32
+  },
+  "convnext_tiny": {
+    "display_name": "ConvNeXt-Tiny",
+    "base_top1": 65.8,
+    "hier_top1": 65.72,
+    "tta_top1": 66.04,
+    "tta_hier_top1": 65.84,
+    "tta_hier_top3": 87.93,
+    "tta_hier_kc": 77.01
+  }
+}

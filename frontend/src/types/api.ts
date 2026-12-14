@@ -49,6 +49,32 @@ export interface Advisory {
   prevention: string[];
 }
 
+export interface OutdoorLeafItem {
+  leaf_id: number;
+  yolo_conf: number;
+  area_px: number;
+  sharpness: number;
+  raw_weight: number;
+  norm_weight_pct: number;
+  pred_class: string;
+  pred_crop: string;
+  pred_disease: string;
+  is_healthy: boolean;
+  confidence_pct: number;
+  crop_b64: string | null;
+  xai_b64: string | null;
+}
+
+export interface OutdoorDetails {
+  used_fallback_full_image: boolean;
+  num_leaves: number;
+  diseased_leaves: number;
+  healthy_leaves: number;
+  selected_crop_filter: string;
+  voting_formula: string;
+  leaves: OutdoorLeafItem[];
+}
+
 export interface PredictApiResponse {
   predicted_class: string;
   plant: string;
@@ -67,6 +93,7 @@ export interface PredictApiResponse {
   heatmap_overlay_base64: string | null;
   advisory: Advisory;
   model_version: string;
+  outdoor_details?: OutdoorDetails;
 }
 
 export interface BatchResultItem {

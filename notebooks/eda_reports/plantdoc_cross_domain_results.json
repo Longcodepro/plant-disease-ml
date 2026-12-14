@@ -1,0 +1,72 @@
+{
+  "stats": {
+    "total_raw_plantdoc": 2569,
+    "skipped_unmapped_class": 2,
+    "skipped_md5_train_leak": 106,
+    "skipped_internal_dup": 8,
+    "final_zero_leak_images": 2453
+  },
+  "models": {
+    "efficientnet_b0": {
+      "display_name": "EfficientNet-B0",
+      "before_yolo": {
+        "top1_acc": 39.18,
+        "top3_acc": 64.66,
+        "known_crop_acc": 64.0
+      },
+      "after_yolo_weighted": {
+        "top1_acc": 59.03,
+        "top3_acc": 81.86,
+        "known_crop_acc": 73.42
+      },
+      "gain_top1": 19.85
+    },
+    "resnet18": {
+      "display_name": "ResNet-18",
+      "before_yolo": {
+        "top1_acc": 42.56,
+        "top3_acc": 65.43,
+        "known_crop_acc": 68.73
+      },
+      "after_yolo_weighted": {
+        "top1_acc": 59.32,
+        "top3_acc": 82.43,
+        "known_crop_acc": 73.91
+      },
+      "gain_top1": 16.76
+    },
+    "resnet50": {
+      "display_name": "ResNet-50",
+      "before_yolo": {
+        "top1_acc": 47.7,
+        "top3_acc": 73.22,
+        "known_crop_acc": 68.73
+      },
+      "after_yolo_weighted": {
+        "top1_acc": 61.31,
+        "top3_acc": 83.29,
+        "known_crop_acc": 74.36
+      },
+      "gain_top1": 13.61
+    },
+    "convnext_tiny": {
+      "display_name": "ConvNeXt-Tiny",
+      "before_yolo": {
+        "top1_acc": 53.77,
+        "top3_acc": 77.7,
+        "known_crop_acc": 72.03
+      },
+      "after_yolo_weighted": {
+        "top1_acc": 65.8,
+        "top3_acc": 86.83,
+        "known_crop_acc": 76.84
+      },
+      "gain_top1": 12.03
+    }
+  },
+  "ensemble_4models": {
+    "top1_acc": 66.04,
+    "top3_acc": 87.65,
+    "known_crop_acc": 77.29
+  }
+}

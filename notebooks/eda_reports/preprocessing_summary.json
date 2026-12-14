@@ -1,0 +1,14 @@
+{
+  "total_clean_crops": 13855,
+  "train_crops": 11076,
+  "valid_crops": 2779,
+  "train_with_mask": 2549,
+  "valid_with_mask": 700,
+  "plantseg_kept_sources": 2087,
+  "plantseg_dropped_fruit_or_bad": 411,
+  "plantwild_kept_sources": 6990,
+  "plantwild_dropped": 1439,
+  "min_crop_side_px": 128,
+  "source_leakage_count": 0,
+  "internet_test_leakage_count": 0
+}
